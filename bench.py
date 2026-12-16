@@ -1,4 +1,4 @@
-"""TabExBench v0.2: deterministic two-sided regression tasks."""
+"""TabExBench v0.3: deterministic two-sided regression tasks."""
 import tarfile
 from uci import uci_tables
 from scipy.spatial.distance import cdist
@@ -14,6 +14,11 @@ from sklearn.neighbors import KNeighborsRegressor
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler, PolynomialFeatures
 from sklearn.tree import DecisionTreeRegressor
+
+from sklearn.compose import TransformedTargetRegressor
+from sklearn.neural_network import MLPRegressor
+from catboost import CatBoostRegressor
+from xgboost import XGBRegressor
 
 # Target, split axes, additional numeric predictors, categorical controls
 TABLES = {
@@ -71,6 +76,16 @@ def match(train, test, j):
 
 def models():
     return {
+        'XGBoost': XGBRegressor(n_estimators=200, max_depth=6, learning_rate=0.05,
+                                 tree_method='hist', n_jobs=1, random_state=42),
+        'CatBoost': CatBoostRegressor(iterations=200, depth=6, learning_rate=0.05,
+                                      random_seed=42, thread_count=1, verbose=False,
+                                      allow_writing_files=False),
+        'MLP': TransformedTargetRegressor(
+            transformer=StandardScaler(),
+            regressor=make_pipeline(StandardScaler(), MLPRegressor(
+                hidden_layer_sizes=(64, 64), early_stopping=True, validation_fraction=.2,
+                max_iter=500, n_iter_no_change=20, random_state=42))),
         'Mean': DummyRegressor(),
         'Ridge': make_pipeline(StandardScaler(), Ridge()),
         'Quadratic': make_pipeline(StandardScaler(), PolynomialFeatures(2, include_bias=False), Ridge()),
@@ -84,7 +99,7 @@ def rmse(y, p):
     return np.sqrt(np.mean((y-p)**2)) if len(y) else np.nan
 
 
-def evaluate(name, x, y, j, axis, sign, manifest):
+def evaluate(name, x, y, j, axis, sign, manifest, factory=models):
     v = sign*x[:, j]
     tr, te, edge, bands = split(v)
     scale = y[tr].std()
@@ -99,7 +114,7 @@ def evaluate(name, x, y, j, axis, sign, manifest):
     for i, row in enumerate(te):
         manifest.append(dict(**task, row=row, band=bands[i], distance=distance[i],
                              neighbor=tr[nn[i]], gap=gap[i], iid_test_row=b[i]))
-    for model, reg in models().items():
+    for model, reg in factory().items():
         iid = reg.fit(x[a], y[a]).predict(x[b])
         reg.fit(x[tr], y[tr])
         p, c = reg.predict(x[te]), reg.predict(clipped)
@@ -124,17 +139,16 @@ def evaluate(name, x, y, j, axis, sign, manifest):
             yield record
 
 
-def main():
+def main(factory=models, out=Path(".")):
     rows, manifest = [], []
     for name, x, y, axes in tables():
         for j, axis in enumerate(axes):
             for sign in (1, -1):
-                rows.extend(evaluate(name, x, y, j, axis, sign, manifest))
-    report(pd.DataFrame(rows), manifest)
+                rows.extend(evaluate(name, x, y, j, axis, sign, manifest, factory))
+    report(pd.DataFrame(rows), manifest, out)
 
 
-def report(df, manifest):
-    out = Path('.')
+def report(df, manifest, out):
     out.mkdir(exist_ok=True)
     df['rank'] = df.groupby(['dataset','axis','side','track']).ood.rank()
     keys = ['track','model']

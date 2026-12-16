@@ -26,10 +26,29 @@ class Protocol(unittest.TestCase):
 
     def test_results(self):
         df = pd.read_csv('tasks.csv')
-        self.assertEqual(len(df), 858)
+        self.assertEqual(len(df), 1287)
         self.assertEqual(df.dataset.nunique(), 20)
-        self.assertEqual(df.groupby('track').size().to_dict(), {'matched': 426, 'natural': 432})
+        self.assertEqual(df.groupby('track').size().to_dict(), {'matched': 639, "natural": 648})
         self.assertTrue((df.n_test >= 10).all())
         self.assertTrue(np.isfinite(df[['iid', 'ood']]).all().all())
         self.assertTrue((df.n_near + df.n_middle + df.n_far == df.n_test).all())
         self.assertTrue((df[df.model.isin(['Mean','Tree','Forest'])].response == 0).all())
+
+    def test_paired_comparison(self):
+        from compare import compare
+        from bench import models
+        df = pd.read_csv('tasks.csv')
+        self.assertEqual(set(models()), set(df.model))
+        expected = compare(df)
+        pd.testing.assert_frame_equal(expected, pd.read_csv('paired.csv'))
+        self.assertTrue((expected.datasets == 20).all())
+        with self.assertRaises(ValueError):
+            compare(df.iloc[1:])
+
+    def test_single_model(self):
+        from bench import evaluate, DummyRegressor
+        args = ('toy', np.arange(60).reshape(30, 2).astype(float),
+                np.arange(30), 0, 'axis', 1, [])
+        rows = list(evaluate(*args, factory=lambda: {'custom': DummyRegressor()}))
+        self.assertEqual(rows[0]['model'], 'custom')
+        self.assertEqual(rows[0]['gain'], 0)

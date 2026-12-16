@@ -1,17 +1,19 @@
 # TabExBench
 
 How much does a regression model gain from seeing a feature beyond its training range?
-This pilot compares six baselines on 72 one-sided tasks from 20 real tables (v0.2).
+This pilot compares nine baselines on 72 one-sided tasks from 20 real tables (v0.3).
 
 ## Reproduce
 
 Use Python 3.12 in a clean virtual environment. The first run downloads ten archives from [UCI](https://archive.ics.uci.edu/)
 into data/ and checks SHA-256 digests. Subsequent runs work offline.
-The other ten datasets ship with pydataset. Running the script replaces the three CSV files.
+The other ten datasets ship with pydataset. The benchmark regenerates tasks, splits and summary. The comparison script writes paired.csv.
+On macOS install the OpenMP runtime for XGBoost (brew install libomp).
 
 ```sh
 python -m pip install -r requirements.txt
 python bench.py
+python compare.py
 python -m unittest
 ```
 
@@ -22,14 +24,31 @@ for rank, clipping gain and coverage.
 
 | Model | Natural | Matched |
 |---|---:|---:|
+| MLP | 0.995 | 0.879 |
+| CatBoost | 1.034 | 0.946 |
 | Random forest | 1.050 | 0.959 |
+| XGBoost | 1.074 | 0.988 |
 | Decision tree | 1.114 | 1.019 |
 | KNN | 1.143 | 1.054 |
 | Ridge | 1.188 | 1.054 |
 | Mean | 1.800 | 1.714 |
 | Quadratic ridge | 22.591 | 2.591 |
 
-Forest leads both tracks despite zero clipping response. Quadratic ridge has
+MLP has the smallest mean error on both tracks, although its average clipping
+gain is negative. One MLP fit reached the 500-iteration cap. We retained
+the result under the fixed budget. The MLP uses two 64-unit hidden layers,
+standardized inputs and targets, and early stopping on 20% of training rows.
+Both boosting models use 200 rounds, depth 6 and learning rate 0.05.
+
+[Paired comparisons](paired.csv) subtract the v0.2 random forest baseline
+from each model within each dataset after averaging tasks. Negative favors
+the challenger. We resample 20 datasets with replacement 10,000 times
+(seed 42) and report the 2.5th and 97.5th percentiles. Wins count tables
+with lower error. The MLP difference is -0.056 [-0.196, 0.103] on natural
+and -0.080 [-0.157, -0.004] on matched. Intervals are exploratory, without
+multiple-comparison correction or variation over training seeds.
+
+Quadratic ridge has
 an extreme natural error on Seoul humidity (NRMSE above 1500). The raw
 average retains this failure. See average ranks and [individual tasks](tasks.csv)
 for context. Compare matched and natural scores cautiously because the query
@@ -90,3 +109,20 @@ the summary averages eligible tasks only. See the split manifest for all gaps.
 
 Add a fresh scikit-learn compatible regressor to models() to evaluate it.
 Keep preprocessing in the fitted pipeline and avoid tuning on these test rows.
+
+
+## Optional local checkpoints
+
+Install the corresponding model package separately and supply a compatible
+regression checkpoint. These experimental adapters have not been validated
+with weights. Neither model is included in the published scores.
+
+```sh
+python external.py tabicl /path/to/regressor.ckpt runs/tabicl
+python external.py tabpfn /path/to/regressor.ckpt runs/tabpfn
+```
+
+Each call uses eight estimators, seed 42, CUDA by default (override with
+--device cpu), and a new output directory. Compare the resulting splits.csv
+to the published manifest before pooling task scores. Ranks in a standalone
+run only reflect that run. Record package versions and checkpoint hashes.
