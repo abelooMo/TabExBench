@@ -1,10 +1,55 @@
 # TabExBench
 
 How much does a regression model gain from seeing a feature beyond its training range?
-Version 0.4 covers 50 real tables and 164 directional tasks.
+Version 0.5 covers 50 real tables and 164 directional tasks.
 Download [the interactive leaderboard](index.html) and open it locally in a browser.
 The HTML is self-contained. Choose a model, track, table and direction to see
 distance curves, clipping response and individual task errors.
+
+## Robustness and task diagnostics
+
+The v0.4 splits and predictions are unchanged. Open index.html locally to
+sort by mean, median, 90th percentile, average rank or win rate against a
+chosen model. Use the sensitivity selector to omit one table at a time.
+
+- [Metrics](metrics.csv) average tasks within each table before aggregation.
+  P90 and median are across table means. Rank averages within-task ranks.
+  Degradation divides raw OOD RMSE by raw IID RMSE after undoing the two
+  different training SD normalizations. Report the median of table means.
+  Zero IID error gives a missing ratio. Far minus near uses paired bands only.
+  Outside error uses labels beyond training extrema. Both omit empty groups
+  and report the number of contributing tables.
+- [All pairwise comparisons](head_to_head.csv) count strict table wins for
+  the first model and show first minus second mean errors with paired
+  bootstrap intervals. Ties count in the denominator. Filter dimension=all
+  for overall results. [Leave-one-out](influence.csv) recomputes mean error
+  and rank after excluding each dataset. Change is new mean minus original.
+- [Diagnostics](diagnostics.csv) are computed per task and track. The proxy
+  compares five-fold out-of-fold RMSE on training rows alone (shuffled,
+  seed 42). Ridge uses fold-wise scaling and the forest uses 50 trees.
+  Ridge/forest below 0.95 favors Ridge, above 1.05 favors forest. This
+  measures relative predictive fit, not the true function class.
+- Distance groups split at a median gap of one training IQR beyond the edge.
+  Zero IQR means unknown. This classifies whole tasks, unlike the within-task
+  near/middle/far bands. Shift groups use the fraction of queries outside
+  the training min/max of any additional encoded column. Single means zero,
+  mixed means positive but below half, mostly_multi means at least half.
+  New categorical levels can also count. The target mean shift in training
+  SD units, test/train SD ratio and out-of-range share are post hoc only.
+- Filters can change dataset composition. A table can contribute different
+  tasks to several groups. Thresholds are exploratory. Bootstrap intervals
+  do not adjust for multiple comparisons or model selection.
+
+### Ridge vs TabPFN-v2 on the natural CPU suite
+
+| Median gap | Tables | Ridge wins | Ridge mean | TabPFN mean | Difference (95% CI) |
+|---|---:|---:|---:|---:|---:|
+| Below 1 IQR | 42 | 16 | 0.886 | 0.810 | +0.076 [−0.036, 0.200] |
+| At least 1 IQR | 21 | 12 | 2.355 | 2.865 | −0.510 [−2.155, 0.859] |
+
+Omitting Ecdat/Labour in the second group changes Ridge to 2.013 and
+TabPFN-v2 to 1.942. The reported benchmark retains the table. Both
+intervals include zero.
 
 ## Results
 
@@ -50,6 +95,8 @@ On macOS install the OpenMP runtime for XGBoost (brew install libomp).
 python -m pip install -r requirements.txt
 python bench.py
 python compare.py
+python diagnostics.py
+python metrics.py
 python -m unittest
 ```
 

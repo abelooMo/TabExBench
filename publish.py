@@ -38,10 +38,8 @@ def main():
     for filename, frame in [('small.csv', small), ('small_paired.csv', compare(small)),
                             ('paired.csv', compare(base))]:
         frame.to_csv(filename, index=False, float_format='%.9g')
-    cols = ['dataset','axis','side','track','model','ood','iid','rank','near','middle','far','response','gain','n_test']
-    data = [df[cols].to_json(orient='records') for df in (base, small)]
-    template = Path('dashboard.html').read_text()
-    Path('index.html').write_text(template.replace('/*DATA*/', '[' + ','.join(data) + ']'))
+    from metrics import main as refresh
+    refresh()
 
 
 if __name__ == '__main__':

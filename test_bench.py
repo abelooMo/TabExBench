@@ -68,3 +68,32 @@ class Protocol(unittest.TestCase):
         self.assertTrue((groups.n_test.nunique() == 1).all())
         np.testing.assert_allclose(groups.ood.rank(), scores['rank'])
         pd.testing.assert_frame_equal(compare(scores), pd.read_csv('small_paired.csv'))
+
+    def test_diagnostic_groups(self):
+        from metrics import enrich, KEY
+        desc = pd.read_csv('diagnostics.csv')
+        self.assertEqual(len(desc), 306)
+        self.assertFalse(desc.duplicated(KEY).any())
+        self.assertTrue(desc.multi_fraction.between(0, 1).all())
+        df = enrich(pd.read_csv('tasks.csv'), desc)
+        np.testing.assert_allclose(df.n_outside / df.n_test, df.outside_fraction)
+        for _, rows in df.groupby(KEY[:3]):
+            self.assertEqual(rows.ridge_cv.nunique(), 1)
+            self.assertEqual(rows.forest_cv.nunique(), 1)
+
+    def test_robustness(self):
+        df = pd.read_csv('small.csv').query("track == 'natural'")
+        a = df.groupby(['dataset','model']).ood.mean().unstack()
+        query = "scope == 'small' and track == 'natural' and dimension == 'all'"
+        metrics = pd.read_csv('metrics.csv').query(query).set_index('model')
+        np.testing.assert_allclose(metrics.loc[a.columns,'median'], a.median())
+        np.testing.assert_allclose(metrics.loc[a.columns,'p90'], a.quantile(.9))
+        pairs = pd.read_csv('head_to_head.csv').query(query)
+        self.assertEqual(len(pairs), 55)
+        for p in pairs.itertuples():
+            self.assertEqual(p.wins, sum(a[p.first] < a[p.second]))
+            self.assertEqual(p.wins+p.ties+p.losses, len(a))
+        influence = pd.read_csv('influence.csv').query(query)
+        for name, part in influence.groupby('removed'):
+            np.testing.assert_allclose(part.set_index('model').loc[a.columns,'mean_without'],
+                                       a.drop(index=name).mean())
