@@ -1,6 +1,8 @@
 """Dataset-weighted summaries and influence checks from frozen results."""
 from pathlib import Path
 import json
+import re
+from latex2mathml.converter import convert
 from html import escape
 from itertools import combinations
 import numpy as np
@@ -79,6 +81,15 @@ def leaderboard(rows):
                 rows=list(results.values()))
 
 
+def render_math(text):
+    """Compile TeX before inserting dataset names or audit values."""
+    def formula(match):
+        block, inline = match.groups()
+        return convert(block or inline, display='block' if block else 'inline')
+
+    return re.sub(r'\\\[(.+?)\\\]|\\\((.+?)\\\)', formula, text)
+
+
 def protocol(audit):
     from bench import TABLES, EXTRA
     from uci import SPECS
@@ -103,7 +114,7 @@ def protocol(audit):
     counts = audit.support.value_counts()
     summary = f'一致支持 {counts[2]} · 一个支持 {counts[1]} · 均未达标 {counts[0]}'
     text = Path('protocol.html').read_text().replace('<!--COUNTS-->', summary)
-    return text.replace('<!--OPTIONS-->', ''.join(choices)), cards
+    return render_math(text).replace('<!--OPTIONS-->', ''.join(choices)), cards
 
 
 def main():

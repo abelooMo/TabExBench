@@ -165,3 +165,18 @@ class Protocol(unittest.TestCase):
                     for r in board['rows']:
                         self.assertAlmostEqual(a[r['model']].mean(), r['ood'][0])
                         self.assertEqual(r['ood'][3], len(a))
+
+    def test_math_markup(self):
+        import re
+        from pathlib import Path
+        from xml.etree import ElementTree
+        article = Path('index.html').read_text().split('<article')[1].split('</article>')[0]
+        self.assertNotIn('\\', article)
+        self.assertEqual(article.count('display="block"'), 29)
+        expressions = re.findall(r'<math .*?</math>', article, re.S)
+        self.assertEqual(len(expressions), article.count('<math '))
+        for expr in expressions:
+            root = ElementTree.fromstring(expr)
+            self.assertFalse(any(n.tag.endswith('merror') for n in root.iter()))
+        for element in ['mfrac', 'msqrt', 'mtable', 'munderover']:
+            self.assertIn('<'+element, article)

@@ -2,30 +2,41 @@
 <h2>评测流程与任务审计</h2>
 <p>从选表到排名，按下列步骤复现。第 3 节可逐表查看目标、外推变量、实际边界与审计结果。</p>
 <details><summary>01　数据集如何选取？哪些变量进入模型？</summary>
-<p>当前版本沿用人工选定的 50 张公开回归表。40 张来自 pydataset 0.2.0 收录的 R 数据，10 张来自 UCI。选表时考虑数值响应、可解释且有多个有序取值的输入，以及材料、工程、环境、经济等领域的覆盖。计数和葡萄酒质量评分按数值回归处理。没有按本轮模型成绩淘汰数据集，也没有对公开数据总体做随机抽样。</p>
+<p>当前版本沿用人工选定的 50 张公开回归表。40 张来自 pydataset 0.2.0 收录的 \(R\) 数据，10 张来自 UCI。选表时考虑数值响应、可解释且有多个有序取值的输入，以及材料、工程、环境、经济等领域的覆盖。计数和葡萄酒质量评分按数值回归处理。没有按本轮模型成绩淘汰数据集，也没有对公开数据总体做随机抽样。</p>
 <p>任务清单预先指定每张表的预测目标、可外推的数值列及其余输入。每次只沿一个指定数值列切分，其他候选轴仍留作输入。例如混凝土分别沿龄期和水泥量切分，预测抗压强度。共享单车不把可相加得到总量的租赁分项作为输入。清单由 bench.py、extension.py 和 uci.py 生成，可在第 3 节核对。</p>
-<p>R 表按所选列删除不完整行。UCI 按加载后的字段去除重复行及缺失行，电厂只取第一张工作表，葡萄酒只取红酒，首尔租车只取运营时段。指定类别列按整张表的类别词表独热编码。模型需要的数值标准化在各自训练集拟合。重复主体可跨集合，实验衡量特征越界，无法据此判断新主体或未来时段的泛化。</p>
+<p>\(R\) 表按所选列删除不完整行。UCI 按加载后的字段去除重复行及缺失行，电厂只取第一张工作表，葡萄酒只取红酒，首尔租车只取运营时段。指定类别列按整张表的类别词表独热编码。模型需要的数值标准化在各自训练集拟合。重复主体可跨集合，实验衡量特征越界，无法据此判断新主体或未来时段的泛化。</p>
 <p>全量榜覆盖 50 张表、9 个传统基线。小表榜取清洗后不超过 600 行的 42 张表，在相同任务上加入 TabPFN-v2 和 TabICLv2，各使用一个估计器。基础模型可能接触过公开表，尚未核实预训练重叠。切换轨道或审计子集后，以页首实际覆盖数为准。</p>
 </details>
 <details><summary>02　怎样构造高端、低端外推和 IID 对照？</summary>
-<p>一张表有 n 行、p 个编码后的输入列。x<sub>ij</sub> 是第 i 行第 j 列，y<sub>i</sub> 是目标。令 j 为外推列，s 为方向，高端取 +1，低端取 −1。将该列变成有向坐标 v，使两个方向都可以从小到大切分。</p>
-<div class="eq">v<sub>i</sub> = s x<sub>ij</sub>　　 u<sub>1</sub> &lt; … &lt; u<sub>K</sub> = max<sub>i</sub> v<sub>i</sub></div>
-<p>u 是 v 的 K 个不同取值。对前 K−1 个候选边界，数出不超过它的行数 C。选最接近 70% 训练行数的候选，并列取较小的有向边界。𝟙 是条件成立时为 1、否则为 0 的指示函数。</p>
-<div class="eq">C<sub>k</sub> = ∑<sub>i=1…n</sub> 𝟙(v<sub>i</sub> ≤ u<sub>k</sub>)<br>
-k* = min argmin<sub>1≤k&lt;K</sub> |C<sub>k</sub> − 0.70 n|　　 b = u<sub>k*</sub><br>
-T = {i : v<sub>i</sub> ≤ b}　　 Q = {i : v<sub>i</sub> &gt; b}</div>
-<p>T 为训练行，Q 为自然外推测试行，原始单位边界为 s b。同值行始终在同一侧。假设低端边界为 10，则训练值 ≥ 10，测试值 &lt; 10。每个“数据集 × 指定列 × 方向”构成一个任务，共 82 个表内候选轴、164 个方向任务。切分只依赖输入。</p>
-<p>IID 对照用 NumPy 默认随机生成器、种子 42 排列所有行。令 π 为该排列，m = |T| 为外推训练行数，竖线表示集合大小。两次拟合独立使用对应训练行，IID 的测试集不做匹配。</p>
-<div class="eq">T<sub>0</sub> = {π<sub>1</sub>, …, π<sub>m</sub>}　　 Q<sub>0</sub> = {π<sub>m+1</sub>, …, π<sub>n</sub>}</div>
-<p>splits.csv 的 row 与 iid_test_row 分别记录 Q 和 Q₀ 的零起始行号。各自的补集即对应训练集。两列行号不表示样本配对。</p>
+<p>一张表有 \(n\) 行、\(p\) 个编码后的输入列。\(x_{ij}\) 是第 \(i\) 行第 \(j\) 列，\(y_{i}\) 是目标。令 \(j\) 为外推列，\(s\) 为方向，高端取 +1，低端取 −1。将该列变成有向坐标 \(v\)，使两个方向都可以从小到大切分。</p>
+<div class="eq">
+\[v_i=s\,x_{ij},\qquad u_1<\cdots<u_K=\max\limits_i v_i\]
+</div>
+<p>\(u\) 是 \(v\) 的 \(K\) 个不同取值。对前 \(K-1\) 个候选边界，数出不超过它的行数 \(C\)。选最接近 70% 训练行数的候选，并列取较小的有向边界。\(\mathbf{1}\) 是条件成立时为 1、否则为 0 的指示函数。</p>
+<div class="eq">
+\[C_k=\sum\limits_{i=1}^{n}\mathbf{1}\{v_i\le u_k\}\]
+\[k^\star=\min\,\mathrm{arg\,min}_{1\le k<K}\left|C_k-0.70n\right|,\qquad b=u_{k^\star}\]
+\[T=\{i:v_i\le b\},\qquad Q=\{i:v_i>b\}\]
+</div>
+<p>\(T\) 为训练行，\(Q\) 为自然外推测试行，原始单位边界为 \(s\,b\)。同值行始终在同一侧。假设低端边界为 10，则训练值 ≥ 10，测试值 &lt; 10。每个“数据集 × 指定列 × 方向”构成一个任务，共 82 个表内候选轴、164 个方向任务。切分只依赖输入。</p>
+<p>IID 对照用 NumPy 默认随机生成器、种子 42 排列所有行。令 \(\pi\) 为该排列，\(m=|T|\) 为外推训练行数，竖线表示集合大小。两次拟合独立使用对应训练行，IID 的测试集不做匹配。</p>
+<div class="eq">
+\[T_0=\{\pi_1,\ldots,\pi_m\}\]
+\[Q_0=\{\pi_{m+1},\ldots,\pi_n\}\]
+</div>
+<p>splits.csv 的 row 与 iid_test_row 分别记录 \(Q\) 和 \(Q_0\) 的零起始行号。各自的补集即对应训练集。两列行号不表示样本配对。</p>
 </details>
 <details id="audit"><summary>03　外推变量有预测价值吗？逐任务查看审计结果</summary>
-<p>审计只使用 T。把 T 按相同的五折随机划分做折外预测，种子 42。每次用四折训练，在剩下一折预测。基准使用该次四折的目标均值。两个探针分别是折内标准化的 Ridge（α = 1）和随机森林（50 棵树，种子 42）。每个探针先用全部输入拟合，再删去第 j 列重新拟合，其余设置不变。</p>
-<div class="eq">E<sub>r</sub> = √[(1/m) ∑<sub>i∈T</sub> (y<sub>i</sub> − ŷ<sub>i,r</sub>)²]<br>
-P = 1 − E<sub>全</sub> / E<sub>均值</sub>　　 I<sub>j</sub> = 1 − E<sub>全</sub> / E<sub>删 j</sub></div>
-<p>r 表示均值、全特征或删列方案。ŷ 是未见过该行的折内模型给出的预测。E 在所有折外行上合并计算，单位与目标一致。P 表示全模型相对均值的误差降幅，衡量可预测性。I<sub>j</sub> 表示加入外推列相对删列模型的误差降幅，衡量其他特征已知时的增量价值。</p>
-<div class="eq">H = ∑<sub>r∈{Ridge, Forest}</sub> 𝟙(P<sub>r</sub> ≥ 0.05 且 I<sub>j,r</sub> ≥ 0.05)</div>
-<p>每个探针必须同时满足两项要求，分母为零时不计通过。H = 2 表示两个探针一致支持，H = 1 表示仅一个支持，H = 0 表示均未达标。榜单默认保留全部任务，可限制为 H ≥ 1 或 H = 2。两个轨道共用同一审计。5% 是探索性阈值，未做显著性筛选。强相关列可替代外推列，小样本估计也可能不稳。通过审计只能说明在训练范围内有增量信息，不能证明范围外规律延续或存在因果效应。</p>
+<p>审计只使用 \(T\)。把 \(T\) 按相同的五折随机划分做折外预测，种子 42。每次用四折训练，在剩下一折预测。基准使用该次四折的目标均值。两个探针分别是折内标准化的 Ridge（\(\alpha=1\)）和随机森林（50 棵树，种子 42）。每个探针先用全部输入拟合，再删去第 \(j\) 列重新拟合，其余设置不变。</p>
+<div class="eq">
+\[E_r=\sqrt{\frac{1}{m}\sum\limits_{i\in T}(y_i-\hat y_{i,r})^2}\]
+\[P=1-\frac{E_{\mathrm{full}}}{E_{\mathrm{mean}}},\qquad I_j=1-\frac{E_{\mathrm{full}}}{E_{-j}}\]
+</div>
+<p>误差下标 \(r\) 分别取 \(\mathrm{mean}\)（均值）、\(\mathrm{full}\)（全特征）或 \(-j\)（删列）。\(\hat y\) 是未见过该行的折内模型给出的预测。\(E\) 在所有折外行上合并计算，单位与目标一致。\(P\) 表示全模型相对均值的误差降幅，衡量可预测性。\(I_{j}\) 表示加入外推列相对删列模型的误差降幅，衡量其他特征已知时的增量价值。</p>
+<div class="eq">
+\[H=\sum\limits_{r\in\{\mathrm{Ridge},\,\mathrm{Forest}\}}\mathbf{1}\{P_r\ge 0.05\ \land\ I_{j,r}\ge 0.05\}\]
+</div>
+<p>计数式中 \(r\) 表示探针，\(\land\) 表示两个条件同时成立。每个探针必须同时满足两项要求，分母为零时不计通过。\(H=2\) 表示两个探针一致支持，\(H=1\) 表示仅一个支持，\(H=0\) 表示均未达标。榜单默认保留全部任务，可限制为 \(H\ge 1\) 或 \(H=2\)。两个轨道共用同一审计。5% 是探索性阈值，未做显著性筛选。强相关列可替代外推列，小样本估计也可能不稳。通过审计只能说明在训练范围内有增量信息，不能证明范围外规律延续或存在因果效应。</p>
 <div class="inspect">
 <strong>全部 164 个方向任务 · <!--COUNTS--></strong>
 <p>此处独立查看完整清单，不改变上方榜单。</p>
@@ -34,44 +45,67 @@ P = 1 − E<sub>全</sub> / E<sub>均值</sub>　　 I<sub>j</sub> = 1 − E<sub
 </div>
 </details>
 <details><summary>04　Natural 和 Matched 如何区分？怎样划分近、中、远？</summary>
-<p>两个轨道共用训练集和预测。Natural 取全部 Q。Matched 删去第 j 列再计算距离。对其余编码列 ℓ，μ<sub>ℓ</sub> 和 σ<sub>ℓ</sub> 是 T 上的均值和总体标准差，常量列的除数改为 1。z 是标准化值，h 是候选训练行，g 是最近邻的均方根距离。</p>
-<div class="eq">z<sub>iℓ</sub> = (x<sub>iℓ</sub> − μ<sub>ℓ</sub>) / σ<sub>ℓ</sub><br>
-g<sub>i</sub> = min<sub>h∈T</sub> √[(1/(p−1)) ∑<sub>ℓ≠j</sub> (z<sub>iℓ</sub> − z<sub>hℓ</sub>)²]<br>
-Q<sub>M</sub> = {i ∈ Q : g<sub>i</sub> ≤ 0.5}　　 覆盖率 = |Q<sub>M</sub>| / |Q|</div>
-<p>同一训练邻居可以重复使用。只对 |Q<sub>M</sub>| ≥ 10 的任务报告匹配分数。全量榜有 142 个匹配任务，覆盖 44 张表。下文用 S 表示当前测试行，按轨道取 Q 或 Q<sub>M</sub>。匹配只能约束已观测协变量。</p>
-<div class="eq">d<sub>i</sub> = (v<sub>i</sub> − b) / [q<sub>0.75</sub>(v<sub>T</sub>) − q<sub>0.25</sub>(v<sub>T</sub>)]</div>
-<p>q<sub>a</sub> 是训练有向坐标的 a 分位数。d 是越界距离，以训练四分位距为单位，分母为零则缺失。榜单近中远按自然测试集 Q 的不同取值分组。将 K−k* 个取值从近到远排列，尽量等分三段，余数由靠前各段依次多取一个。仅两种取值时分近和远，仅一种时只有近。Matched 沿用这些分组，再与 S 取交集。它们不代表跨表固定距离阈值。</p>
+<p>两个轨道共用训练集和预测。Natural 取全部 \(Q\)。Matched 删去第 \(j\) 列再计算距离。对其余编码列 \(\ell\)，\(\mu_{\ell}\) 和 \(\sigma_{\ell}\) 是 \(T\) 上的均值和总体标准差，常量列的除数改为 1。\(z\) 是标准化值，\(h\) 是候选训练行，\(g\) 是最近邻的均方根距离。</p>
+<div class="eq">
+\[z_{i\ell}=\frac{x_{i\ell}-\mu_\ell}{\sigma_\ell}\]
+\[g_i=\min\limits_{h\in T}\sqrt{\frac{1}{p-1}\sum\limits_{\ell\ne j}(z_{i\ell}-z_{h\ell})^2}\]
+\[Q_M=\{i\in Q:g_i\le 0.5\},\qquad \mathrm{Coverage}=\frac{|Q_M|}{|Q|}\]
+</div>
+<p>同一训练邻居可以重复使用。只对 \(|Q_M|\ge 10\) 的任务报告匹配分数。全量榜有 142 个匹配任务，覆盖 44 张表。下文用 \(S\) 表示当前测试行，按轨道取 \(Q\) 或 \(Q_{M}\)。匹配只能约束已观测协变量。</p>
+<div class="eq">
+\[d_i=\frac{v_i-b}{q_{0.75}(v_T)-q_{0.25}(v_T)}\]
+</div>
+<p>\(q_{a}\) 是训练有向坐标的 \(a\) 分位数。\(d\) 是越界距离，以训练四分位距为单位，分母为零则缺失。榜单近中远按自然测试集 \(Q\) 的不同取值分组。将 \(K-k^\star\) 个取值从近到远排列，尽量等分三段，余数由靠前各段依次多取一个。仅两种取值时分近和远，仅一种时只有近。Matched 沿用这些分组，再与 \(S\) 取交集。它们不代表跨表固定距离阈值。</p>
 </details>
 <details><summary>05　榜单的每一列如何计算？</summary>
-<p>对任意非空行集 A，|A| 是样本数。f 是在外推训练集 T 上拟合的模型，f₀ 是同一种模型在 IID 训练集 T₀ 上单独拟合的结果。x<sub>i</sub> 表示一整行输入。R 为原始均方根误差，ȳ 和 σ 为目标均值和总体标准差。</p>
-<div class="eq">R(f,A) = √[(1/|A|) ∑<sub>i∈A</sub> (y<sub>i</sub> − f(x<sub>i</sub>))²]<br>
-ȳ(A) = (1/|A|) ∑<sub>i∈A</sub> y<sub>i</sub>　　 σ(A) = √[(1/|A|) ∑<sub>i∈A</sub> (y<sub>i</sub> − ȳ(A))²]</div>
+<p>对任意非空行集 \(A\)，\(|A|\) 是样本数。\(f\) 是在外推训练集 \(T\) 上拟合的模型，\(f_0\) 是同一种模型在 IID 训练集 \(T_0\) 上单独拟合的结果。\(x_{i}\) 表示一整行输入。\(R\) 为原始均方根误差，\(\bar y\) 和 \(\sigma\) 为目标均值和总体标准差。</p>
+<div class="eq">
+\[R(f,A)=\sqrt{\frac{1}{|A|}\sum\limits_{i\in A}\left(y_i-f(x_i)\right)^2}\]
+\[\bar y(A)=\frac{1}{|A|}\sum\limits_{i\in A}y_i\]
+\[\sigma(A)=\sqrt{\frac{1}{|A|}\sum\limits_{i\in A}\left(y_i-\bar y(A)\right)^2}\]
+</div>
 <h4>IID、OOD 与退化倍数</h4>
-<div class="eq">IID = R(f₀,Q₀) / σ(T₀)　　 OOD = R(f,S) / σ(T)<br>
-D = R(f,S) / R(f₀,Q₀) = (OOD / IID) · σ(T) / σ(T₀)</div>
-<p>前两列是分别按各自训练标签标准差归一化的误差。D 用原始单位比较，D = 2 表示外推误差为 IID 的两倍。直接相除两个归一化分数会遗漏尺度差异。</p>
+<div class="eq">
+\[\mathrm{IID}=\frac{R(f_0,Q_0)}{\sigma(T_0)},\qquad \mathrm{OOD}=\frac{R(f,S)}{\sigma(T)}\]
+\[D=\frac{R(f,S)}{R(f_0,Q_0)}=\frac{\mathrm{OOD}}{\mathrm{IID}}\cdot\frac{\sigma(T)}{\sigma(T_0)}\]
+</div>
+<p>前两列是分别按各自训练标签标准差归一化的误差。\(D\) 用原始单位比较，\(D=2\) 表示外推误差为 IID 的两倍。直接相除两个归一化分数会遗漏尺度差异。</p>
 <h4>近距、中距、远距</h4>
-<div class="eq">N<sub>k</sub> = R(f, S ∩ B<sub>k</sub>) / σ(T)　　 k ∈ {近, 中, 远}</div>
-<p>B<sub>k</sub> 表示第 4 节的距离组。三个误差使用同一训练集尺度。空组缺失，跨列比较要核对有效表数。</p>
+<div class="eq">
+\[N_k=\frac{R(f,S\cap B_k)}{\sigma(T)},\qquad k\in\{\mathrm{near},\mathrm{mid},\mathrm{far}\}\]
+</div>
+<p>\(B_{k}\) 表示第 4 节的距离组。三个误差使用同一训练集尺度。空组缺失，跨列比较要核对有效表数。</p>
 <h4>外推增益</h4>
-<div class="eq">x′<sub>iℓ</sub> = s b（ℓ = j），否则 x′<sub>iℓ</sub> = x<sub>iℓ</sub><br>
-R<sub>截</sub> = √[(1/|S|) ∑<sub>i∈S</sub> (y<sub>i</sub> − f(x′<sub>i</sub>))²]　　 G = 1 − R(f,S) / R<sub>截</sub></div>
-<p>只把外推列替换成原始训练边界，其余列不变，使用同一已拟合模型。G = 10% 表示保留越界数值使误差比截断后低 10%。G 为负表示截断更准，截断误差接近零时负值可能很大。</p>
+<div class="eq">
+\[x'_{i\ell}=\begin{cases}s\,b & \ell=j\\ x_{i\ell} & \ell\ne j\end{cases}\]
+\[R_{\mathrm{clip}}=\sqrt{\frac{1}{|S|}\sum\limits_{i\in S}\left(y_i-f(x'_i)\right)^2}\]
+\[G=1-\frac{R(f,S)}{R_{\mathrm{clip}}}\]
+</div>
+<p>只把外推列替换成原始训练边界，其余列不变，使用同一已拟合模型。\(G=10\%\) 表示保留越界数值使误差比截断后低 10%。\(G\) 为负表示截断更准，截断误差接近零时负值可能很大。</p>
 <h4>目标越界（沿用的补充列）</h4>
-<div class="eq">U = {i ∈ S : y<sub>i</sub> &lt; min<sub>h∈T</sub> y<sub>h</sub> 或 y<sub>i</sub> &gt; max<sub>h∈T</sub> y<sub>h</sub>}<br>
-N<sub>越界</sub> = R(f,U) / σ(T)</div>
-<p>只在完成预测后划出 U。测试目标不参与边界、匹配或审计选择。本版不新增按目标划分的任务。</p>
+<div class="eq">
+\[U=\left\{i\in S:y_i\notin\left[\min\limits_{h\in T}y_h,\max\limits_{h\in T}y_h\right]\right\}\]
+\[N_{\mathrm{out}}=\frac{R(f,U)}{\sigma(T)}\]
+</div>
+<p>只在完成预测后划出 \(U\)。测试目标不参与边界、匹配或审计选择。本版不新增按目标划分的任务。</p>
 <h4>平均名次</h4>
-<div class="eq">r<sub>a,t</sub> = 1 + ∑<sub>c≠a</sub> 𝟙(e<sub>c,t</sub> &lt; e<sub>a,t</sub>) + ½ ∑<sub>c≠a</sub> 𝟙(e<sub>c,t</sub> = e<sub>a,t</sub>)</div>
-<p>t 为当前任务，a 为候选模型，c 遍历同榜其余模型，e 是任务 OOD NRMSE。误差最小排第一，并列取平均名次。按第 6 节跨任务和表聚合 r。行首序号仅表示当前排序位置。</p>
+<div class="eq">
+\[r_{a,t}=1+\sum\limits_{c\ne a}\mathbf{1}\{e_{c,t}<e_{a,t}\}+\frac{1}{2}\sum\limits_{c\ne a}\mathbf{1}\{e_{c,t}=e_{a,t}\}\]
+</div>
+<p>\(t\) 为当前任务，\(a\) 为候选模型，\(c\) 遍历同榜其余模型，\(e\) 是任务 OOD NRMSE。误差最小排第一，并列取平均名次。按第 6 节跨任务和表聚合 \(r\)。行首序号仅表示当前排序位置。</p>
 </details>
 <details><summary>06　如何跨表汇总、计算置信区间和复现？</summary>
-<p>先选定范围、轨道、审计条件。令 z<sub>a,t</sub> 为模型 a 的任一任务指标，A<sub>a,d</sub> 为数据表 d 上该指标有效的任务集。空组和未定义比值不作零分。每个指标只保留所有参评模型都有表内均值的表，记为集合 𝒟，表数 L = |𝒟|。</p>
-<div class="eq">M<sub>a,d</sub> = (1/|A<sub>a,d</sub>|) ∑<sub>t∈A<sub>a,d</sub></sub> z<sub>a,t</sub>　　 M<sub>a</sub> = (1/L) ∑<sub>d∈𝒟</sub> M<sub>a,d</sub></div>
+<p>先选定范围、轨道、审计条件。令 \(z_{a,t}\) 为模型 \(a\) 的任一任务指标，\(A_{a,d}\) 为数据表 \(d\) 上该指标有效的任务集。空组和未定义比值不作零分。每个指标只保留所有参评模型都有表内均值的表，记为集合 \(\mathcal{D}\)，表数 \(L=|\mathcal{D}|\)。</p>
+<div class="eq">
+\[M_{a,d}=\frac{1}{|A_{a,d}|}\sum\limits_{t\in A_{a,d}}z_{a,t}\]
+\[M_a=\frac{1}{L}\sum\limits_{d\in\mathcal{D}}M_{a,d}\]
+</div>
 <p>先算每张表的均值，再让每张表占相同权重。退化倍数、外推增益也先逐任务计算。单个小任务与大任务在同一表内权重相同，少数极端值会影响均值。</p>
-<div class="eq">M*<sub>a,r</sub> = (1/L) ∑<sub>k=1…L</sub> M<sub>a,d(r,k)</sub>　　 r = 1, …, 10,000<br>
-CI<sub>95%</sub> = [q<sub>0.025</sub>(M*<sub>a</sub>), q<sub>0.975</sub>(M*<sub>a</sub>)]</div>
-<p>d(r,k) 是第 r 轮从 𝒟 等概率有放回抽到的第 k 张表。同列所有模型共用抽样索引，种子 42。M*<sub>a</sub> 是一万轮均值的集合。区间描述跨表波动，未包含多训练种子的波动。判断两个模型的差异需对每轮差值取分位数，不能只看单模型区间是否重叠。</p>
+<div class="eq">
+\[M^\ast_{a,r}=\frac{1}{L}\sum\limits_{k=1}^{L}M_{a,d(r,k)},\qquad r=1,\ldots,10\,000\]
+\[\mathrm{CI}_{95\%}=\left[q_{0.025}(M^\ast_a),\,q_{0.975}(M^\ast_a)\right]\]
+</div>
+<p>\(d(r,k)\) 是第 \(r\) 轮从 \(\mathcal{D}\) 等概率有放回抽到的第 \(k\) 张表。同列所有模型共用抽样索引，种子 42。\(M^\ast_a\) 是一万轮均值的集合。区间描述跨表波动，未包含多训练种子的波动。判断两个模型的差异需对每轮差值取分位数，不能只看单模型区间是否重叠。</p>
 <p>复现顺序为 bench.py 生成切分与基础结果，diagnostics.py 计算任务尺度，audit.py 核对切分并审计，metrics.py 读取已发布的 tasks.csv、small.csv 等结果生成此页。基础模型的运行参数和权重摘要见 <a href="https://github.com/abelooMo/TabExBench">项目说明</a>。详细审计结果见 <a href="https://github.com/abelooMo/TabExBench/blob/main/audit.csv">audit.csv</a>。</p>
 </details>
 </article>

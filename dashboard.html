@@ -33,7 +33,13 @@ p{font-size:13px;line-height:1.8}
 article{max-width:990px;margin:36px auto 0}h2{font-size:21px}details{background:white;border:1px solid #dae2e6;border-radius:10px;margin:10px 0;padding:0 22px}
 summary{cursor:pointer;padding:17px 0;font-size:16px;font-weight:650;color:#185851}
 article p,.task{font-size:15px;line-height:1.9;color:#344d57}
-.eq{font:18px/2 Georgia,serif;padding:10px 16px;background:#f0f7f5;border-left:3px solid #218171;overflow:auto}
+.eq{margin:18px 0;padding:16px 12px;background:#f7faf9;border:1px solid #e0ebe7;border-radius:9px;overflow-x:auto}
+article math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;color:#142f35}
+article math[display="inline"]{font-size:1.09em}
+.eq math{font-size:clamp(16px,1.8vw,20px);width:max-content;min-width:100%;margin:0;math-style:normal}
+.eq math+math{margin-top:1.15em}
+.eq mtd{text-align:left;padding:3px 10px}
+@media(max-width:600px){details{padding:0 12px}.eq{padding:14px 8px}}
 h4{margin:18px 0 8px;font-size:15px}.inspect{background:#f4f6f7;margin-bottom:20px;padding:16px;border-radius:8px}
 .task{border-top:1px solid #d8e2e2;padding:10px 0;font-variant-numeric:tabular-nums}
 a{color:#006551}
