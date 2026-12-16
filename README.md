@@ -1,7 +1,43 @@
 # TabExBench
 
 How much does a regression model gain from seeing a feature beyond its training range?
-This pilot compares nine baselines on 72 one-sided tasks from 20 real tables (v0.3).
+Version 0.4 covers 50 real tables and 164 directional tasks.
+Download [the interactive leaderboard](index.html) and open it locally in a browser.
+The HTML is self-contained. Choose a model, track, table and direction to see
+distance curves, clipping response and individual task errors.
+
+## Results
+
+Dataset-weighted NRMSE, lower is better. Each pair of columns uses the same
+tasks for all participating models. The full suite has 50 natural and 44 matched
+tables. The CPU suite includes every table with at most 600 cleaned rows
+(42 natural, 36 matched). Dashes indicate evaluations outside the run budget.
+
+| Model | Full natural | Full matched | CPU natural | CPU matched |
+|---|---:|---:|---:|---:|
+| Ridge | 1.230 | 0.944 | 1.252 | 0.940 |
+| MLP | 1.248 | 0.837 | 1.323 | 0.867 |
+| TabPFN-v2 | — | — | 1.385 | 0.850 |
+| TabICLv2 | — | — | 1.472 | 0.926 |
+| Forest | 1.469 | 0.975 | 1.587 | 1.014 |
+| CatBoost | 1.494 | 0.959 | 1.628 | 1.003 |
+| XGBoost | 1.525 | 0.992 | 1.655 | 1.034 |
+| Tree | 1.544 | 1.029 | 1.665 | 1.062 |
+| KNN | 1.552 | 1.041 | 1.679 | 1.084 |
+| Mean | 2.130 | 1.618 | 2.263 | 1.668 |
+| Quadratic | 18.759 | 1.934 | 12.112 | 1.476 |
+
+On the CPU suite Ridge has the lowest mean natural error. TabPFN-v2 has the
+best average task rank and the lowest matched error. Extreme errors affect the
+mean, so inspect [all baseline tasks](tasks.csv) and [CPU tasks](small.csv).
+One MLP fit reached the fixed 500-iteration cap.
+
+[Full](paired.csv) and [CPU](small_paired.csv) paired intervals use 10,000
+dataset bootstrap draws with replacement, seed 42. Each draw averages
+per-table model minus forest errors across the eligible tables for that track.
+Negative favors the challenger. Intervals use the 2.5 and 97.5 percentiles.
+They omit training seed variability and multiple-testing correction. Prior
+exposure of pretrained models to these public tables has not been audited.
 
 ## Reproduce
 
@@ -17,42 +53,14 @@ python compare.py
 python -m unittest
 ```
 
-## Pilot results
+## Additional tables
 
-Mean normalized RMSE across datasets, lower is better. See [summary](summary.csv)
-for rank, clipping gain and coverage.
-
-| Model | Natural | Matched |
-|---|---:|---:|
-| MLP | 0.995 | 0.879 |
-| CatBoost | 1.034 | 0.946 |
-| Random forest | 1.050 | 0.959 |
-| XGBoost | 1.074 | 0.988 |
-| Decision tree | 1.114 | 1.019 |
-| KNN | 1.143 | 1.054 |
-| Ridge | 1.188 | 1.054 |
-| Mean | 1.800 | 1.714 |
-| Quadratic ridge | 22.591 | 2.591 |
-
-MLP has the smallest mean error on both tracks, although its average clipping
-gain is negative. One MLP fit reached the 500-iteration cap. We retained
-the result under the fixed budget. The MLP uses two 64-unit hidden layers,
-standardized inputs and targets, and early stopping on 20% of training rows.
-Both boosting models use 200 rounds, depth 6 and learning rate 0.05.
-
-[Paired comparisons](paired.csv) subtract the v0.2 random forest baseline
-from each model within each dataset after averaging tasks. Negative favors
-the challenger. We resample 20 datasets with replacement 10,000 times
-(seed 42) and report the 2.5th and 97.5th percentiles. Wins count tables
-with lower error. The MLP difference is -0.056 [-0.196, 0.103] on natural
-and -0.080 [-0.157, -0.004] on matched. Intervals are exploratory, without
-multiple-comparison correction or variation over training seeds.
-
-Quadratic ridge has
-an extreme natural error on Seoul humidity (NRMSE above 1500). The raw
-average retains this failure. See average ranks and [individual tasks](tasks.csv)
-for context. Compare matched and natural scores cautiously because the query
-populations differ.
+[The extension registry](extension.py) defines the 30 added pydataset tables
+by R package, response, axes and controls. They include glass, pulp fiber,
+rubber abrasion, rock permeability, ethanol combustion and seismic acceleration.
+A few small experiments have only nine natural test rows. Repeated subjects,
+sites and time points can occur on both sides. These splits test feature
+extrapolation, without any claim of causal identification or future forecasting.
 
 ## UCI extension
 
@@ -75,9 +83,8 @@ only. Wine uses red wine. These are feature splits, including for seasonal data.
 | [Seoul](https://archive.ics.uci.edu/dataset/560) | Hourly rentals | Temperature, humidity |
 | [Wine quality](https://archive.ics.uci.edu/dataset/186) | Quality score | Alcohol, fixed acidity |
 
-Matched scores require at least ten eligible rows. High MRT distance retains
-only three, leaving 71 matched tasks and all 72 natural tasks. Coverage in
-the summary averages eligible tasks only. See the split manifest for all gaps.
+Matched scores require at least ten eligible rows. This excludes 22 tasks
+from the matched analysis, leaving 142. Coverage averages eligible tasks only.
 
 ## Protocol
 
@@ -111,18 +118,24 @@ Add a fresh scikit-learn compatible regressor to models() to evaluate it.
 Keep preprocessing in the fitted pipeline and avoid tuning on these test rows.
 
 
-## Optional local checkpoints
+## Reproduce the CPU comparison and dashboard
 
-Install the corresponding model package separately and supply a compatible
-regression checkpoint. These experimental adapters have not been validated
-with weights. Neither model is included in the published scores.
+Use the official [TabICLv2](https://huggingface.co/jingang/TabICL) and
+[TabPFN-v2](https://huggingface.co/Prior-Labs/TabPFN-v2-reg) regression
+checkpoints. Verify their names and SHA-256 digests against [weights.json](weights.json).
+Place them under runs/ and use new output directories. No weights are redistributed.
 
 ```sh
-python external.py tabicl /path/to/regressor.ckpt runs/tabicl
-python external.py tabpfn /path/to/regressor.ckpt runs/tabpfn
+python -m pip install torch==2.8.0 tabicl==2.2.1 tabpfn==2.2.1
+export TABPFN_DISABLE_TELEMETRY=1
+python external.py tabicl runs/tabicl-regressor-v2-20260212.ckpt runs/tabicl --device cpu --max-rows 600 --estimators 1
+python external.py tabpfn runs/tabpfn-v2-regressor.ckpt runs/tabpfn --device cpu --max-rows 600 --estimators 1
+python publish.py
+python -m unittest
 ```
 
-Each call uses eight estimators, seed 42, CUDA by default (override with
---device cpu), and a new output directory. Compare the resulting splits.csv
-to the published manifest before pooling task scores. Ranks in a standalone
-run only reflect that run. Record package versions and checkpoint hashes.
+Each checkpoint uses one estimator and seed 42. No sub-sampling is applied
+within an eligible table. The other eight tables are untested for these two
+models. The full leaderboard retains the nine conventional baselines.
+The publisher checks query counts and task identities and recomputes ranks
+on the common subset. The dashboard template is [dashboard.html](dashboard.html).

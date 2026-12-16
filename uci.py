@@ -52,7 +52,8 @@ def archive(i, slug):
 def read(i, z):
     if i in (165, 294, 477):
         filename = next(f for f in z.namelist() if f.endswith(('.xls', '.xlsx')))
-        df = pd.read_excel(z.open(filename), sheet_name=0)
+        with z.open(filename) as source:
+            df = pd.read_excel(source, sheet_name=0)
         if i == 165:
             df.columns = 'cement slag ash water plasticizer coarse fine age strength'.split()
         if i == 477:

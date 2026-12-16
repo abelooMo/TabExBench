@@ -1,5 +1,6 @@
-"""TabExBench v0.3: deterministic two-sided regression tasks."""
+"""TabExBench v0.4: deterministic two-sided regression tasks."""
 import tarfile
+from extension import EXTRA
 from uci import uci_tables
 from scipy.spatial.distance import cdist
 from importlib.metadata import distribution
@@ -39,7 +40,7 @@ def tables():
     yield from uci_tables()
     archive = distribution('pydataset').locate_file('pydataset/resources.tar.gz')
     with tarfile.open(archive) as tar:
-        for name, (target, axes, extra, cats) in TABLES.items():
+        for name, (target, axes, extra, cats) in (TABLES | EXTRA).items():
             path = f'resources/rdata/csv/{name}.csv'
             df = pd.read_csv(tar.extractfile(path), index_col=0)
             cols = axes.split() + extra.split() + cats.split()
