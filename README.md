@@ -1,12 +1,13 @@
 # TabExBench
 
 How much does a regression model gain from seeing a feature beyond its training range?
-This pilot compares six baselines on 32 one-sided tasks from ten real tables.
+This pilot compares six baselines on 72 one-sided tasks from 20 real tables (v0.2).
 
 ## Reproduce
 
-Use Python 3.12 in a clean virtual environment. Installation includes the data archive.
-The benchmark runs offline and regenerates the three CSV files.
+Use Python 3.12 in a clean virtual environment. The first run downloads ten archives from [UCI](https://archive.ics.uci.edu/)
+into data/ and checks SHA-256 digests. Subsequent runs work offline.
+The other ten datasets ship with pydataset. Running the script replaces the three CSV files.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -21,20 +22,47 @@ for rank, clipping gain and coverage.
 
 | Model | Natural | Matched |
 |---|---:|---:|
-| Ridge | 0.980 | 0.925 |
-| Random forest | 1.117 | 0.975 |
-| Decision tree | 1.157 | 1.020 |
-| KNN | 1.226 | 1.077 |
-| Quadratic ridge | 1.724 | 1.648 |
-| Mean | 1.903 | 1.794 |
+| Random forest | 1.050 | 0.959 |
+| Decision tree | 1.114 | 1.019 |
+| KNN | 1.143 | 1.054 |
+| Ridge | 1.188 | 1.054 |
+| Mean | 1.800 | 1.714 |
+| Quadratic ridge | 22.591 | 2.591 |
 
-Ridge has the lowest average natural error, yet its average clipping gain
-is negative. Inspect [individual tasks](tasks.csv) before interpreting averages.
-A small clipped error can amplify negative gains.
+Forest leads both tracks despite zero clipping response. Quadratic ridge has
+an extreme natural error on Seoul humidity (NRMSE above 1500). The raw
+average retains this failure. See average ranks and [individual tasks](tasks.csv)
+for context. Compare matched and natural scores cautiously because the query
+populations differ.
+
+## UCI extension
+
+[Loader and checksums](uci.py) specify source URLs, column order and controls.
+The first worksheet alone is used for the power plant. Remove duplicate records
+and incomplete rows in the loaded UCI frames. Bike features omit rental
+subtotals, apparent temperature and dew point. Seoul includes operating hours
+only. Wine uses red wine. These are feature splits, including for seasonal data.
+
+| UCI dataset | Target | Held-out axes |
+|---|---|---|
+| [Concrete](https://archive.ics.uci.edu/dataset/165) | Strength | Age, cement |
+| [Airfoil](https://archive.ics.uci.edu/dataset/291) | Noise | Frequency, velocity |
+| [Power plant](https://archive.ics.uci.edu/dataset/294) | Electrical output | Temperature, exhaust vacuum |
+| [Yacht](https://archive.ics.uci.edu/dataset/243) | Resistance | Froude number, prismatic coefficient |
+| [Auto MPG](https://archive.ics.uci.edu/dataset/9) | MPG | Weight, horsepower |
+| [Abalone](https://archive.ics.uci.edu/dataset/1) | Rings | Length, diameter |
+| [Bike sharing](https://archive.ics.uci.edu/dataset/275) | Daily rentals | Temperature, humidity |
+| [Real estate](https://archive.ics.uci.edu/dataset/477) | Unit price | House age, MRT distance |
+| [Seoul](https://archive.ics.uci.edu/dataset/560) | Hourly rentals | Temperature, humidity |
+| [Wine quality](https://archive.ics.uci.edu/dataset/186) | Quality score | Alcohol, fixed acidity |
+
+Matched scores require at least ten eligible rows. High MRT distance retains
+only three, leaving 71 matched tasks and all 72 natural tasks. Coverage in
+the summary averages eligible tasks only. See the split manifest for all gaps.
 
 ## Protocol
 
-- Data come from [pydataset 0.2.0](https://pypi.org/project/pydataset/0.2.0/).
+- The original ten tables come from [pydataset 0.2.0](https://pypi.org/project/pydataset/0.2.0/).
   The TABLES registry in [bench.py](bench.py) lists the original R package/table,
   target, axes, additional predictors and categorical controls in order.
   See the corresponding R documentation for original studies and terms.

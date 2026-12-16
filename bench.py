@@ -1,5 +1,7 @@
-"""TabExBench v0.1: deterministic two-sided regression tasks."""
+"""TabExBench v0.2: deterministic two-sided regression tasks."""
 import tarfile
+from uci import uci_tables
+from scipy.spatial.distance import cdist
 from importlib.metadata import distribution
 from pathlib import Path
 
@@ -29,6 +31,7 @@ TABLES = {
 
 
 def tables():
+    yield from uci_tables()
     archive = distribution('pydataset').locate_file('pydataset/resources.tar.gz')
     with tarfile.open(archive) as tar:
         for name, (target, axes, extra, cats) in TABLES.items():
@@ -57,8 +60,13 @@ def split(v):
 def match(train, test, j):
     scaler = StandardScaler().fit(np.delete(train, j, axis=1))
     a, b = [scaler.transform(np.delete(x, j, axis=1)) for x in (train, test)]
-    dist = np.sqrt(np.mean((b[:, None] - a)**2, axis=2))
-    return dist.argmin(1), dist.min(1)
+    # Bound memory independently of query count.
+    indices, gaps = [], []
+    for start in range(0, len(b), 128):
+        dist = cdist(b[start:start+128], a)
+        indices.extend(dist.argmin(1))
+        gaps.extend(dist.min(1) / np.sqrt(a.shape[1]))
+    return np.array(indices), np.array(gaps)
 
 
 def models():
@@ -96,7 +104,7 @@ def evaluate(name, x, y, j, axis, sign, manifest):
         reg.fit(x[tr], y[tr])
         p, c = reg.predict(x[te]), reg.predict(clipped)
         for track, mask in [('natural', gap >= 0), ('matched', gap <= .5)]:
-            if not mask.any():
+            if track == "matched" and mask.sum() < 10:
                 continue
             truth = y[te][mask]
             pred = p[mask]
@@ -122,9 +130,12 @@ def main():
         for j, axis in enumerate(axes):
             for sign in (1, -1):
                 rows.extend(evaluate(name, x, y, j, axis, sign, manifest))
+    report(pd.DataFrame(rows), manifest)
+
+
+def report(df, manifest):
     out = Path('.')
     out.mkdir(exist_ok=True)
-    df = pd.DataFrame(rows)
     df['rank'] = df.groupby(['dataset','axis','side','track']).ood.rank()
     keys = ['track','model']
     metrics = ['ood','rank','gain','response','coverage']
