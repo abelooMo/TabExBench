@@ -1,5 +1,6 @@
 """Dataset-weighted summaries and influence checks from frozen results."""
 from pathlib import Path
+import json
 from itertools import combinations
 import numpy as np
 import pandas as pd
@@ -56,16 +57,36 @@ def influence(a):
                        change=value-a[model].mean(), rank_without=remaining.rank()[model])
 
 
+CORE = ['iid','ood','degradation','near','middle','far','gain','outside','rank']
+
+
+def leaderboard(rows):
+    """Resample identical table indices for each model within each metric."""
+    grouped = rows.groupby(['dataset', 'model'])[CORE].mean()
+    results = {m: {'model': m} for m in sorted(rows.model.unique())}
+    for metric in CORE:
+        panel = grouped[metric].unstack().dropna()
+        n = len(panel)
+        if not n:
+            raise ValueError(f'No common dataset for {metric}')
+        draws = np.random.default_rng(42).integers(n, size=(10000, n))
+        for model, values in panel.items():
+            samples = values.to_numpy()[draws].mean(axis=1)
+            low, high = np.quantile(samples, [.025, .975])
+            results[model][metric] = [values.mean(), low, high, n]
+    return dict(datasets=rows.dataset.nunique(), tasks=len(rows.drop_duplicates(KEY)),
+                rows=list(results.values()))
+
+
 def main():
     desc = pd.read_csv('diagnostics.csv')
     reports = {'metrics': [], 'head_to_head': [], 'influence': []}
-    data = []
-    cols = KEY + ['model','ood','iid','rank','near','middle','far','response','gain',
-                  'n_test','proxy','shift','distance_group','degradation','outside','far_delta']
+    data = {}
     for scope, file in [('full','tasks.csv'), ('small','small.csv')]:
         df = enrich(pd.read_csv(file), desc)
-        data.append(df[cols].to_json(orient='records', double_precision=12))
+        data[scope] = {}
         for track, rows in df.groupby('track'):
+            data[scope][track] = leaderboard(rows)
             reports['metrics'].extend(dict(scope=scope, track=track, **r) for r in summaries(rows))
             for dimension, group, part in strata(rows):
                 scores = part.pivot(index=KEY, columns='model', values='ood')
@@ -78,7 +99,7 @@ def main():
     for key, report in reports.items():
         pd.DataFrame(report).to_csv(key+'.csv', index=False, float_format='%.10g')
     template = Path('dashboard.html').read_text()
-    Path('index.html').write_text(template.replace('/*DATA*/', '[' + ','.join(data) + ']'))
+    Path('index.html').write_text(template.replace('/*DATA*/', json.dumps(data, allow_nan=False)))
 
 
 if __name__ == '__main__':

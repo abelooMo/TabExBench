@@ -1,103 +1,84 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TabExBench · 外推评测</title>
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TabExBench · 回归外推榜单</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1280px;background:#f5f5ef;color:#142e32;font:15px system-ui}
-header,nav,.grid{display:flex;gap:14px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}h1{font:700 38px Georgia;margin:6px 0}h2{font-size:17px;margin:0 0 12px}small,p{color:#526769;line-height:1.7}
-nav{margin:24px 0}select{display:block;margin-top:6px;padding:10px;border:1px solid #bdcbc9;background:white;color:inherit;font:inherit;border-radius:6px;max-width:80vw}
-section{background:white;border:1px solid #dfe4df;border-radius:12px;padding:20px;overflow:auto}
-.grid{align-items:stretch;margin-top:16px}.grid section{flex:1;min-width:min(340px,100%)}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:10px;text-align:right;white-space:nowrap;border-bottom:1px solid #eef0ed}th{font-size:13px;color:#536c71}td:first-child,th:first-child{text-align:left}tbody tr{cursor:pointer}tbody tr:hover,.active{background:#e2f4ed}button{border:0;background:none;color:#006b59;font:inherit;font-weight:600;cursor:pointer}svg{width:100%;font:13px system-ui;fill:#415556}#count{font-weight:600;color:#146e60}.bar{display:inline-block;height:9px;background:#219783;border-radius:3px}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f7;color:#182d37;font:14px/1.5 system-ui,sans-serif}
+main{max-width:1440px;margin:5vh auto;padding:0 3vw}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1px;margin:0}
+h1 span{font-size:16px;letter-spacing:0;font-weight:500;color:#526974;margin-left:14px}
+#count,p,small{color:#536975}
+nav{justify-content:flex-start;margin:24px 0 16px}
+select{font:inherit;color:inherit;background:white;padding:8px;border-radius:7px;border:1px solid #cbd5d9;max-width:100%}
+label{display:flex;align-items:center;gap:6px;margin-left:auto}
+input{accent-color:#007a65}
+section{overflow:auto;background:white;border:1px solid #dae2e6;border-radius:12px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{padding:14px 12px;text-align:right;border-bottom:1px solid #e7edef}
+thead th{font-size:13px;background:#eaf0f2;vertical-align:bottom}
+button{cursor:pointer;font:inherit;color:inherit;border:0;background:transparent;padding:0}
+button:hover,th[aria-sort]{color:#006551;text-decoration:underline;text-underline-offset:4px}
+th:first-child{text-align:left;position:sticky;left:0;z-index:1}
+tbody th{background:white}
+tbody tr:last-child>*{border:0}
+tbody tr:hover>*{background:#f1f8f7}
+b{display:inline-block;min-width:25px;color:#708592;font-weight:500}
+.best{color:#006854;font-weight:750;background:#ebf8f3}
+small{display:block;font-weight:400;font-size:11px;margin-top:3px}
+p{font-size:13px;line-height:1.8}
+@media(max-width:720px){label{margin-left:0}main{margin:24px auto}td,th{padding:11px 9px}}
 </style>
-<header><div><small>REGRESSION　 /　 V0.5</small><h1>TabExBench</h1></div><div id="count"></div></header>
+<main>
+<header><h1>TabExBench<span>回归外推榜单</span></h1><div id="count"></div></header>
 <nav>
-<label>评测范围<select id="scope"><option value="1">小表 · 含基础模型</option><option value="0">全量 · 传统基线</option></select></label>
-<label>轨道<select id="track"><option value="natural">自然外推</option><option value="matched">协变量匹配</option></select></label>
-<label>数据集<select id="dataset"></select></label>
-<label>方向<select id="side"><option value="">双向汇总</option><option value="high">高端</option><option value="low">低端</option></select></label>
-<label>任务分组<select id="slice">
-<option value="">全部任务</option>
-<optgroup label="训练集五折验证"><option value="proxy:ridge">Ridge 占优</option><option value="proxy:forest">随机森林占优</option><option value="proxy:similar">表现相近</option></optgroup>
-<optgroup label="典型越界距离"><option value="distance_group:mild">小于 1 IQR</option><option value="distance_group:extreme">至少 1 IQR</option></optgroup>
-<optgroup label="其他特征越界的样本占比"><option value="shift:single">0%</option><option value="shift:mixed">大于 0 且低于 50%</option><option value="shift:mostly_multi">至少 50%</option></optgroup>
-</select></label>
-<label>排序<select id="order"><option value="error">平均误差</option><option value="median">中位误差</option><option value="p90">P90 误差</option><option value="rank">平均名次</option><option value="win">胜率</option></select></label>
-<label>胜率对手<select id="reference"></select></label>
-<label>敏感性分析<select id="omit"></select></label>
+<select id="suite" aria-label="评测范围"><option value="small">小表 · 含基础模型</option><option value="full">全量 · 传统基线</option></select>
+<select id="track" aria-label="评测轨道"><option value="natural">Natural · 自然外推</option><option value="matched">Matched · 协变量匹配</option></select>
+<label><input type="checkbox" id="ci">显示 95% 置信区间</label>
 </nav>
-<section><h2>模型排名</h2><small>先对每张表的任务取均值，再跨表统计。胜率按严格胜出的表数计算，平局不计胜。选择模型查看距离曲线和各任务表现。误差越低越好。</small>
-<table><thead><tr><th>模型</th><th>外推 NRMSE ↓</th><th>中位数 ↓</th><th>P90 ↓</th><th>胜率 ↑</th><th>退化倍数 ↓</th><th>IID ↓</th><th>平均名次 ↓</th><th>边界响应</th><th>截断增益 ↑</th></tr></thead><tbody id="board"></tbody></table></section>
-<div class="grid"><section><h2 id="title"></h2><div id="curve"></div><small>近、中、远按测试特征的不同取值分组。点下方为有效任务数，缺失组不补零。</small></section>
-<section><h2>边界响应</h2><div id="bars"></div><small>原始预测与边界截断预测的平均绝对差，除以训练标签标准差。响应大不一定更准。</small></section></div>
-<section style="margin-top:16px"><h2 id="detail"></h2><table><thead><tr><th>数据集</th><th>特征</th><th>方向</th><th>样本数</th><th>外推</th><th>近</th><th>中</th><th>远</th></tr></thead><tbody id="tasks"></tbody></table></section>
-<p>小表限定为清洗后最多 600 行。TabPFN-v2 和 TabICLv2 各使用一个估计器。匹配轨道仅保留至少 10 个匹配样本的任务。IID 使用相同训练规模的随机切分。截断增益为 1 − 原始误差 / 截断误差。</p>
-<p>典型越界距离为测试样本到训练边界的距离中位数，单位为训练特征四分位距。退化倍数为外推与 IID 原始 RMSE 之比，先在表内平均再取跨表中位数。训练集五折验证以随机森林误差的 5% 为差异阈值。分组只用于描述，不能证明函数形式。</p>
+<section><table aria-label="模型核心指标"><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></section>
+<p>点击列名排序，再次点击反向排序。三角形表示当前排序，箭头表示指标优选方向，绿色标出各列最优值。误差均为 NRMSE，退化倍数按原始 OOD / IID RMSE 计算。增益为 1 − 原始误差 / 边界截断误差。<br>
+先在每张表内平均，再对数据集等权平均。列名下方标注有效表数，空分组不计入平均。置信区间由数据集级配对重采样 10,000 次得到。</p>
+</main>
 <script>
 const data=/*DATA*/;
-const el=id=>document.getElementById(id), val=id=>el(id).value;
-const unique=(a,k)=>[...new Set(a.map(x=>x[k]))].sort();
-const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
-function avg(a,k){
- const valid=a.filter(r=>r[k]!=null);
- return mean(unique(valid,'dataset').map(d=>mean(valid.filter(r=>r.dataset===d).map(r=>r[k]))))
+const columns=[
+ ['iid','IID'],['ood','OOD'],['degradation','退化倍数'],['near','近距'],['middle','中距'],
+ ['far','远距'],['gain','外推增益'],['outside','目标越界'],['rank','平均名次']
+];
+const el=id=>document.getElementById(id);
+let key='ood', direction=1;
+function format(k,x){
+ if(x==null)return '—';
+ if(k==='gain')return (100*x).toFixed(1)+'%';
+ return x.toFixed(k==='rank'?2:3)+(k==='degradation'?'×':'');
 }
-function quantile(values,q){
- const v=values.slice().sort((a,b)=>a-b),i=(v.length-1)*q,l=Math.floor(i);
- return v.length?v[l]+(v[Math.ceil(i)]-v[l])*(i-l):null;
+function render(){
+ const group=data[el('suite').value][el('track').value];
+ const rows=group.rows.slice().sort((a,b)=>direction*(a[key][0]-b[key][0])||a.model.localeCompare(b.model));
+ el('count').textContent=group.datasets+' 张表　/　'+group.tasks+' 个任务　/　'+rows.length+' 个模型';
+ const best={};
+ el('head').innerHTML='<th scope="col">模型</th>'+columns.map(([k,name])=>{
+   const up=k==='gain', active=k===key;
+   best[k]=(up?Math.max:Math.min)(...rows.map(r=>r[k][0]));
+   const attr=active?' aria-sort="'+(direction===1?'ascending':'descending')+'"':'';
+   return '<th scope="col"'+attr+'><button data-key="'+k+'">'+name+(active?(direction===1?' ▲':' ▼'):(up?' ↑':' ↓'))+'</button><small>'+rows[0][k][3]+' 表</small></th>';
+ }).join('');
+ el('body').innerHTML=rows.map((r,i)=>'<tr><th scope="row"><b>'+(i+1)+'</b>'+r.model+'</th>'+columns.map(([k])=>{
+   const [value,lo,hi]=r[k];
+   const interval=el('ci').checked?'<small>['+format(k,lo)+', '+format(k,hi)+']</small>':'';
+   return '<td class="'+(value===best[k]?'best':'')+'">'+format(k,value)+interval+'</td>';
+ }).join('')+'</tr>').join('');
 }
-const fmt=x=>x==null?'—':x.toFixed(3);
-let chosen='TabICLv2';
-function draw(){
- let rows=data[val('scope')].filter(r=>r.track===val('track')&&(!val('side')||val('side')===r.side));
- const [field,group]=val('slice').split(':');
- if(field)rows=rows.filter(r=>r[field]===group);
- const omit=val('omit'),available=unique(rows,'dataset');
- el('omit').replaceChildren(new Option('保留全部表',''),...available.map(d=>new Option('排除 '+d,d)));
- if(available.includes(omit)){el('omit').value=omit;rows=rows.filter(r=>r.dataset!==omit)}
- el('count').textContent=rows.length?'':'此筛选没有可用任务';
- document.querySelectorAll('section').forEach(e=>e.hidden=!rows.length);
- if(!rows.length)return;
- const prev=val('dataset'),names=unique(rows,'dataset');
- el('dataset').replaceChildren(new Option('所有数据集',''),...names.map(d=>new Option(d,d)));
- if(names.includes(prev)){el('dataset').value=prev;rows=rows.filter(r=>r.dataset===prev)}
- const namesM=unique(rows,'model'),base=namesM.includes(val('reference'))?val('reference'):'Ridge';
- el('reference').replaceChildren(...namesM.map(m=>new Option(m,m)));
- el('reference').value=base;
- const datasets=unique(rows,'dataset');
- const byTable=(a,k)=>datasets.map(d=>avg(a.filter(r=>r.dataset===d),k));
- const ref=byTable(rows.filter(r=>r.model===base),'ood');
- const sortKey=val('order')||'error';
- let models=namesM.map(m=>{
-   const a=rows.filter(r=>r.model===m),errors=byTable(a,'ood');
-   const win=m===base?null:errors.filter((v,i)=>v<ref[i]).length/ref.length;
-   return {m,a,error:mean(errors),median:quantile(errors,.5),p90:quantile(errors,.9),
-           win,rank:avg(a,'rank'),response:avg(a,'response'),
-           degradation:quantile(byTable(a,'degradation').filter(v=>v!=null),.5)}
- }).sort((x,y)=>sortKey==='win'?(y.win??-1)-(x.win??-1):x[sortKey]-y[sortKey]);
- let pick=models.find(x=>x.m===chosen)||models[0];chosen=pick.m;
- el('count').textContent=unique(rows,'dataset').length+' 张表　/　'+pick.a.length+' 个任务　/　'+models.length+' 个模型';
- el('board').innerHTML=models.map(({m,a,error,median,p90,win,degradation,rank,response})=>
-   '<tr class="'+(m===chosen?'active':'')+'"><td><button>'+m+'</button></td>'+
-   [fmt(error),fmt(median),fmt(p90),win==null?'—':(100*win).toFixed(1)+'%',fmt(degradation),fmt(avg(a,'iid')),fmt(rank),fmt(response),fmt(avg(a,'gain'))]
-   .map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
- [...el('board').children].forEach((tr,i)=>tr.onclick=()=>{chosen=models[i].m;draw()});
- const max=Math.max(...models.map(x=>x.response),.00001);
- el('bars').innerHTML=models.map(x=>'<div style="display:grid;grid-template-columns:100px 1fr 64px;align-items:center;margin:6px 0">'+x.m+'<span class="bar" style="width:'+92*x.response/max+'%"></span>'+fmt(x.response)+'</div>').join('');
- el('title').textContent=chosen+' · 外推距离与 NRMSE';
- const pts=['near','middle','far'].map(k=>avg(pick.a,k)),top=Math.max(...pts,.001);
- let svg='<path d="M30 210H410" stroke="#cad7d3"/>';
- pts.forEach((p,i)=>{
-   const x=65+i*155,y=210-160*p/top;
-   if(i&&p!=null&&pts[i-1]!=null)svg+='<line x1="'+(x-155)+'" x2="'+x+'" y1="'+(210-160*pts[i-1]/top)+'" y2="'+y+'" stroke="#167364" stroke-width="3"/>';
-   if(p!=null)svg+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="#167364"/>';
-   svg+='<text x="'+x+'" y="'+(y-14)+'">'+fmt(p)+'</text><text x="'+x+'" y="237">'+'近中远'[i]+' · '+pick.a.filter(r=>r[['near','middle','far'][i]]!=null).length+'</text>';
- });
- el('curve').innerHTML='<svg viewBox="0 0 440 255" text-anchor="middle">'+svg+'</svg>';
- el('detail').textContent=chosen+' · 逐任务误差';
- el('tasks').innerHTML=pick.a.slice().sort((a,b)=>b.ood-a.ood).map(r=>'<tr>'+[r.dataset,r.axis,r.side,r.n_test,...['ood','near','middle','far'].map(k=>fmt(r[k]))].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
-}
-document.querySelectorAll('select').forEach(s=>s.onchange=()=>{
- if(s.id==='omit')el('dataset').value='';
- if(s.id==='dataset')el('omit').value='';
- draw();
-});draw();
-</script></html>
+el('head').onclick=e=>{
+ const k=e.target.dataset.key;
+ if(!k)return;
+ direction=k===key?-direction:k==='gain'?-1:1;
+ key=k;render();
+};
+for(const id of ['suite','track','ci'])el(id).onchange=render;
+render();
+</script>
+</html>

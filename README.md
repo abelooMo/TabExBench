@@ -1,16 +1,19 @@
 # TabExBench
 
 How much does a regression model gain from seeing a feature beyond its training range?
-Version 0.5 covers 50 real tables and 164 directional tasks.
+Version 0.6 covers 50 real tables and 164 directional tasks.
 Download [the interactive leaderboard](index.html) and open it locally in a browser.
-The HTML is self-contained. Choose a model, track, table and direction to see
-distance curves, clipping response and individual task errors.
+The offline page contains one sortable table. Select a suite and track,
+then optionally display 95% percentile intervals. Each metric averages tasks
+within tables and then weights eligible tables equally across models. For
+each column the same dataset indices are resampled for all models (10,000
+draws, seed 42). The degradation column averages raw OOD/IID RMSE ratios.
+The supplementary metrics CSV also reports the median of table means.
+Arrows indicate the preferred metric direction. The default order is OOD NRMSE.
 
-## Robustness and task diagnostics
+## Supplementary analyses
 
-The v0.4 splits and predictions are unchanged. Open index.html locally to
-sort by mean, median, 90th percentile, average rank or win rate against a
-chosen model. Use the sensitivity selector to omit one table at a time.
+The v0.4 splits and predictions are unchanged. Additional diagnostics remain available as CSV files.
 
 - [Metrics](metrics.csv) average tasks within each table before aggregation.
   P90 and median are across table means. Rank averages within-task ranks.

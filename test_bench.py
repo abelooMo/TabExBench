@@ -97,3 +97,24 @@ class Protocol(unittest.TestCase):
         for name, part in influence.groupby('removed'):
             np.testing.assert_allclose(part.set_index('model').loc[a.columns,'mean_without'],
                                        a.drop(index=name).mean())
+
+    def test_leaderboard(self):
+        import json
+        from pathlib import Path
+        from metrics import CORE, enrich
+        html = Path('index.html').read_text()
+        self.assertEqual(html.count('<table '), 1)
+        data = json.loads(html.split('const data=')[1].split(';')[0])
+        for scope, file in [('small', 'small.csv'), ('full', 'tasks.csv')]:
+            df = enrich(pd.read_csv(file), pd.read_csv('diagnostics.csv'))
+            for track, part in df.groupby('track'):
+                board = data[scope][track]
+                self.assertEqual(board['datasets'], part.dataset.nunique())
+                self.assertEqual(len(board['rows']), part.model.nunique())
+                for row in board['rows']:
+                    a = part[part.model == row['model']].groupby('dataset')[CORE].mean()
+                    for metric in CORE:
+                        point, low, high, n = row[metric]
+                        self.assertAlmostEqual(point, a[metric].mean())
+                        self.assertEqual(n, a[metric].count())
+                        self.assertLessEqual(low, high)
