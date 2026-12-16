@@ -1,6 +1,7 @@
 """Dataset-weighted summaries and influence checks from frozen results."""
 from pathlib import Path
 import json
+from html import escape
 from itertools import combinations
 import numpy as np
 import pandas as pd
@@ -78,15 +79,50 @@ def leaderboard(rows):
                 rows=list(results.values()))
 
 
+def protocol(audit):
+    from bench import TABLES, EXTRA
+    from uci import SPECS
+    registry = TABLES | EXTRA | {
+        'UCI/' + slug.replace('+', '_'): (target, axes, extra, cats)
+        for _, slug, target, axes, extra, cats in SPECS}
+    choices, cards = [], []
+    for name, rows in audit.groupby('dataset', sort=False):
+        target, axes, extra, cats = map(escape, registry[name])
+        choices.append(f'<option>{escape(name)}</option>')
+        card = [f'<p>预测目标 <strong>{target}</strong>　候选轴 {axes}<br>'
+                f'其他数值列 {extra or "无"}　独热编码列 {cats or "无"}</p>']
+        for row in rows.itertuples():
+            direction = '高端 ＞' if row.side == 'high' else '低端 ＜'
+            status = ['均未达标','一个支持','一致支持'][row.support]
+            card.append(f'<div class="task"><strong>{escape(row.axis)} · {direction} {row.boundary:g}　{status}</strong>'
+                        f'<br>训练 {row.n_train} 行 · 自然测试 {row.n_test} 行 · 匹配 {row.matched} 行'
+                        + ('（不足 10 行）' if row.matched < 10 else '') +
+                        f'<br>Ridge　P {row.ridge_skill:.2%}　I {row.ridge_importance:.2%}'
+                        f'<br>随机森林　P {row.forest_skill:.2%}　I {row.forest_importance:.2%}</div>')
+        cards.append(''.join(card))
+    counts = audit.support.value_counts()
+    summary = f'一致支持 {counts[2]} · 一个支持 {counts[1]} · 均未达标 {counts[0]}'
+    text = Path('protocol.html').read_text().replace('<!--COUNTS-->', summary)
+    return text.replace('<!--OPTIONS-->', ''.join(choices)), cards
+
+
 def main():
     desc = pd.read_csv('diagnostics.csv')
+    audit = pd.read_csv('audit.csv')
+    axes = KEY[:3]
+    text, cards = protocol(audit)
     reports = {'metrics': [], 'head_to_head': [], 'influence': []}
     data = {}
     for scope, file in [('full','tasks.csv'), ('small','small.csv')]:
         df = enrich(pd.read_csv(file), desc)
+        df = df.merge(audit[axes+['support']], on=axes, how='left', validate='many_to_one')
+        if df.support.isna().any():
+            raise ValueError('Unaudited task')
         data[scope] = {}
         for track, rows in df.groupby('track'):
             data[scope][track] = leaderboard(rows)
+            for level in (1, 2):
+                data[scope][track+str(level)] = leaderboard(rows[rows.support >= level])
             reports['metrics'].extend(dict(scope=scope, track=track, **r) for r in summaries(rows))
             for dimension, group, part in strata(rows):
                 scores = part.pivot(index=KEY, columns='model', values='ood')
@@ -99,6 +135,7 @@ def main():
     for key, report in reports.items():
         pd.DataFrame(report).to_csv(key+'.csv', index=False, float_format='%.10g')
     template = Path('dashboard.html').read_text()
+    template = template.replace('<!--PROTOCOL-->', text).replace('/*CARDS*/', json.dumps(cards, ensure_ascii=False))
     Path('index.html').write_text(template.replace('/*DATA*/', json.dumps(data, allow_nan=False)))
 
 

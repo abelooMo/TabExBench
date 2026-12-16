@@ -1,7 +1,7 @@
 # TabExBench
 
 How much does a regression model gain from seeing a feature beyond its training range?
-Version 0.6 covers 50 real tables and 164 directional tasks.
+Version 0.7 covers 50 real tables and 164 directional tasks.
 Download [the interactive leaderboard](index.html) and open it locally in a browser.
 The offline page contains one sortable table. Select a suite and track,
 then optionally display 95% percentile intervals. Each metric averages tasks
@@ -10,6 +10,27 @@ each column the same dataset indices are resampled for all models (10,000
 draws, seed 42). The degradation column averages raw OOD/IID RMSE ratios.
 The supplementary metrics CSV also reports the median of table means.
 Arrows indicate the preferred metric direction. The default order is OOD NRMSE.
+
+## Task validity audit
+
+The offline page includes a six-part protocol, equations, a dataset selector
+and all [164 audit records](audit.csv). The default leaderboard retains every
+task. Two exploratory filters require support from at least one probe or both.
+Neither alters the frozen splits or existing predictions.
+
+For each axis and direction [audit.py](audit.py) checks the frozen row IDs.
+On training rows only, it uses identical shuffled five-fold splits (seed 42)
+for the fold mean, Ridge with fold-specific scaling and a 50-tree forest.
+Both probes are refit after dropping the axis. Pool out-of-fold residuals
+before calculating RMSE. A probe supports the task if the full model reduces
+error by at least 5% against **each** of the fold mean and reduced model.
+No support is awarded for undefined ratios.
+
+Of 164 tasks, 68 meet both probes' criteria, 30 meet one and 66 meet neither.
+These are exploratory thresholds, not tests of significance. Correlated
+predictors can mask incremental value. Random folds can share subjects.
+Support concerns the training range only. The audit favors signals learnable
+by the two probes and does not establish extrapolability or causal relevance.
 
 ## Supplementary analyses
 
@@ -99,6 +120,7 @@ python -m pip install -r requirements.txt
 python bench.py
 python compare.py
 python diagnostics.py
+python audit.py
 python metrics.py
 python -m unittest
 ```

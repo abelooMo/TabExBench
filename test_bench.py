@@ -118,3 +118,50 @@ class Protocol(unittest.TestCase):
                         self.assertAlmostEqual(point, a[metric].mean())
                         self.assertEqual(n, a[metric].count())
                         self.assertLessEqual(low, high)
+
+    def test_audit(self):
+        from audit import KEY
+        audit = pd.read_csv('audit.csv').set_index(KEY)
+        self.assertEqual(len(audit), 164)
+        self.assertTrue(audit.index.is_unique)
+        old = pd.read_csv('diagnostics.csv').query("track=='natural'").set_index(KEY)
+        hits = np.zeros(len(audit), dtype=int)
+        for model in ['ridge', 'forest']:
+            full = audit[model+'_full']
+            skill, importance = audit[model+'_skill'], audit[model+'_importance']
+            np.testing.assert_allclose(skill, 1-full/audit.null_rmse)
+            np.testing.assert_allclose(importance, 1-full/audit[model+'_reduced'])
+            hits += ((skill >= .05) & (importance >= .05)).astype(int).to_numpy()
+        np.testing.assert_array_equal(hits, audit.support)
+        for name, x, y, axes in tables():
+            for j, axis in enumerate(axes):
+                for sign, side in [(1, 'high'), (-1, 'low')]:
+                    key = (name, axis, side)
+                    row = audit.loc[key]
+                    tr, te, edge, _ = split(sign*x[:, j])
+                    self.assertEqual((row.n_train, row.n_test), (len(tr), len(te)))
+                    self.assertAlmostEqual(row.boundary, sign*edge)
+                    for model in ['ridge', 'forest']:
+                        self.assertAlmostEqual(row[model+'_full']/y[tr].std(),
+                                               old.loc[key, model+'_cv'])
+
+    def test_audited_boards(self):
+        import json
+        from pathlib import Path
+        from audit import KEY
+        html = Path('index.html').read_text()
+        data = json.loads(html.split('const data=')[1].split(';')[0])
+        self.assertEqual(html.count('<details'), 6)
+        self.assertEqual(html.count('class=\\"task\\"'), 164)
+        audit = pd.read_csv('audit.csv')
+        for scope, file in [('full', 'tasks.csv'), ('small', 'small.csv')]:
+            df = pd.read_csv(file).merge(audit[KEY+['support']], on=KEY)
+            for level in [1, 2]:
+                for track, rows in df[df.support >= level].groupby('track'):
+                    board = data[scope][track+str(level)]
+                    self.assertEqual(board['tasks'], len(rows.drop_duplicates(KEY)))
+                    a = rows.groupby(['dataset','model']).ood.mean().unstack()
+                    self.assertEqual(board['datasets'], len(a))
+                    for r in board['rows']:
+                        self.assertAlmostEqual(a[r['model']].mean(), r['ood'][0])
+                        self.assertEqual(r['ood'][3], len(a))
