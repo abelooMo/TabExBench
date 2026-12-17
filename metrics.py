@@ -63,11 +63,11 @@ def influence(a):
 CORE = ['iid','ood','degradation','near','middle','far','gain','outside','rank']
 
 
-def leaderboard(rows):
+def leaderboard(rows, metrics=CORE):
     """Resample identical table indices for each model within each metric."""
-    grouped = rows.groupby(['dataset', 'model'])[CORE].mean()
+    grouped = rows.groupby(['dataset', 'model'])[metrics].mean()
     results = {m: {'model': m} for m in sorted(rows.model.unique())}
-    for metric in CORE:
+    for metric in metrics:
         panel = grouped[metric].unstack().dropna()
         n = len(panel)
         if not n:
@@ -175,6 +175,20 @@ def main():
                                               datasets=board['datasets'], tasks=board['tasks'],
                                               **{k:row[k][0] for k in CORE}))
     pd.DataFrame(summaries_new).to_csv('expanded_summary.csv', index=False, float_format='%.10g')
+    from classification import METRICS
+    cls = pd.read_csv('class_scores.csv')
+    class_summary = []
+    for scope, subset in [('classification',cls),('binary',cls[cls.classes==2]),
+                          ('multiclass',cls[cls.classes>2])]:
+        data[scope] = {}
+        for (family, track), rows in subset.groupby(['family','track']):
+            board = leaderboard(rows, METRICS)
+            data[scope][family+track] = board
+            for row in board['rows']:
+                class_summary.append(dict(scope=scope,family=family,track=track,
+                                          datasets=board['datasets'],tasks=board['tasks'],
+                                          model=row['model'],**{k:row[k][0] for k in METRICS}))
+    pd.DataFrame(class_summary).to_csv('class_summary.csv', index=False, float_format='%.10g')
     template = Path('dashboard.html').read_text()
     template = template.replace('<!--PROTOCOL-->', text).replace('/*CARDS*/', json.dumps(cards, ensure_ascii=False))
     Path('index.html').write_text(template.replace('/*DATA*/', json.dumps(data, allow_nan=False)))

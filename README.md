@@ -1,7 +1,7 @@
 # TabExBench
 
-How much does a regression model gain from seeing a feature beyond its training range?
-Version 0.8 covers 50 real tables and 373 extrapolation tasks.
+How much does a tabular model gain from seeing a feature beyond its training range?
+Version 0.9 includes 373 regression and 110 classification tasks.
 Download [the interactive leaderboard](index.html) and open it locally in a browser.
 The offline page contains one sortable table. Select a suite and track,
 then optionally display 95% percentile intervals. Each metric averages tasks
@@ -10,6 +10,54 @@ each column the same dataset indices are resampled for all models (10,000
 draws, seed 42). The degradation column averages raw OOD/IID RMSE ratios.
 The supplementary metrics CSV also reports the median of table means.
 Arrows indicate the preferred metric direction. The default order is OOD NRMSE.
+
+## Classification
+
+Choose classification, binary or multiclass on the same offline leaderboard.
+The classification panel uses 12 tables (8 binary, 4 multiclass), some shared
+with regression, and eight models. [Registry and runner](classification.py)
+specify the labels and predictors. Ten tables come from pydataset and two
+from scikit-learn. No regression labels are discretized for these tasks.
+
+| Feature split | Natural | Matched |
+|---|---:|---:|
+| One tail | 45 | 43 |
+| Both tails | 23 | 22 |
+| Projection | 42 | 40 |
+
+We freeze the feature split before checking class support. Three glass
+tasks have fewer than two training examples in at least one class and are
+excluded. Retain single-class queries for log loss and omit their undefined
+AUC. The IID reference is stratified with the same training size and seed 42.
+The classification track uses a class-coverage check, not the regression
+feature-ablation filter. Repeated subjects may span splits.
+
+Rank by mean negative log probability of the true class (natural log,
+probability floor 1e-15). Distance bands and clipping gain also use log loss.
+Balanced accuracy, macro F1 and one-vs-rest AUC average over classes present
+in the query set. Aggregate tasks within each table before averaging across
+tables. Each metric uses its own available tables. The same bootstrap as
+regression is used. This single-seed pilot has no pretraining overlap audit.
+
+[Coverage](class_coverage.csv) · [Splits](class_splits.csv) · [Scores](class_scores.csv)
+· [Summary](class_summary.csv)
+
+Use the model package versions in the CPU instructions below. Put
+[tabicl-classifier-v2-20260212.ckpt](https://huggingface.co/jingang/TabICL)
+and [tabpfn-v2-classifier-finetuned-zk73skhh.ckpt](https://huggingface.co/Prior-Labs/TabPFN-v2-clf)
+in runs/. The runner checks SHA-256 before loading. Each uses one CPU estimator.
+
+```sh
+export TABPFN_DISABLE_TELEMETRY=1
+python classification.py
+python classification.py --model tabicl
+python classification.py --model tabpfn
+python class_publish.py
+python metrics.py
+python -m unittest
+```
+
+## Regression
 
 ## Additional task families
 
@@ -63,7 +111,7 @@ The following results and diagnostics refer to the original one-sided suite.
 
 ## Original single-axis, one-sided task validity audit
 
-The offline page includes a seven-part protocol, equations, a dataset selector
+The offline page includes a eight-part protocol, equations, a dataset selector
 and all [164 audit records](audit.csv). The default leaderboard retains every
 task. Two exploratory filters require support from at least one probe or both.
 Neither alters the frozen splits or existing predictions.

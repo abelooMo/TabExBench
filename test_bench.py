@@ -151,7 +151,7 @@ class Protocol(unittest.TestCase):
         from audit import KEY
         html = Path('index.html').read_text()
         data = json.loads(html.split('const data=')[1].split(';')[0])
-        self.assertEqual(html.count('<details'), 7)
+        self.assertEqual(html.count('<details'), 8)
         self.assertEqual(html.count('class=\\"task\\"'), 164)
         audit = pd.read_csv('audit.csv')
         for scope, file in [('full', 'tasks.csv'), ('small', 'small.csv')]:
@@ -172,7 +172,7 @@ class Protocol(unittest.TestCase):
         from xml.etree import ElementTree
         article = Path('index.html').read_text().split('<article')[1].split('</article>')[0]
         self.assertNotIn('\\', article)
-        self.assertEqual(article.count('display="block"'), 33)
+        self.assertEqual(article.count('display="block"'), 39)
         expressions = re.findall(r'<math .*?</math>', article, re.S)
         self.assertEqual(len(expressions), article.count('<math '))
         for expr in expressions:
@@ -232,3 +232,39 @@ class Protocol(unittest.TestCase):
             self.assertTrue((df.n_test==df.n_near+df.n_middle+df.n_far).all())
             self.assertEqual((df.groupby(['family','track']).size()/n).tolist(), expected)
             np.testing.assert_allclose(groups.ood.rank(), df['rank'])
+
+    def test_classification_coverage(self):
+        from classification import KEY, tables, plans
+        manifest = pd.read_csv('class_splits.csv').groupby(KEY)
+        audit = pd.read_csv('class_coverage.csv').set_index(KEY)
+        self.assertEqual((len(audit),len(manifest)), (113,110))
+        for name,x,y,axes in tables():
+            for family,axis,side,v,tr,te,*_ in plans(x,axes):
+                key = (family,name,axis,side)
+                supported = np.bincount(y[tr],minlength=max(y)+1).min()>=2
+                self.assertEqual(audit.loc[key,'eligible'],supported)
+                if supported:
+                    part = manifest.get_group(key)
+                    np.testing.assert_array_equal(part.row, te)
+                    self.assertTrue(((v[te]<v[tr].min()) | (v[te]>v[tr].max())).all())
+                    iid = np.setdiff1d(np.arange(len(y)),part.iid_test_row)
+                    self.assertEqual(len(iid),len(tr))
+                    self.assertEqual(set(y[iid]),set(y))
+                    self.assertEqual(set(y[tr]),set(y))
+
+    def test_classification_metrics(self):
+        from classification import KEY, scores
+        known = scores(np.array([0,1,2]),np.eye(3))
+        self.assertEqual(known['ood'],0)
+        for key in ('accuracy','balanced','auc','f1'):
+            self.assertEqual(known[key],1)
+        df = pd.read_csv('class_scores.csv')
+        panels = df.groupby(KEY+['track'])
+        self.assertEqual(len(panels),215)
+        self.assertTrue((panels.model.nunique()==8).all())
+        self.assertTrue((panels.size()==8).all())
+        self.assertTrue((df.auc.isna()==(df.test_classes==1)).all())
+        self.assertTrue((df.ood>=0).all())
+        for key in ('accuracy','balanced','auc','f1'):
+            self.assertTrue(df[key].dropna().between(0,1).all())
+        np.testing.assert_allclose(panels.ood.rank(),df['rank'])
