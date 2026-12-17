@@ -26,8 +26,8 @@ summary{cursor:pointer;padding:17px 0;font-size:16px;font-weight:650;color:#1858
 article p,.task{font-size:15px;line-height:1.9;color:#344d57}
 .eq{margin:18px 0;padding:16px 12px;background:#f7faf9;border:1px solid #e0ebe7;border-radius:9px;overflow-x:auto}
 article math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;color:#142f35}
-article math[display="inline"]{font-size:1.09em}
-.eq math{font-size:clamp(16px,1.8vw,20px);width:max-content;min-width:100%;margin:0;math-style:normal}
+article math[display="inline"]{display:inline math;width:auto;min-width:0;font-size:1.09em;white-space:nowrap}
+.notation > math[display="block"]{font-size:clamp(16px,1.8vw,20px);width:max-content;min-width:100%;margin:0;math-style:normal}
 .expression{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .notation{overflow-x:auto;padding:5px 0}
 .expression button{color:#52716e;font:15px Georgia,serif;min-width:40px;padding:9px 4px;border-radius:6px}
@@ -55,7 +55,6 @@ a{color:#006551}
 .rule>strong{color:#185851;font-size:14px}
 .rule .expression{margin:10px 0;overflow-x:auto}
 .rule .symbols{margin:0;font-size:14px;line-height:1.95}
-.rule math[display="inline"]{white-space:nowrap}
 </style>
 <main>
 <header><h1>TabExBench<span>评测说明</span></h1><div class="tabs" role="navigation" aria-label="项目页面"><a href="index.html">榜单</a><a aria-current="page" href="guide.html">说明</a></div></header>

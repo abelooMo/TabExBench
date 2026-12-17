@@ -353,3 +353,13 @@ class Protocol(unittest.TestCase):
             note = rule.split('<p class="symbols">')[1].split('</p>')[0]
             self.assertIn('display="inline"', note)
             self.assertRegex(note, r'[\u4e00-\u9fff]')
+
+    def test_inline_math_layout(self):
+        from pathlib import Path
+        html = Path('guide.html').read_text(encoding='utf-8')
+        self.assertNotIn('\ufffd', html)
+        css = html.split('<style>')[1].split('</style>')[0]
+        for rule in css.split('}'):
+            if 'math' in rule and 'min-width:100%' in rule:
+                self.assertIn('math[display="block"]', rule)
+        self.assertIn('math[display="inline"]{display:inline math;width:auto;min-width:0', css)
