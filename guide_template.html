@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TabExBench · 评测说明</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f7;color:#182d37;font:14px/1.5 system-ui,sans-serif}
+main{max-width:1440px;margin:5vh auto;padding:0 3vw}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1px;margin:0}
+h1 span{font-size:16px;letter-spacing:0;font-weight:500;color:#526974;margin-left:14px}
+#count,p,small{color:#536975}
+nav{justify-content:flex-start;margin:24px 0 16px}
+select{font:inherit;color:inherit;background:white;padding:8px;border-radius:7px;border:1px solid #cbd5d9;max-width:100%}
+label{display:flex;align-items:center;gap:6px;margin-left:auto}
+input{accent-color:#007a65}
+a{color:#006551}
+.tabs{display:inline-flex;gap:4px;padding:4px;background:#e4ebee;border-radius:10px}
+.tabs a{text-decoration:none;color:#455a65;padding:7px 18px;border-radius:7px;font-weight:600}
+.tabs a[aria-current]{color:#006452;background:white;box-shadow:0 1px 4px #14374518}
+.tabs a:hover{color:#006452}
+button{cursor:pointer;font:inherit}
+main{max-width:1080px}article{max-width:990px;margin:36px auto 0}h2{font-size:21px}details{background:white;border:1px solid #dae2e6;border-radius:10px;margin:10px 0;padding:0 22px}
+summary{cursor:pointer;padding:17px 0;font-size:16px;font-weight:650;color:#185851}
+article p,.task{font-size:15px;line-height:1.9;color:#344d57}
+.eq{margin:18px 0;padding:16px 12px;background:#f7faf9;border:1px solid #e0ebe7;border-radius:9px;overflow-x:auto}
+article math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;color:#142f35}
+article math[display="inline"]{font-size:1.09em}
+.eq math{font-size:clamp(16px,1.8vw,20px);width:max-content;min-width:100%;margin:0;math-style:normal}
+.expression{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.expression+.expression{margin-top:16px}
+.notation{overflow-x:auto;padding:5px 0}
+.expression button{color:#52716e;font:15px Georgia,serif;min-width:40px;padding:9px 4px;border-radius:6px}
+.expression button:hover,.expression button:focus-visible{background:#d8ede8;color:#005944}
+.example{padding:14px 18px;background:#f6f7fa;border-left:3px solid #758ba1;margin:16px 0}
+.example p{margin:5px 0 0}
+#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#173d3c;color:white;border-radius:8px;padding:10px 16px;z-index:4}
+#notice:empty{display:none}
+dialog{width:min(550px,90vw);border:0;border-radius:12px;padding:24px;color:inherit}
+dialog::backdrop{background:#132b3670}
+textarea{box-sizing:border-box;width:100%;margin:12px 0;font:15px/1.6 monospace}
+@media(max-width:600px){.expression{display:flex;flex-direction:column-reverse;gap:0}.expression button{align-self:flex-end}.notation{width:100%}}
+@media print{.expression,.example{break-inside:avoid}#notice,nav{display:none}}
+.eq mtd{text-align:left;padding:3px 10px}
+@media(max-width:600px){details{padding:0 12px}.eq{padding:14px 8px}}
+h4{margin:18px 0 8px;font-size:15px}.inspect{background:#f4f6f7;margin-bottom:20px;padding:16px;border-radius:8px}
+.task{border-top:1px solid #d8e2e2;padding:10px 0;font-variant-numeric:tabular-nums}
+a{color:#006551}
+</style>
+<main>
+<header><h1>TabExBench<span>评测说明</span></h1><div class="tabs" role="navigation" aria-label="项目页面"><a href="index.html">榜单</a><a aria-current="page" href="guide.html">说明</a></div></header>
+<!--PROTOCOL-->
+</main>
+<div id="notice" role="status"></div>
+<dialog id="manual"><strong>复制 LaTeX 源码</strong><p>浏览器未允许自动复制，请复制下方选中的公式。</p>
+<textarea readonly rows="5" aria-label="LaTeX 源码"></textarea><form method="dialog"><button>关闭</button></form></dialog>
+<script>
+const el=id=>document.getElementById(id);
+const back=document.querySelector('.tabs a');
+back.href='index.html'+location.search;
+function openSection(){
+ const target=document.getElementById(location.hash.slice(1));
+ if(target?.tagName==='DETAILS'){target.open=true;target.scrollIntoView()}
+}
+window.addEventListener('hashchange',openSection);
+let copyTimer;
+document.addEventListener('click',async event=>{
+ const button=event.target.closest('button[data-tex]');
+ if(!button)return;
+ const tex=button.dataset.tex;
+ try{
+   await navigator.clipboard.writeText(tex);
+   clearTimeout(copyTimer);
+   el('notice').textContent='已复制公式 '+button.textContent+' 的 LaTeX';
+   copyTimer=setTimeout(()=>{el('notice').textContent=''},2000);
+ }catch{
+   const dialog=el('manual'),field=dialog.querySelector('textarea');
+   field.value=tex;
+   dialog.showModal();
+   field.focus();field.select();
+ }
+});
+const cards=/*CARDS*/;
+function sourceCard(){el('auditResult').innerHTML=cards[el('source').selectedIndex]}
+el('source').onchange=sourceCard;
+sourceCard();
+openSection();
+</script>
+</html>

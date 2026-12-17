@@ -190,7 +190,9 @@ def main():
                                           model=row['model'],**{k:row[k][0] for k in METRICS}))
     pd.DataFrame(class_summary).to_csv('class_summary.csv', index=False, float_format='%.10g')
     template = Path('dashboard.html').read_text()
-    template = template.replace('<!--PROTOCOL-->', text).replace('/*CARDS*/', json.dumps(cards, ensure_ascii=False))
+    guide = Path('guide_template.html').read_text()
+    guide = guide.replace('<!--PROTOCOL-->', text).replace('/*CARDS*/', json.dumps(cards, ensure_ascii=False))
+    Path('guide.html').write_text(guide)
     Path('index.html').write_text(template.replace('/*DATA*/', json.dumps(data, allow_nan=False)))
 
 

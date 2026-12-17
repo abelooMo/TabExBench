@@ -151,6 +151,11 @@ class Protocol(unittest.TestCase):
         from audit import KEY
         html = Path('index.html').read_text()
         data = json.loads(html.split('const data=')[1].split(';')[0])
+        self.assertNotIn('<article', html)
+        self.assertIn('href="guide.html"', html)
+        html = Path('guide.html').read_text()
+        self.assertIn('href="index.html"', html)
+        self.assertNotIn('const data=', html)
         self.assertEqual(html.count('<details'), 8)
         self.assertEqual(html.count('class=\\"task\\"'), 164)
         audit = pd.read_csv('audit.csv')
@@ -170,7 +175,7 @@ class Protocol(unittest.TestCase):
         import re
         from pathlib import Path
         from xml.etree import ElementTree
-        article = Path('index.html').read_text().split('<article')[1].split('</article>')[0]
+        article = Path('guide.html').read_text().split('<article')[1].split('</article>')[0]
         self.assertNotIn('\\', article)
         self.assertEqual(article.count('display="block"'), 39)
         expressions = re.findall(r'<math .*?</math>', article, re.S)
@@ -186,7 +191,7 @@ class Protocol(unittest.TestCase):
         from html import unescape
         from pathlib import Path
         source = Path('protocol.html').read_text()
-        page = Path('index.html').read_text()
+        page = Path('guide.html').read_text()
         expected = re.findall(r'\\\[(.*?)\\\]', source)
         actual = [unescape(t) for t in re.findall(r'data-tex="([^"]+)"', page)]
         self.assertEqual(actual, expected)

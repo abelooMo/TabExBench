@@ -2,7 +2,7 @@
 
 How much does a tabular model gain from seeing a feature beyond its training range?
 Version 0.9 includes 373 regression and 110 classification tasks.
-Download [the interactive leaderboard](index.html) and open it locally in a browser.
+Save [the leaderboard](index.html) and [the evaluation guide](guide.html) in the same folder. Open index.html locally and use the page tabs to switch between them.
 The offline page contains one sortable table. Select a suite and track,
 then optionally display 95% percentile intervals. Each metric averages tasks
 within tables and then weights eligible tables equally across models. For
@@ -111,7 +111,7 @@ The following results and diagnostics refer to the original one-sided suite.
 
 ## Original single-axis, one-sided task validity audit
 
-The offline page includes a eight-part protocol, equations, a dataset selector
+The offline guide includes a eight-part protocol, equations, a dataset selector
 and all [164 audit records](audit.csv). The default leaderboard retains every
 task. Two exploratory filters require support from at least one probe or both.
 Neither alters the frozen splits or existing predictions.

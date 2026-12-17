@@ -41,7 +41,7 @@
 <p>用龄期不超过 28 天的 734 行做审计，另外 271 行不参与。Ridge 的折外 RMSE 为 6.94 MPa，均值基准为 15.01 MPa，删去龄期后为 10.37 MPa。用未舍入的误差计算，\(P=53.77\%\)，\(I_j=33.07\%\)。两项均超过 5%。随机森林也通过，因此该任务的 \(H=2\)。</p></aside>
 <div class="inspect">
 <strong>单轴单侧 164 个方向任务 · <!--COUNTS--></strong>
-<p>此处独立查看完整清单，不改变上方榜单。</p>
+<p>此处独立查看完整清单，不改变榜单页的筛选。</p>
 <select id="source" aria-label="查看数据集"><!--OPTIONS--></select>
 <div id="auditResult" aria-live="polite"></div>
 </div>
@@ -59,7 +59,7 @@
 </div>
 <p>\(q_{a}\) 是训练有向坐标的 \(a\) 分位数。\(d\) 是越界距离，以训练四分位距为单位，分母为零则缺失。榜单近中远按自然测试集 \(Q\) 的不同取值分组。将 \(K-k^\star\) 个取值从近到远排列，尽量等分三段，余数由靠前各段依次多取一个。仅两种取值时分近和远，仅一种时只有近。Matched 沿用这些分组，再与 \(S\) 取交集。它们不代表跨表固定距离阈值。</p>
 </details>
-<details><summary>05　榜单的每一列如何计算？</summary>
+<details id="metrics"><summary>05　榜单的每一列如何计算？</summary>
 <p>对任意非空行集 \(A\)，\(|A|\) 是样本数。\(f\) 是在外推训练集 \(T\) 上拟合的模型，\(f_0\) 是同一种模型在 IID 训练集 \(T_0\) 上单独拟合的结果。\(x_{i}\) 表示一整行输入。\(R\) 为原始均方根误差，\(\bar y\) 和 \(\sigma\) 为目标均值和总体标准差。</p>
 <div class="eq">
 \[R(f,A)=\sqrt{\frac{1}{|A|}\sum\limits_{i\in A}\left(y_i-f(x_i)\right)^2}\]
@@ -111,7 +111,7 @@
 <p>复现顺序为 bench.py 生成切分与基础结果，diagnostics.py 计算任务尺度，audit.py 核对切分并审计，metrics.py 读取已发布的 tasks.csv、small.csv 等结果生成此页。基础模型的运行参数和权重摘要见 <a href="https://github.com/abelooMo/TabExBench">项目说明</a>。详细审计结果见 <a href="https://github.com/abelooMo/TabExBench/blob/main/audit.csv">audit.csv</a>。</p>
 </details>
 <details><summary>07　新增任务 · 双侧外推与双变量投影</summary>
-<p>前六节以原始单轴单侧任务为例。顶部第一项可切换三种任务，榜单分别汇总，原来的 164 个任务不变。下述扩展仍使用相同规模的 IID 对照、相同的两种审计模型与匹配门槛。</p>
+<p>前六节以原始单轴单侧任务为例。榜单页的任务类型菜单可切换三种任务，榜单分别汇总，原来的 164 个任务不变。下述扩展仍使用相同规模的 IID 对照、相同的两种审计模型与匹配门槛。</p>
 <h4>单轴双侧 · 一个模型同时预测两个方向</h4>
 <p>将第 \(j\) 列的不同取值从小到大排列。先从低端选取整组，使行数最接近全表的 15%，至少保留两组。再从高端选取最接近全表 15% 的整组，至少留一组训练。两端都至少取一组，并列时取较少的组数。训练至少 15 行、测试合计至少 8 行。MASS/petrol 仅有 7 行测试，未纳入。49 张表共 81 个任务。</p>
 <div class="eq">
@@ -128,8 +128,8 @@
 <p>\(s\) 是方向符号，\(b\) 取训练集未舍入的最大有向投影。截断时沿单位向量 \(w\) 移到边界，保留正交坐标 \(w_\perp^\top z_i\)，再还原成原始单位。模型始终收到原始特征。全表统计量只定义任务几何，不用于模型预处理。投影越界不保证单列都在训练范围内。</p>
 <p>匹配使用正交坐标及其余编码列。审计把这两列旋转为投影与正交坐标，再删去投影列做对照。任务的切分、审计和明细分别见 expanded_splits.csv、expanded_audit.csv 和 expanded.csv。小表榜以清洗后最多 600 行为限，见 expanded_small.csv。</p>
 </details>
-<details><summary>08　分类外推 · 类别覆盖、概率指标与排名</summary>
-<p>顶部选择分类、二分类或多分类。第 1 至 7 节中的回归指标和删列审计只适用于回归。分类沿用特征切分、距离分组、匹配、边界截断及数据集等权汇总。使用原生类别标签，未将回归目标按分位数离散化。</p>
+<details id="classification"><summary>08　分类外推 · 类别覆盖、概率指标与排名</summary>
+<p>在榜单页选择分类、二分类或多分类。第 1 至 7 节中的回归指标和删列审计只适用于回归。分类沿用特征切分、距离分组、匹配、边界截断及数据集等权汇总。使用原生类别标签，未将回归目标按分位数离散化。</p>
 <p>二分类取 crabs、cats、Pima.tr、birthwt、urine、kyphosis、infert 和 breast_cancer，多分类取 iris、fgl、Arthritis 和 wine。前十张 R 表来自 pydataset，另两张来自 scikit-learn。详细目标和特征见 <a href="https://github.com/abelooMo/TabExBench/blob/main/classification.py">分类清单</a>。仅使用指定输入和完整行，例如 birthwt 排除直接定义低体重标签的出生体重列。部分表也用于回归，不能将两个榜单的表数直接相加。</p>
 <p>先按输入生成 113 个候选切分，再检查训练集是否对原表每类至少保留 2 行。玻璃表的 3 个任务不满足，剩下 110 个自然任务，其中 105 个满足匹配样本数门槛。IID 对照采用相同训练行数的分层随机切分，种子 42。每个模型独立学习类别概率。TabPFN-v2 与 TabICLv2 各用一个估计器。分类不使用回归的审计筛选。</p>
 <h4>对数损失与外推增益</h4>

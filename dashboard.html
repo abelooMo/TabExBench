@@ -15,6 +15,12 @@ nav{justify-content:flex-start;margin:24px 0 16px}
 select{font:inherit;color:inherit;background:white;padding:8px;border-radius:7px;border:1px solid #cbd5d9;max-width:100%}
 label{display:flex;align-items:center;gap:6px;margin-left:auto}
 input{accent-color:#007a65}
+a{color:#006551}
+.tabs{display:inline-flex;gap:4px;padding:4px;background:#e4ebee;border-radius:10px}
+.tabs a{text-decoration:none;color:#455a65;padding:7px 18px;border-radius:7px;font-weight:600}
+.tabs a[aria-current]{color:#006452;background:white;box-shadow:0 1px 4px #14374518}
+.tabs a:hover{color:#006452}
+button{cursor:pointer;font:inherit}
 section{overflow:auto;background:white;border:1px solid #dae2e6;border-radius:12px}
 table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 td,th{padding:14px 12px;text-align:right;border-bottom:1px solid #e7edef}
@@ -30,35 +36,9 @@ b{display:inline-block;min-width:25px;color:#708592;font-weight:500}
 small{display:block;font-weight:400;font-size:11px;margin-top:3px}
 p{font-size:13px;line-height:1.8}
 @media(max-width:720px){label{margin-left:0}main{margin:24px auto}td,th{padding:11px 9px}}
-article{max-width:990px;margin:36px auto 0}h2{font-size:21px}details{background:white;border:1px solid #dae2e6;border-radius:10px;margin:10px 0;padding:0 22px}
-summary{cursor:pointer;padding:17px 0;font-size:16px;font-weight:650;color:#185851}
-article p,.task{font-size:15px;line-height:1.9;color:#344d57}
-.eq{margin:18px 0;padding:16px 12px;background:#f7faf9;border:1px solid #e0ebe7;border-radius:9px;overflow-x:auto}
-article math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;color:#142f35}
-article math[display="inline"]{font-size:1.09em}
-.eq math{font-size:clamp(16px,1.8vw,20px);width:max-content;min-width:100%;margin:0;math-style:normal}
-.expression{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
-.expression+.expression{margin-top:16px}
-.notation{overflow-x:auto;padding:5px 0}
-.expression button{color:#52716e;font:15px Georgia,serif;min-width:40px;padding:9px 4px;border-radius:6px}
-.expression button:hover,.expression button:focus-visible{background:#d8ede8;color:#005944}
-.example{padding:14px 18px;background:#f6f7fa;border-left:3px solid #758ba1;margin:16px 0}
-.example p{margin:5px 0 0}
-#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#173d3c;color:white;border-radius:8px;padding:10px 16px;z-index:4}
-#notice:empty{display:none}
-dialog{width:min(550px,90vw);border:0;border-radius:12px;padding:24px;color:inherit}
-dialog::backdrop{background:#132b3670}
-textarea{box-sizing:border-box;width:100%;margin:12px 0;font:15px/1.6 monospace}
-@media(max-width:600px){.expression{display:flex;flex-direction:column-reverse;gap:0}.expression button{align-self:flex-end}.notation{width:100%}}
-@media print{.expression,.example{break-inside:avoid}#notice,nav{display:none}}
-.eq mtd{text-align:left;padding:3px 10px}
-@media(max-width:600px){details{padding:0 12px}.eq{padding:14px 8px}}
-h4{margin:18px 0 8px;font-size:15px}.inspect{background:#f4f6f7;margin-bottom:20px;padding:16px;border-radius:8px}
-.task{border-top:1px solid #d8e2e2;padding:10px 0;font-variant-numeric:tabular-nums}
-a{color:#006551}
 </style>
 <main>
-<header><h1>TabExBench<span>表格外推榜单</span></h1><div id="count"></div></header>
+<header><h1>TabExBench<span>表格外推榜单</span></h1><div class="tabs" role="navigation" aria-label="项目页面"><a aria-current="page" href="index.html">榜单</a><a href="guide.html">说明</a></div></header>
 <nav>
 <select id="problem" aria-label="预测目标"><option value="">回归</option><option value="classification">分类 · 全部</option><option value="binary">二分类</option><option value="multiclass">多分类</option></select>
 <select id="family" aria-label="任务类型"><option value="">单轴 · 单侧</option><option value="central">单轴 · 双侧</option><option value="projection">双变量 · 投影</option></select>
@@ -67,14 +47,11 @@ a{color:#006551}
 <select id="support" aria-label="外推变量审计"><option value="">审计 · 全部任务</option><option value="1">至少一个模型支持</option><option value="2">两个模型一致支持</option></select>
 <label><input type="checkbox" id="ci">显示 95% 置信区间</label>
 </nav>
+<div id="count" style="margin-bottom:12px"></div>
 <section><table aria-label="模型核心指标"><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></section>
-<p>点击列名排序，再次点击反向排序。三角形表示当前排序，箭头表示指标优选方向，绿色标出各列最优值。<span id="regNote">误差均为 NRMSE，退化倍数按原始 OOD / IID RMSE 计算。增益为 1 − 原始误差 / 边界截断误差。</span><span id="clsNote" hidden>IID、OOD 和近中远均为对数损失。增益按截断前后的对数损失计算。分类协议见第 8 节。</span><br>
-先在每张表内平均，再对数据集等权平均。列名下方标注有效表数，空分组不计入平均。置信区间由数据集级配对重采样 10,000 次得到。</p>
-<!--PROTOCOL-->
+<p>点击列名排序，再次点击反向排序。三角形表示当前排序，箭头表示指标优选方向，绿色标出各列最优值。<span id="regNote">误差均为 NRMSE，退化倍数按原始 OOD / IID RMSE 计算。增益为 1 − 原始误差 / 边界截断误差。</span><span id="clsNote" hidden>IID、OOD 和近中远均为对数损失。增益按截断前后的对数损失计算。</span><br>
+先在每张表内平均，再对数据集等权平均。列名下方标注有效表数，空分组不计入平均。置信区间由数据集级配对重采样 10,000 次得到。 <a id="method" href="guide.html#metrics">查看指标定义</a></p>
 </main>
-<div id="notice" role="status"></div>
-<dialog id="manual"><strong>复制 LaTeX 源码</strong><p>浏览器未允许自动复制，请复制下方选中的公式。</p>
-<textarea readonly rows="5" aria-label="LaTeX 源码"></textarea><form method="dialog"><button>关闭</button></form></dialog>
 <script>
 const data=/*DATA*/;
 const columns=[
@@ -90,10 +67,16 @@ function format(k,x){
  if(higher(k))return (100*x).toFixed(1)+'%';
  return x.toFixed(k==='rank'?2:3)+(k==='degradation'?'×':'');
 }
+const filters=['problem','family','suite','track','support'];
 function render(){
  const mode=el('problem').value;
  el('suite').hidden=el('support').hidden=el('regNote').hidden=!!mode;
  el('clsNote').hidden=!mode;
+ const params=new URLSearchParams({sort:key,dir:direction,ci:el('ci').checked?'1':'0'});
+ for(const id of filters)params.set(id,el(id).value);
+ const link='guide.html?'+params;
+ document.querySelector('.tabs a:last-child').href=link;
+ el('method').href=link+(mode?'#classification':'#metrics');
  const fields=mode?classColumns:columns;
  const group=mode?data[mode][(el('family').value||'axis')+el('track').value]:data[el('suite').value][(el('family').value||'')+el('track').value+(el('support').value||'')];
  const rows=group.rows.slice().sort((a,b)=>direction*(a[key][0]-b[key][0])||a.model.localeCompare(b.model));
@@ -119,27 +102,15 @@ el('head').onclick=e=>{
 };
 el('problem').onchange=()=>{key='ood';direction=1;render()};
 for(const id of ['family','suite','track','support','ci'])el(id).onchange=render;
-let copyTimer;
-document.addEventListener('click',async event=>{
- const button=event.target.closest('button[data-tex]');
- if(!button)return;
- const tex=button.dataset.tex;
- try{
-   await navigator.clipboard.writeText(tex);
-   clearTimeout(copyTimer);
-   el('notice').textContent='已复制公式 '+button.textContent+' 的 LaTeX';
-   copyTimer=setTimeout(()=>{el('notice').textContent=''},2000);
- }catch{
-   const dialog=el('manual'),field=dialog.querySelector('textarea');
-   field.value=tex;
-   dialog.showModal();
-   field.focus();field.select();
- }
-});
-const cards=/*CARDS*/;
-function sourceCard(){el('auditResult').innerHTML=cards[el('source').selectedIndex]}
-el('source').onchange=sourceCard;
-sourceCard();
+const saved=new URLSearchParams(location.search);
+for(const id of filters){
+ const value=saved.get(id);
+ if(value!==null && [...el(id).options].some(o=>o.value===value))el(id).value=value;
+}
+el('ci').checked=saved.get('ci')==='1';
+if((el('problem').value?classColumns:columns).some(([k])=>k===saved.get('sort'))){
+ key=saved.get('sort');direction=saved.get('dir')==='-1'?-1:1;
+}
 render();
 </script>
 </html>
