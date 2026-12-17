@@ -41,7 +41,7 @@ p{font-size:13px;line-height:1.8}
 <header><h1>TabExBench<span>表格外推榜单</span></h1><div class="tabs" role="navigation" aria-label="项目页面"><a aria-current="page" href="index.html">榜单</a><a href="guide.html">说明</a></div></header>
 <nav>
 <select id="problem" aria-label="预测目标"><option value="">回归</option><option value="classification">分类 · 全部</option><option value="binary">二分类</option><option value="multiclass">多分类</option></select>
-<select id="family" aria-label="任务类型"><option value="">单轴 · 单侧</option><option value="central">单轴 · 双侧</option><option value="projection">双变量 · 投影</option></select>
+<select id="family" aria-label="任务类型"><option value="">单轴 · 单侧</option><option value="central">单轴 · 双侧</option><option value="projection">双变量 · 投影</option><option value="composition">组合外推</option></select>
 <select id="suite" aria-label="评测范围"><option value="small">小表 · 含基础模型</option><option value="full">全量 · 传统基线</option></select>
 <select id="track" aria-label="评测轨道"><option value="natural">Natural · 自然外推</option><option value="matched">Matched · 协变量匹配</option></select>
 <select id="support" aria-label="外推变量审计"><option value="">审计 · 全部任务</option><option value="1">至少一个模型支持</option><option value="2">两个模型一致支持</option></select>
@@ -76,9 +76,12 @@ function render(){
  for(const id of filters)params.set(id,el(id).value);
  const link='guide.html?'+params;
  document.querySelector('.tabs a:last-child').href=link;
- el('method').href=link+(mode?'#classification':'#metrics');
+ const combo=el('family').value==='composition';
+ if(combo)el('support').hidden=true;
+ el('method').textContent=combo?'查看组合外推定义':'查看指标定义';
+ el('method').href=link+(combo?'#composition':mode?'#classification':'#metrics');
  const fields=mode?classColumns:columns;
- const group=mode?data[mode][(el('family').value||'axis')+el('track').value]:data[el('suite').value][(el('family').value||'')+el('track').value+(el('support').value||'')];
+ const group=mode?data[mode][(el('family').value||'axis')+el('track').value]:data[el('suite').value][(el('family').value||'')+el('track').value+(combo?'':el('support').value||'')];
  const rows=group.rows.slice().sort((a,b)=>direction*(a[key][0]-b[key][0])||a.model.localeCompare(b.model));
  el('count').textContent=group.datasets+' 张表　/　'+group.tasks+' 个任务　/　'+rows.length+' 个模型';
  const best={};

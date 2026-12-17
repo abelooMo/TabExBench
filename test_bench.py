@@ -156,7 +156,7 @@ class Protocol(unittest.TestCase):
         html = Path('guide.html').read_text()
         self.assertIn('href="index.html"', html)
         self.assertNotIn('const data=', html)
-        self.assertEqual(html.count('<details'), 8)
+        self.assertEqual(html.count('<details'), 9)
         self.assertEqual(html.count('class=\\"task\\"'), 164)
         audit = pd.read_csv('audit.csv')
         for scope, file in [('full', 'tasks.csv'), ('small', 'small.csv')]:
@@ -177,7 +177,7 @@ class Protocol(unittest.TestCase):
         from xml.etree import ElementTree
         article = Path('guide.html').read_text().split('<article')[1].split('</article>')[0]
         self.assertNotIn('\\', article)
-        self.assertEqual(article.count('display="block"'), 39)
+        self.assertEqual(article.count('display="block"'), 42)
         expressions = re.findall(r'<math .*?</math>', article, re.S)
         self.assertEqual(len(expressions), article.count('<math '))
         for expr in expressions:
@@ -273,3 +273,53 @@ class Protocol(unittest.TestCase):
         for key in ('accuracy','balanced','auc','f1'):
             self.assertTrue(df[key].dropna().between(0,1).all())
         np.testing.assert_allclose(panels.ood.rank(),df['rank'])
+
+    def test_composition(self):
+        import classification
+        from composition import cells, diagnostic, KEY
+        coverage = pd.read_csv('composition_coverage.csv')
+        manifest = pd.read_csv('composition_splits.csv').groupby(KEY)
+        self.assertEqual(len(manifest), 144)
+        for problem, source, count in [('classification',classification,41), ('regression',__import__('bench'),103)]:
+            eligible = coverage[(coverage.problem==problem)&(coverage.status=='eligible')].set_index(KEY)
+            self.assertEqual(len(eligible),count)
+            checked = 0
+            for name,x,y,axes in source.tables():
+                if len(axes)!=2:
+                    continue
+                for side,cut,tr,te,held,minimum in cells(x):
+                    key = (problem,name,' & '.join(axes),side)
+                    if key not in eligible.index:
+                        continue
+                    checked += 1
+                    part = manifest.get_group(key)
+                    np.testing.assert_array_equal(te,part.row)
+                    bits = np.array([c=='H' for c in side])
+                    target = ((x[:,:2]>cut)==bits).all(1)
+                    np.testing.assert_array_equal(tr,np.flatnonzero(~target))
+                    self.assertTrue(target[te].all())
+                    self.assertTrue(((x[te]>=x[tr].min(0))&(x[te]<=x[tr].max(0))).all())
+                    self.assertGreaterEqual(minimum,3)
+                    iid = np.setdiff1d(np.r_[tr,te],part.iid_test_row)
+                    self.assertEqual(len(iid),len(tr))
+                    if problem=='classification':
+                        self.assertEqual(set(y[iid]),set(y))
+                        self.assertEqual(set(y[tr]),set(y))
+                    clip,d,band,gap = diagnostic(x,tr,te,cut,side)
+                    self.assertFalse(((clip[:,:2]>cut)==bits).all(1).any())
+                    np.testing.assert_array_equal((clip!=x[te]).sum(1),np.ones(len(te)))
+                    np.testing.assert_allclose(part.distance,d)
+                    np.testing.assert_array_equal(part.band,band)
+                    np.testing.assert_allclose(part.gap,gap,atol=1e-12)
+            self.assertEqual(checked,count)
+        for scope,n,total in [('classification',8,81),('regression',9,206),('small',11,142)]:
+            scores = pd.read_csv('composition_'+scope+'.csv')
+            panels = scores.groupby(KEY+['track'])
+            self.assertEqual(len(panels),total)
+            self.assertTrue(panels.size().eq(n).all())
+            self.assertTrue(panels.model.nunique().eq(n).all())
+            np.testing.assert_allclose(panels.ood.rank(),scores['rank'])
+            for key,rows in panels:
+                gap = manifest.get_group(key[:-1]).gap
+                size = len(gap) if key[-1]=='natural' else (gap<=.5).sum()
+                self.assertTrue(rows.n_test.eq(size).all())

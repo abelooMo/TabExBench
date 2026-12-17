@@ -1,7 +1,7 @@
 # TabExBench
 
 How much does a tabular model gain from seeing a feature beyond its training range?
-Version 0.9 includes 373 regression and 110 classification tasks.
+Version 0.10 includes 476 regression and 151 classification tasks.
 Save [the leaderboard](index.html) and [the evaluation guide](guide.html) in the same folder. Open index.html locally and use the page tabs to switch between them.
 The offline page contains one sortable table. Select a suite and track,
 then optionally display 95% percentile intervals. Each metric averages tasks
@@ -10,6 +10,37 @@ each column the same dataset indices are resampled for all models (10,000
 draws, seed 42). The degradation column averages raw OOD/IID RMSE ratios.
 The supplementary metrics CSV also reports the median of table means.
 Arrows indicate the preferred metric direction. The default order is OOD NRMSE.
+
+## Compositional extrapolation
+
+Hold out one of four joint regions defined by the two registered axes at
+their full-table medians (ties low). Train on the other three regions,
+with at least three rows each and 15 total. Only score held rows within
+training bounds on every encoded input. Require ten queries and at least
+two training examples per class. See section 9 of the guide for distance,
+clipping and matching. Marginal range coverage does not establish interaction
+effects. With no other features, Matched equals Natural.
+
+Use composition_coverage.csv for thresholds and exclusions. Training rows
+exclude the entire held region, including discarded queries. In
+composition_splits.csv the two zero-based test lists are independent.
+Reconstruct IID training from the union of training and retained queries
+minus iid_test_row. The regression, small and classification CSVs contain
+task scores, with table-weighted means in composition_summary.csv.
+Three MLP fits hit the 500-iteration cap and their predictions are retained.
+
+With the CPU dependencies and checkpoints below in runs/, execute
+
+~~~sh
+python composition.py regression
+python composition.py classification
+for m in tabicl tabpfn; do
+  python external.py "$m" runs/"$m"*regressor*.ckpt "runs/comp-$m" --device cpu --estimators 1 --max-rows 600 --composition
+  python classification.py --composition --model "$m"
+done
+python composition_publish.py
+python metrics.py
+~~~
 
 ## Classification
 
@@ -24,6 +55,7 @@ from scikit-learn. No regression labels are discretized for these tasks.
 | One tail | 45 | 43 |
 | Both tails | 23 | 22 |
 | Projection | 42 | 40 |
+| Composition | 41 | 40 |
 
 We freeze the feature split before checking class support. Three glass
 tasks have fewer than two training examples in at least one class and are
@@ -69,6 +101,7 @@ scored separately. The original 164 tasks and all their scores are frozen.
 | Single axis, one tail | 50 | 164 | 142 | 132 | 110 |
 | Single axis, both tails | 49 | 81 | 70 | 65 | 54 |
 | Projection | 32 | 128 | 119 | 96 | 87 |
+| Composition | 27 | 103 | 103 | 71 | 71 |
 
 For both tails, take whole levels closest to 15% of the rows first from
 the bottom and then the top. Train once on the center and pool both tails.

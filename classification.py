@@ -148,6 +148,7 @@ if __name__=='__main__':
     Path('runs').mkdir(exist_ok=True)
     parser=argparse.ArgumentParser()
     parser.add_argument('--model',choices=['tabicl','tabpfn'])
+    parser.add_argument('--composition',action='store_true')
     args=parser.parse_args()
     if args.model:
         import torch
@@ -167,7 +168,16 @@ if __name__=='__main__':
         checkpoint = Path('runs') / filename
         if hashlib.sha256(checkpoint.read_bytes()).hexdigest() != digest:
             raise ValueError('Unexpected classifier checkpoint')
-        run(lambda:{label:Model(model_path=str(checkpoint.resolve()),device='cpu',
-                                n_estimators=1,random_state=42)},'runs/'+args.model+'-class.csv')
+        def factory():
+            return {label:Model(model_path=str(checkpoint.resolve()),device='cpu',
+                                n_estimators=1,random_state=42)}
+        if args.composition:
+            from composition import run as evaluate_composition
+            evaluate_composition('classification',factory,'runs/comp-'+args.model+'-class.csv')
+        else:
+            run(factory,'runs/'+args.model+'-class.csv')
+    elif args.composition:
+        from composition import run as evaluate_composition
+        evaluate_composition('classification')
     else:
         run()

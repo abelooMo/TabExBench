@@ -189,6 +189,24 @@ def main():
                                           datasets=board['datasets'],tasks=board['tasks'],
                                           model=row['model'],**{k:row[k][0] for k in METRICS}))
     pd.DataFrame(class_summary).to_csv('class_summary.csv', index=False, float_format='%.10g')
+    combined = []
+    cls = pd.read_csv('composition_classification.csv')
+    for scope, subset in [('full', pd.read_csv('composition_regression.csv')),
+                          ('small', pd.read_csv('composition_small.csv')),
+                          ('classification', cls), ('binary', cls[cls.classes==2]),
+                          ('multiclass', cls[cls.classes>2])]:
+        metrics = METRICS
+        if scope in ('full', 'small'):
+            metrics = CORE
+            subset['degradation'] = subset.ood * subset.scale_ratio / subset.iid.replace(0, np.nan)
+        for track, rows in subset.groupby('track'):
+            board = leaderboard(rows, metrics)
+            data[scope]['composition'+track] = board
+            for row in board['rows']:
+                combined.append(dict(scope=scope, track=track, datasets=board['datasets'],
+                                     tasks=board['tasks'], model=row['model'],
+                                     **{k:row[k][0] for k in metrics}))
+    pd.DataFrame(combined).to_csv('composition_summary.csv', index=False, float_format='%.10g')
     template = Path('dashboard.html').read_text()
     guide = Path('guide_template.html').read_text()
     guide = guide.replace('<!--PROTOCOL-->', text).replace('/*CARDS*/', json.dumps(cards, ensure_ascii=False))
