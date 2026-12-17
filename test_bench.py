@@ -338,3 +338,18 @@ class Protocol(unittest.TestCase):
                       for item in title.split('　')]
             self.assertTrue(labels)
             self.assertEqual(labels,actual)
+
+    def test_formula_definitions(self):
+        import re
+        from pathlib import Path
+        article = Path('guide.html').read_text().split('<article')[1].split('</article>')[0]
+        rules = article.split('<div class="rule">')
+        self.assertNotIn('class="expression"', rules[0])
+        self.assertEqual(len(rules)-1, article.count('class="expression"'))
+        for rule in rules[1:]:
+            self.assertRegex(rule, r'^<strong>[^<]+</strong>')
+            self.assertEqual(rule.count('class="expression"'), 1)
+            self.assertEqual(rule.count('class="symbols"'), 1)
+            note = rule.split('<p class="symbols">')[1].split('</p>')[0]
+            self.assertIn('display="inline"', note)
+            self.assertRegex(note, r'[\u4e00-\u9fff]')

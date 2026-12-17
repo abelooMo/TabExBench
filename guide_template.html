@@ -29,7 +29,6 @@ article math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math
 article math[display="inline"]{font-size:1.09em}
 .eq math{font-size:clamp(16px,1.8vw,20px);width:max-content;min-width:100%;margin:0;math-style:normal}
 .expression{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
-.expression+.expression{margin-top:16px}
 .notation{overflow-x:auto;padding:5px 0}
 .expression button{color:#52716e;font:15px Georgia,serif;min-width:40px;padding:9px 4px;border-radius:6px}
 .expression button:hover,.expression button:focus-visible{background:#d8ede8;color:#005944}
@@ -52,6 +51,11 @@ textarea{box-sizing:border-box;width:100%;margin:12px 0;font:15px/1.6 monospace}
 h4{margin:18px 0 8px;font-size:15px}.inspect{background:#f4f6f7;margin-bottom:20px;padding:16px;border-radius:8px}
 .task{border-top:1px solid #d8e2e2;padding:10px 0;font-variant-numeric:tabular-nums}
 a{color:#006551}
+.rule+.rule{border-top:1px solid #dae2e6;padding-top:16px;margin-top:16px}
+.rule>strong{color:#185851;font-size:14px}
+.rule .expression{margin:10px 0;overflow-x:auto}
+.rule .symbols{margin:0;font-size:14px;line-height:1.95}
+.rule math[display="inline"]{white-space:nowrap}
 </style>
 <main>
 <header><h1>TabExBench<span>评测说明</span></h1><div class="tabs" role="navigation" aria-label="项目页面"><a href="index.html">榜单</a><a aria-current="page" href="guide.html">说明</a></div></header>
