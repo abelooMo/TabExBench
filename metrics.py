@@ -155,6 +155,26 @@ def main():
                                              group=group, **r) for r in records)
     for key, report in reports.items():
         pd.DataFrame(report).to_csv(key+'.csv', index=False, float_format='%.10g')
+    expanded_audit = pd.read_csv('expanded_audit.csv')
+    summaries_new = []
+    for scope, file in [('full', 'expanded.csv'), ('small', 'expanded_small.csv')]:
+        df = pd.read_csv(file)
+        df['degradation'] = df.ood * df.scale_ratio / df.iid.replace(0, np.nan)
+        df = df.merge(expanded_audit[['family', *axes, 'support']],
+                      on=['family', *axes], how='left', validate='many_to_one')
+        if df.support.isna().any():
+            raise ValueError('Missing expansion audit')
+        for (family, track), rows in df.groupby(['family', 'track']):
+            for level in (0, 1, 2):
+                panel = rows[rows.support >= level]
+                board = leaderboard(panel)
+                data[scope][family + track + (str(level) if level else '')] = board
+                for row in board['rows']:
+                    summaries_new.append(dict(scope=scope, family=family, track=track,
+                                              support_min=level, model=row['model'],
+                                              datasets=board['datasets'], tasks=board['tasks'],
+                                              **{k:row[k][0] for k in CORE}))
+    pd.DataFrame(summaries_new).to_csv('expanded_summary.csv', index=False, float_format='%.10g')
     template = Path('dashboard.html').read_text()
     template = template.replace('<!--PROTOCOL-->', text).replace('/*CARDS*/', json.dumps(cards, ensure_ascii=False))
     Path('index.html').write_text(template.replace('/*DATA*/', json.dumps(data, allow_nan=False)))

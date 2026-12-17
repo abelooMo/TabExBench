@@ -60,6 +60,7 @@ a{color:#006551}
 <main>
 <header><h1>TabExBench<span>回归外推榜单</span></h1><div id="count"></div></header>
 <nav>
+<select id="family" aria-label="任务类型"><option value="">单轴 · 单侧</option><option value="central">单轴 · 双侧</option><option value="projection">双变量 · 投影</option></select>
 <select id="suite" aria-label="评测范围"><option value="small">小表 · 含基础模型</option><option value="full">全量 · 传统基线</option></select>
 <select id="track" aria-label="评测轨道"><option value="natural">Natural · 自然外推</option><option value="matched">Matched · 协变量匹配</option></select>
 <select id="support" aria-label="外推变量审计"><option value="">审计 · 全部任务</option><option value="1">至少一个模型支持</option><option value="2">两个模型一致支持</option></select>
@@ -87,7 +88,7 @@ function format(k,x){
  return x.toFixed(k==='rank'?2:3)+(k==='degradation'?'×':'');
 }
 function render(){
- const group=data[el('suite').value][el('track').value+(el('support').value||'')];
+ const group=data[el('suite').value][(el('family').value||'')+el('track').value+(el('support').value||'')];
  const rows=group.rows.slice().sort((a,b)=>direction*(a[key][0]-b[key][0])||a.model.localeCompare(b.model));
  el('count').textContent=group.datasets+' 张表　/　'+group.tasks+' 个任务　/　'+rows.length+' 个模型';
  const best={};
@@ -109,7 +110,7 @@ el('head').onclick=e=>{
  direction=k===key?-direction:k==='gain'?-1:1;
  key=k;render();
 };
-for(const id of ['suite','track','support','ci'])el(id).onchange=render;
+for(const id of ['family','suite','track','support','ci'])el(id).onchange=render;
 let copyTimer;
 document.addEventListener('click',async event=>{
  const button=event.target.closest('button[data-tex]');

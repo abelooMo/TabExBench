@@ -103,7 +103,6 @@ def rmse(y, p):
 def evaluate(name, x, y, j, axis, sign, manifest, factory=models):
     v = sign*x[:, j]
     tr, te, edge, bands = split(v)
-    scale = y[tr].std()
     iqr = np.diff(np.percentile(v[tr], [25, 75]))[0]
     distance = (v[te]-edge)/iqr if iqr else np.full(len(te), np.nan)
     nn, gap = match(x[tr], x[te], j)
@@ -115,6 +114,11 @@ def evaluate(name, x, y, j, axis, sign, manifest, factory=models):
     for i, row in enumerate(te):
         manifest.append(dict(**task, row=row, band=bands[i], distance=distance[i],
                              neighbor=tr[nn[i]], gap=gap[i], iid_test_row=b[i]))
+    yield from score(x, y, tr, te, clipped, bands, gap, a, b, task, factory)
+
+
+def score(x, y, tr, te, clipped, bands, gap, a, b, task, factory):
+    scale = y[tr].std()
     for model, reg in factory().items():
         iid = reg.fit(x[a], y[a]).predict(x[b])
         reg.fit(x[tr], y[tr])

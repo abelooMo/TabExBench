@@ -17,6 +17,7 @@ def run():
     parser.add_argument('--device', default='cuda')
     parser.add_argument('--max-rows', type=int, default=10000)
     parser.add_argument('--estimators', type=int, default=8)
+    parser.add_argument('--expanded', action='store_true')
     args = parser.parse_args()
     if not args.checkpoint.is_file():
         parser.error('Provide a local regression checkpoint')
@@ -40,6 +41,10 @@ def run():
     rows = []
     def factory():
         return {args.model: Regressor(**options)}
+    if args.expanded:
+        from expanded import run as evaluate_expanded
+        evaluate_expanded(factory, args.output / 'tasks.csv', args.max_rows)
+        return
     for name, x, y, axes in sorted(tables(), key=lambda t: len(t[2])):
         if len(y) > args.max_rows:
             continue

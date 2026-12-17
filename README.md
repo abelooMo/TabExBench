@@ -1,7 +1,7 @@
 # TabExBench
 
 How much does a regression model gain from seeing a feature beyond its training range?
-Version 0.7 covers 50 real tables and 164 directional tasks.
+Version 0.8 covers 50 real tables and 373 extrapolation tasks.
 Download [the interactive leaderboard](index.html) and open it locally in a browser.
 The offline page contains one sortable table. Select a suite and track,
 then optionally display 95% percentile intervals. Each metric averages tasks
@@ -11,9 +11,59 @@ draws, seed 42). The degradation column averages raw OOD/IID RMSE ratios.
 The supplementary metrics CSV also reports the median of table means.
 Arrows indicate the preferred metric direction. The default order is OOD NRMSE.
 
-## Task validity audit
+## Additional task families
 
-The offline page includes a six-part protocol, equations, a dataset selector
+Use the first leaderboard selector to switch protocols. Each family is
+scored separately. The original 164 tasks and all their scores are frozen.
+
+| Family | Tables | Natural | Matched | Small natural | Small matched |
+|---|---:|---:|---:|---:|---:|
+| Single axis, one tail | 50 | 164 | 142 | 132 | 110 |
+| Single axis, both tails | 49 | 81 | 70 | 65 | 54 |
+| Projection | 32 | 128 | 119 | 96 | 87 |
+
+For both tails, take whole levels closest to 15% of the rows first from
+the bottom and then the top. Train once on the center and pool both tails.
+Require 15 training and 8 total test rows. MASS/petrol has only 7 test rows.
+Define bands separately per tail, clipping to the corresponding train edge.
+
+For each table with two registered axes, standardize the pair on unlabeled
+full-table inputs to define the split geometry only. Project onto unit sum
+and difference directions. Round to 10 decimals for grouping ties, then
+hold out either end as in the one-sided protocol. Predict on original inputs.
+Clip by orthogonal projection to the training boundary in standardized space.
+Match on the perpendicular coordinate and the remaining columns. Audit by
+dropping the projected coordinate after rotation. This protocol can include
+marginal feature shifts. It does not isolate unseen combinations.
+
+[Summary](expanded_summary.csv) · [Scores](expanded.csv) · [Small panel](expanded_small.csv)
+· [Split manifest](expanded_splits.csv) · [Training-fold audit](expanded_audit.csv)
+
+The nine baselines cover all eligible tables. The 11-model panel includes
+tables up to 600 rows with the same weights as the original CPU suite.
+Ten MLP fits reached the iteration cap. Scores retain those fits.
+Matched results require ten eligible rows in total and can contain one tail.
+These are overlapping tasks, not independent datasets.
+
+To reproduce the additional files after installing the baseline and checkpoint
+dependencies below, use the same local weights in runs/ and new output folders.
+
+```sh
+python expanded.py
+python expanded_audit.py
+export TABPFN_DISABLE_TELEMETRY=1
+python external.py tabicl runs/tabicl-regressor-v2-20260212.ckpt runs/ext-tabicl --expanded --device cpu --max-rows 600 --estimators 1
+python external.py tabpfn runs/tabpfn-v2-regressor.ckpt runs/ext-tabpfn --expanded --device cpu --max-rows 600 --estimators 1
+python expanded_publish.py
+python metrics.py
+python -m unittest
+```
+
+The following results and diagnostics refer to the original one-sided suite.
+
+## Original single-axis, one-sided task validity audit
+
+The offline page includes a seven-part protocol, equations, a dataset selector
 and all [164 audit records](audit.csv). The default leaderboard retains every
 task. Two exploratory filters require support from at least one probe or both.
 Neither alters the frozen splits or existing predictions.

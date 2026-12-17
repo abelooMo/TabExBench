@@ -151,7 +151,7 @@ class Protocol(unittest.TestCase):
         from audit import KEY
         html = Path('index.html').read_text()
         data = json.loads(html.split('const data=')[1].split(';')[0])
-        self.assertEqual(html.count('<details'), 6)
+        self.assertEqual(html.count('<details'), 7)
         self.assertEqual(html.count('class=\\"task\\"'), 164)
         audit = pd.read_csv('audit.csv')
         for scope, file in [('full', 'tasks.csv'), ('small', 'small.csv')]:
@@ -172,7 +172,7 @@ class Protocol(unittest.TestCase):
         from xml.etree import ElementTree
         article = Path('index.html').read_text().split('<article')[1].split('</article>')[0]
         self.assertNotIn('\\', article)
-        self.assertEqual(article.count('display="block"'), 29)
+        self.assertEqual(article.count('display="block"'), 33)
         expressions = re.findall(r'<math .*?</math>', article, re.S)
         self.assertEqual(len(expressions), article.count('<math '))
         for expr in expressions:
@@ -192,3 +192,43 @@ class Protocol(unittest.TestCase):
         self.assertEqual(actual, expected)
         self.assertEqual(re.findall(r'id="eq-(\d+)"', page),
                          [str(i+1) for i in range(len(expected))])
+
+    def test_extended_splits(self):
+        from expanded import geometry, KEY
+        manifest = pd.read_csv('expanded_splits.csv').groupby(KEY)
+        self.assertEqual(len(manifest), 209)
+        for name, x, y, axes in tables():
+            for family, axis, side, v, tr, te, clipped, coords, j in geometry(x, axes):
+                part = manifest.get_group((family, name, axis, side))
+                np.testing.assert_array_equal(part.row, te)
+                np.testing.assert_array_equal(np.sort(np.r_[tr, te]), np.arange(len(x)))
+                np.testing.assert_array_equal(part.iid_test_row,
+                    np.random.default_rng(42).permutation(len(x))[len(tr):])
+                np.testing.assert_allclose(part.coordinate, v[te], atol=1e-12)
+                self.assertTrue(np.all((v[te]<v[tr].min()) | (v[te]>v[tr].max())))
+                self.assertTrue(set(part.band) <= {'near','middle','far'})
+                if family == 'central':
+                    self.assertEqual(set(part['tail']), {'high','low'})
+                    np.testing.assert_allclose(clipped[:,j], part.boundary)
+                    np.testing.assert_array_equal(np.delete(clipped,j,1), np.delete(x[te],j,1))
+                else:
+                    a = 1 if axis == '+'.join(axes) else -1
+                    z = (clipped[:,:2]-x[:,:2].mean(0))/x[:,:2].std(0)
+                    np.testing.assert_allclose((z[:,0]+a*z[:,1])/np.sqrt(2), part.boundary, atol=1e-12)
+                    np.testing.assert_allclose((z[:,1]-a*z[:,0])/np.sqrt(2), coords[te,1], atol=1e-12)
+                    np.testing.assert_array_equal(clipped[:,2:], x[te,2:])
+
+    def test_extended_scores(self):
+        from expanded import KEY
+        audit = pd.read_csv('expanded_audit.csv')
+        self.assertEqual(len(audit.drop_duplicates(KEY)), 209)
+        for file, n, expected in [('expanded.csv',9,[70,81,119,128]),
+                                  ('expanded_small.csv',11,[54,65,87,96])]:
+            df = pd.read_csv(file)
+            groups = df.groupby(KEY+['track'])
+            self.assertTrue((groups.model.nunique()==n).all())
+            self.assertTrue((groups.size()==n).all())
+            self.assertTrue(np.isfinite(df[['ood','iid','gain']]).all().all())
+            self.assertTrue((df.n_test==df.n_near+df.n_middle+df.n_far).all())
+            self.assertEqual((df.groupby(['family','track']).size()/n).tolist(), expected)
+            np.testing.assert_allclose(groups.ood.rank(), df['rank'])
