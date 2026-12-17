@@ -177,7 +177,7 @@ class Protocol(unittest.TestCase):
         from xml.etree import ElementTree
         article = Path('guide.html').read_text().split('<article')[1].split('</article>')[0]
         self.assertNotIn('\\', article)
-        self.assertEqual(article.count('display="block"'), 42)
+        self.assertEqual(article.count('display="block"'), 45)
         expressions = re.findall(r'<math .*?</math>', article, re.S)
         self.assertEqual(len(expressions), article.count('<math '))
         for expr in expressions:
@@ -323,3 +323,18 @@ class Protocol(unittest.TestCase):
                 gap = manifest.get_group(key[:-1]).gap
                 size = len(gap) if key[-1]=='natural' else (gap<=.5).sum()
                 self.assertTrue(rows.n_test.eq(size).all())
+
+    def test_guide_column_names(self):
+        from pathlib import Path
+        import re
+        page = Path('guide.html').read_text()
+        board = Path('index.html').read_text()
+        for columns, anchor in [('columns','metrics'), ('classColumns','classification')]:
+            fields = board.split('const '+columns+'=')[1].split(';')[0]
+            labels = re.findall(r"\['[^']+','([^']+)'\]",fields)
+            section = page.split('<details id="'+anchor+'">')[1].split('</details>')[0]
+            titles = re.findall('<h4>(.*?)</h4>',section)
+            actual = [item[:-2] for title in titles if title.endswith(('↑','↓'))
+                      for item in title.split('　')]
+            self.assertTrue(labels)
+            self.assertEqual(labels,actual)
