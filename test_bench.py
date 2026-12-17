@@ -180,3 +180,15 @@ class Protocol(unittest.TestCase):
             self.assertFalse(any(n.tag.endswith('merror') for n in root.iter()))
         for element in ['mfrac', 'msqrt', 'mtable', 'munderover']:
             self.assertIn('<'+element, article)
+
+    def test_copyable_formulas(self):
+        import re
+        from html import unescape
+        from pathlib import Path
+        source = Path('protocol.html').read_text()
+        page = Path('index.html').read_text()
+        expected = re.findall(r'\\\[(.*?)\\\]', source)
+        actual = [unescape(t) for t in re.findall(r'data-tex="([^"]+)"', page)]
+        self.assertEqual(actual, expected)
+        self.assertEqual(re.findall(r'id="eq-(\d+)"', page),
+                         [str(i+1) for i in range(len(expected))])

@@ -37,7 +37,20 @@ article p,.task{font-size:15px;line-height:1.9;color:#344d57}
 article math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;color:#142f35}
 article math[display="inline"]{font-size:1.09em}
 .eq math{font-size:clamp(16px,1.8vw,20px);width:max-content;min-width:100%;margin:0;math-style:normal}
-.eq math+math{margin-top:1.15em}
+.expression{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.expression+.expression{margin-top:16px}
+.notation{overflow-x:auto;padding:5px 0}
+.expression button{color:#52716e;font:15px Georgia,serif;min-width:40px;padding:9px 4px;border-radius:6px}
+.expression button:hover,.expression button:focus-visible{background:#d8ede8;color:#005944}
+.example{padding:14px 18px;background:#f6f7fa;border-left:3px solid #758ba1;margin:16px 0}
+.example p{margin:5px 0 0}
+#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#173d3c;color:white;border-radius:8px;padding:10px 16px;z-index:4}
+#notice:empty{display:none}
+dialog{width:min(550px,90vw);border:0;border-radius:12px;padding:24px;color:inherit}
+dialog::backdrop{background:#132b3670}
+textarea{box-sizing:border-box;width:100%;margin:12px 0;font:15px/1.6 monospace}
+@media(max-width:600px){.expression{display:flex;flex-direction:column-reverse;gap:0}.expression button{align-self:flex-end}.notation{width:100%}}
+@media print{.expression,.example{break-inside:avoid}#notice,nav{display:none}}
 .eq mtd{text-align:left;padding:3px 10px}
 @media(max-width:600px){details{padding:0 12px}.eq{padding:14px 8px}}
 h4{margin:18px 0 8px;font-size:15px}.inspect{background:#f4f6f7;margin-bottom:20px;padding:16px;border-radius:8px}
@@ -57,6 +70,9 @@ a{color:#006551}
 先在每张表内平均，再对数据集等权平均。列名下方标注有效表数，空分组不计入平均。置信区间由数据集级配对重采样 10,000 次得到。</p>
 <!--PROTOCOL-->
 </main>
+<div id="notice" role="status"></div>
+<dialog id="manual"><strong>复制 LaTeX 源码</strong><p>浏览器未允许自动复制，请复制下方选中的公式。</p>
+<textarea readonly rows="5" aria-label="LaTeX 源码"></textarea><form method="dialog"><button>关闭</button></form></dialog>
 <script>
 const data=/*DATA*/;
 const columns=[
@@ -94,6 +110,23 @@ el('head').onclick=e=>{
  key=k;render();
 };
 for(const id of ['suite','track','support','ci'])el(id).onchange=render;
+let copyTimer;
+document.addEventListener('click',async event=>{
+ const button=event.target.closest('button[data-tex]');
+ if(!button)return;
+ const tex=button.dataset.tex;
+ try{
+   await navigator.clipboard.writeText(tex);
+   clearTimeout(copyTimer);
+   el('notice').textContent='已复制公式 '+button.textContent+' 的 LaTeX';
+   copyTimer=setTimeout(()=>{el('notice').textContent=''},2000);
+ }catch{
+   const dialog=el('manual'),field=dialog.querySelector('textarea');
+   field.value=tex;
+   dialog.showModal();
+   field.focus();field.select();
+ }
+});
 const cards=/*CARDS*/;
 function sourceCard(){el('auditResult').innerHTML=cards[el('source').selectedIndex]}
 el('source').onchange=sourceCard;

@@ -83,9 +83,19 @@ def leaderboard(rows):
 
 def render_math(text):
     """Compile TeX before inserting dataset names or audit values."""
+    numbers = iter(range(1, 1000))
+
     def formula(match):
         block, inline = match.groups()
-        return convert(block or inline, display='block' if block else 'inline')
+        if inline:
+            return convert(inline, display='inline')
+        number = next(numbers)
+        math = convert(block, display='block')
+        tex = escape(block).replace('\\', '&#92;')
+        return (f'<div class="expression" id="eq-{number}">'
+                f'<div class="notation">{math}</div>'
+                f'<button type="button" data-tex="{tex}" title="复制 LaTeX" '
+                f'aria-label="复制公式 {number} 的 LaTeX">({number})</button></div>')
 
     return re.sub(r'\\\[(.+?)\\\]|\\\((.+?)\\\)', formula, text)
 
