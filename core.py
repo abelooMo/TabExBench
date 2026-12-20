@@ -30,7 +30,7 @@ def decision(row):
 def probe(args):
     key, x, y, j = args
     categorical = key[0]=='classification'
-    pair = key[1]=='composition'
+    pair = key[1] in ('composition','joint','hull')
     if categorical:
         folds = StratifiedKFold(min(5,np.bincount(y).min()),shuffle=True,random_state=42)
         linear, forest = LogisticRegression(max_iter=2000), RandomForestClassifier

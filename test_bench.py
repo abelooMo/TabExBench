@@ -156,7 +156,7 @@ class Protocol(unittest.TestCase):
         html = Path('guide.html').read_text()
         self.assertIn('href="index.html"', html)
         self.assertNotIn('const data=', html)
-        self.assertEqual(html.count('<details'), 11)
+        self.assertEqual(html.count('<details'), 12)
         self.assertEqual(html.count('class=\\"task\\"'), 164)
         audit = pd.read_csv('audit.csv')
         for scope, file in [('full', 'tasks.csv'), ('small', 'small.csv')]:
@@ -177,7 +177,7 @@ class Protocol(unittest.TestCase):
         from xml.etree import ElementTree
         article = Path('guide.html').read_text().split('<article')[1].split('</article>')[0]
         self.assertNotIn('\\', article)
-        self.assertEqual(article.count('display="block"'), 48)
+        self.assertEqual(article.count('display="block"'), 51)
         expressions = re.findall(r'<math .*?</math>', article, re.S)
         self.assertEqual(len(expressions), article.count('<math '))
         for expr in expressions:
@@ -414,3 +414,63 @@ class Protocol(unittest.TestCase):
                 error += n*compare[k].fillna(0)**power
             np.testing.assert_array_equal(total,compare.n_test)
             np.testing.assert_allclose((error/total)**(1/power),compare.ood,rtol=1e-4,atol=1e-6)
+
+    def test_two_axis_geometry(self):
+        import classification as cls
+        from core import KEY, decision
+        from geometry import plans, status, diagnostic, ConvexHull
+        from difficulty import levels
+        rows = pd.read_csv('geometry_splits.csv',float_precision='round_trip').groupby(KEY)
+        audit = pd.read_csv('geometry_audit.csv')
+        self.assertTrue(audit.apply(decision,axis=1).eq(audit.decision).all())
+        self.assertEqual(audit.decision.eq('core').sum(),31)
+        seen = set()
+        for problem,source in [('classification',cls.tables),('regression',tables)]:
+            for name,x,y,axes in source():
+                if len(axes)!=2:
+                    continue
+                for family,side,tr,te in plans(x):
+                    if status(x,y,tr,te,problem=='classification')!='eligible':
+                        continue
+                    key = (problem,family,name,' & '.join(axes),side)
+                    seen.add(key)
+                    block = rows.get_group(key)
+                    np.testing.assert_array_equal(block.row,te)
+                    self.assertFalse(np.intersect1d(tr,te).size)
+                    iid = np.setdiff1d(np.r_[tr,te],block.iid_test_row)
+                    self.assertEqual(len(iid),len(tr))
+                    if problem=='classification':
+                        self.assertEqual(set(y),set(y[iid]))
+                    train,query = x[tr,:2],x[te,:2]
+                    lo,hi = train.min(0),train.max(0)
+                    clip,d,absolute,bands,gap = diagnostic(x,tr,te,family)
+                    np.testing.assert_allclose(block[['clip1','clip2']],clip[:,:2])
+                    np.testing.assert_array_equal(block.level,levels(absolute))
+                    np.testing.assert_array_equal(block.band,bands)
+                    np.testing.assert_allclose(block.gap,gap,atol=1e-10)
+                    if family=='joint':
+                        self.assertTrue(((query<lo)|(query>hi)).all())
+                        np.testing.assert_allclose(clip[:,:2],query.clip(lo,hi))
+                    else:
+                        self.assertTrue(((query>=lo)&(query<=hi)).all())
+                        eq = ConvexHull(train).equations
+                        self.assertTrue(((query@eq[:,:2].T+eq[:,2]).max(1)>0).all())
+                        np.testing.assert_allclose((clip[:,:2]@eq[:,:2].T+eq[:,2]).max(1),
+                                                   0,atol=1e-8)
+        self.assertEqual(len(seen),144)
+        self.assertEqual(seen,set(rows.groups))
+        scores = pd.read_csv('geometry_scores.csv')
+        for scope,n in [('small',11),('full',9),('classification',8)]:
+            part = scores[scores.scope==scope]
+            groups = part.groupby(KEY+['track'])
+            self.assertTrue(groups.model.nunique().eq(n).all())
+            np.testing.assert_allclose(part['rank'],groups.ood.rank())
+            for bins in [('near','middle','far'),('mild','moderate','hard','extreme','undefined')]:
+                power = 1 if scope=='classification' else 2
+                total = sum(part['n_'+k] for k in bins)
+                self.assertTrue(total.eq(part.n_test).all())
+                err = sum(part['n_'+k]*part[k].fillna(0)**power for k in bins)
+                # Some classifiers return float32 probabilities. Grouped means
+                # can round differently from the full-query reduction.
+                tol = 4*np.finfo(np.float32).eps if power==1 else 1e-10
+                np.testing.assert_allclose((err/total)**(1/power),part.ood,atol=tol,rtol=1e-10)

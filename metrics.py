@@ -71,7 +71,7 @@ def leaderboard(rows, metrics=CORE):
     for metric in metrics:
         panel = grouped[metric].unstack().dropna()
         n = len(panel)
-        if not n and metric in LEVELS:
+        if not n and metric in LEVELS+['outside','auc','gain','near','middle','far']:
             for row in results.values():
                 row[metric] = [None,None,None,0]
             continue
@@ -248,6 +248,29 @@ def main():
                                      **{k:row[k][0] for k in metrics}))
     pd.DataFrame(combined).to_csv('composition_summary.csv', index=False, float_format='%.10g')
     pd.DataFrame(core_summary).to_csv('core_summary.csv',index=False,float_format='%.10g')
+    geo = pd.read_csv('geometry_scores.csv')
+    audit_geo = pd.read_csv('geometry_audit.csv')
+    geo = geo.merge(audit_geo[['problem','family',*axes,'decision']],
+                    on=['problem','family',*axes],validate='many_to_one')
+    records = []
+    for (scope,family,track), rows in geo.groupby(['scope','family','track']):
+        panels = [(scope,rows)]
+        if scope=='classification':
+            panels.extend([('binary',rows[rows.classes==2]),('multiclass',rows[rows.classes>2])])
+        for name,panel in panels:
+            fields = (CORE if scope!='classification' else METRICS)+LEVELS
+            for prefix,part in [('',panel),('core',panel[panel.decision=='core'])]:
+                if part.empty:
+                    continue
+                board = leaderboard(part,fields)
+                tasks = part.drop_duplicates(KEY)
+                board['counts'] = {k:int(tasks['n_'+k].sum()) for k in LEVELS+['undefined']}
+                data[name][prefix+family+track] = board
+                for r in board['rows']:
+                    records.append(dict(scope=name,family=family,track=track,subset=prefix or 'all',
+                                        tasks=board['tasks'],datasets=board['datasets'],model=r['model'],
+                                        **{k:r[k][0] for k in fields}))
+    pd.DataFrame(records).to_csv('geometry_summary.csv',index=False,float_format='%.10g')
     template = Path('dashboard.html').read_text()
     guide = Path('guide_template.html').read_text()
     guide = guide.replace('<!--PROTOCOL-->', text).replace('/*CARDS*/', json.dumps(cards, ensure_ascii=False))

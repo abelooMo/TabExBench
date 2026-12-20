@@ -1,7 +1,7 @@
 # TabExBench
 
 How much does a tabular model gain from seeing a feature beyond its training range?
-Version 0.12 includes 476 regression and 151 classification tasks.
+Version 0.13 includes 583 regression and 188 classification tasks.
 Save [the leaderboard](index.html) and [the evaluation guide](guide.html) in the same folder. Open index.html locally and use the page tabs to switch between them.
 The offline page contains one sortable table. Select a suite and track,
 then optionally display 95% percentile intervals. Each metric averages tasks
@@ -10,6 +10,37 @@ each column the same dataset indices are resampled for all models (10,000
 draws, seed 42). The degradation column averages raw OOD/IID RMSE ratios.
 The supplementary metrics CSV also reports the median of table means.
 Arrows indicate the preferred metric direction. The default order is OOD NRMSE.
+
+## Joint violations and 2D convex hulls
+
+Joint tasks cross two independently chosen 70% training cuts. Train on the
+intersection and test only rows beyond both cuts. Hull tasks train on the
+central 60% by standardized radius (including ties) plus one anchor for each
+marginal extreme. Only exterior points are scored. Both registered coordinates
+stay in range on hull tasks. Other predictors may shift. The hull is defined
+in the registered plane. See section 12 of the guide for the exact geometry.
+
+The IID comparison resamples the union of training and retained test rows.
+Matched removes both axes. Core requires both individual ablations to pass
+for the same probe. Only one binary classification task per family passes
+Core. Five MLP fits reached their iteration limit and predictions were retained.
+
+With the same CPU environment and four checkpoints as below, run
+
+~~~sh
+for kind in base audit tabicl tabpfn; do
+  python geometry_run.py "$kind"
+done
+python geometry_publish.py
+python metrics.py
+~~~
+
+The geometry_*.csv files supplement the earlier manifests and summaries.
+Use geometry_scores.csv with a single scope per comparison. Small regression
+includes the same baseline runs as full on eligible tables, with ranks
+recomputed against the two extra models. geometry_splits.csv stores zero-based
+test IDs, IID test IDs, distances and clipping coordinates. Recreate training
+IDs with geometry.plans because some rows are excluded from both sets.
 
 ## Distance-based difficulty
 
@@ -48,9 +79,9 @@ python metrics.py
 ## Core Benchmark
 
 The default view retains every task. Select Core to compare Natural and
-Matched on the same 282 tasks (232 regression and 50 classification).
-The core counts for one tail, both tails, projection and composition
-are 82/39/69/42 for regression and 19/9/18/4 for classification.
+Matched on the same 313 tasks (261 regression and 52 classification).
+The core counts for one tail, both tails, projection, composition, joint and hull
+are 82/39/69/42/19/10 for regression and 19/9/18/4/1/1 for classification.
 
 Run `python core.py` with the cached datasets, split manifests and existing
 regression audits, then `python metrics.py`. No leaderboard scores or held-out
@@ -114,6 +145,8 @@ from scikit-learn. No regression labels are discretized for these tasks.
 | One tail | 45 | 43 |
 | Both tails | 23 | 22 |
 | Projection | 42 | 40 |
+| Joint | 27 | 14 |
+| Hull | 10 | 9 |
 | Composition | 41 | 40 |
 
 We freeze the feature split before checking class support. Three glass
@@ -160,6 +193,8 @@ scored separately. The original 164 tasks and all their scores are frozen.
 | Single axis, one tail | 50 | 164 | 142 | 132 | 110 |
 | Single axis, both tails | 49 | 81 | 70 | 65 | 54 |
 | Projection | 32 | 128 | 119 | 96 | 87 |
+| Joint | 29 | 81 | 66 | 53 | 38 |
+| Hull | 26 | 26 | 24 | 18 | 16 |
 | Composition | 27 | 103 | 103 | 71 | 71 |
 
 For both tails, take whole levels closest to 15% of the rows first from
