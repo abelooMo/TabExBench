@@ -156,7 +156,7 @@ class Protocol(unittest.TestCase):
         html = Path('guide.html').read_text()
         self.assertIn('href="index.html"', html)
         self.assertNotIn('const data=', html)
-        self.assertEqual(html.count('<details'), 9)
+        self.assertEqual(html.count('<details'), 10)
         self.assertEqual(html.count('class=\\"task\\"'), 164)
         audit = pd.read_csv('audit.csv')
         for scope, file in [('full', 'tasks.csv'), ('small', 'small.csv')]:
@@ -363,3 +363,26 @@ class Protocol(unittest.TestCase):
             if 'math' in rule and 'min-width:100%' in rule:
                 self.assertIn('math[display="block"]', rule)
         self.assertIn('math[display="inline"]{display:inline math;width:auto;min-width:0', css)
+
+    def test_core_selection(self):
+        import core
+        frame = pd.read_csv('core_audit.csv').set_index(core.KEY).sort_index()
+        raw = core.coverage().set_index(core.KEY).sort_index()
+        pd.testing.assert_frame_equal(raw,frame[raw.columns])
+        self.assertEqual(len(frame),627)
+        hits = sum((frame[m+'_skill']>=.05)&(frame[m+'_importance']>=.05)
+                   for m in ['linear','forest'])
+        self.assertTrue((hits==frame.support).all())
+        pair = frame.xs('composition',level='family')
+        for m in ['linear','forest']:
+            np.testing.assert_allclose(pair[m+'_importance'],
+                pair[[m+'_axis1',m+'_axis2']].min(axis=1,skipna=False))
+        self.assertTrue(frame.apply(core.decision,axis=1).eq(frame.decision).all())
+        keep = frame[frame.decision=='core']
+        self.assertEqual(keep.groupby(level='problem').size().to_dict(),
+                         {'classification':50,'regression':232})
+        summary = pd.read_csv('core_summary.csv')
+        groups = summary.groupby(['scope','family','model'])
+        self.assertTrue(groups.tasks.nunique().eq(1).all())
+        self.assertTrue(groups.track.nunique().eq(2).all())
+        self.assertEqual(summary.groupby(['scope','family','track']).ngroups,40)

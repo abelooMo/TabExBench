@@ -1,7 +1,7 @@
 # TabExBench
 
 How much does a tabular model gain from seeing a feature beyond its training range?
-Version 0.10 includes 476 regression and 151 classification tasks.
+Version 0.11 includes 476 regression and 151 classification tasks.
 Save [the leaderboard](index.html) and [the evaluation guide](guide.html) in the same folder. Open index.html locally and use the page tabs to switch between them.
 The offline page contains one sortable table. Select a suite and track,
 then optionally display 95% percentile intervals. Each metric averages tasks
@@ -10,6 +10,31 @@ each column the same dataset indices are resampled for all models (10,000
 draws, seed 42). The degradation column averages raw OOD/IID RMSE ratios.
 The supplementary metrics CSV also reports the median of table means.
 Arrows indicate the preferred metric direction. The default order is OOD NRMSE.
+
+## Core Benchmark
+
+The default view retains every task. Select Core to compare Natural and
+Matched on the same 282 tasks (232 regression and 50 classification).
+The core counts for one tail, both tails, projection and composition
+are 82/39/69/42 for regression and 19/9/18/4 for classification.
+
+Run `python core.py` with the cached datasets, split manifests and existing
+regression audits, then `python metrics.py`. No leaderboard scores or held-out
+targets enter the filter. [Audit records](core_audit.csv) contain per-task
+decisions and [summary](core_summary.csv) contains table-weighted scores.
+
+* Require 15 natural test rows, 10 matched rows and at least 25% retention.
+* Require one probe to reduce out-of-fold error by at least 5% against both
+  the fold constant and the reduced model. Regression uses RMSE, Ridge and
+  a 50-tree forest. Classification uses log loss, logistic regression and
+  a 50-tree forest with up to five stratified folds capped by minimum class size.
+* For composition use the weaker of two separate axis ablations per probe.
+  Product gain measures relative linear-probe error reduction after adding
+  the raw product and is diagnostic only. Both axes can help additively.
+* Thresholds are exploratory. The subset favors patterns detectable by
+  the probes and cannot establish that extrapolation is necessary.
+  Binary composition retains just one table. No cross-table interval
+  is displayed for a metric supported by only one table.
 
 ## Compositional extrapolation
 

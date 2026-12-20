@@ -132,6 +132,22 @@ def main():
     audit = pd.read_csv('audit.csv')
     axes = KEY[:3]
     text, cards = protocol(audit)
+    selected = pd.read_csv('core_audit.csv').query("decision == 'core'")
+    core_summary = []
+
+    def add_core(scope, family, track, rows, metrics=CORE):
+        problem = 'regression' if scope in ('full','small') else 'classification'
+        keep = selected[(selected.problem==problem)&(selected.family==family)]
+        panel = rows.merge(keep[axes], on=axes, validate='many_to_one')
+        if panel.empty:
+            return
+        board = leaderboard(panel, metrics)
+        data[scope]['core'+family+track] = board
+        for row in board['rows']:
+            core_summary.append(dict(scope=scope,family=family,track=track,
+                                     datasets=board['datasets'],tasks=board['tasks'],
+                                     model=row['model'],**{k:row[k][0] for k in metrics}))
+
     reports = {'metrics': [], 'head_to_head': [], 'influence': []}
     data = {}
     for scope, file in [('full','tasks.csv'), ('small','small.csv')]:
@@ -141,6 +157,7 @@ def main():
             raise ValueError('Unaudited task')
         data[scope] = {}
         for track, rows in df.groupby('track'):
+            add_core(scope,'axis',track,rows)
             data[scope][track] = leaderboard(rows)
             for level in (1, 2):
                 data[scope][track+str(level)] = leaderboard(rows[rows.support >= level])
@@ -165,6 +182,7 @@ def main():
         if df.support.isna().any():
             raise ValueError('Missing expansion audit')
         for (family, track), rows in df.groupby(['family', 'track']):
+            add_core(scope,family,track,rows)
             for level in (0, 1, 2):
                 panel = rows[rows.support >= level]
                 board = leaderboard(panel)
@@ -182,6 +200,7 @@ def main():
                           ('multiclass',cls[cls.classes>2])]:
         data[scope] = {}
         for (family, track), rows in subset.groupby(['family','track']):
+            add_core(scope,family,track,rows,METRICS)
             board = leaderboard(rows, METRICS)
             data[scope][family+track] = board
             for row in board['rows']:
@@ -201,12 +220,14 @@ def main():
             subset['degradation'] = subset.ood * subset.scale_ratio / subset.iid.replace(0, np.nan)
         for track, rows in subset.groupby('track'):
             board = leaderboard(rows, metrics)
+            add_core(scope,'composition',track,rows,metrics)
             data[scope]['composition'+track] = board
             for row in board['rows']:
                 combined.append(dict(scope=scope, track=track, datasets=board['datasets'],
                                      tasks=board['tasks'], model=row['model'],
                                      **{k:row[k][0] for k in metrics}))
     pd.DataFrame(combined).to_csv('composition_summary.csv', index=False, float_format='%.10g')
+    pd.DataFrame(core_summary).to_csv('core_summary.csv',index=False,float_format='%.10g')
     template = Path('dashboard.html').read_text()
     guide = Path('guide_template.html').read_text()
     guide = guide.replace('<!--PROTOCOL-->', text).replace('/*CARDS*/', json.dumps(cards, ensure_ascii=False))
