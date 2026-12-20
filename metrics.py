@@ -60,6 +60,7 @@ def influence(a):
                        change=value-a[model].mean(), rank_without=remaining.rank()[model])
 
 
+LEVELS = ['mild','moderate','hard','extreme']
 CORE = ['iid','ood','degradation','near','middle','far','gain','outside','rank']
 
 
@@ -70,6 +71,10 @@ def leaderboard(rows, metrics=CORE):
     for metric in metrics:
         panel = grouped[metric].unstack().dropna()
         n = len(panel)
+        if not n and metric in LEVELS:
+            for row in results.values():
+                row[metric] = [None,None,None,0]
+            continue
         if not n:
             raise ValueError(f'No common dataset for {metric}')
         draws = np.random.default_rng(42).integers(n, size=(10000, n))
@@ -135,13 +140,28 @@ def main():
     selected = pd.read_csv('core_audit.csv').query("decision == 'core'")
     core_summary = []
 
+    graded = pd.read_csv('difficulty_scores.csv')
+    join = KEY+['model']
+    lookup = {key:part[join+LEVELS+['n_'+k for k in LEVELS+['undefined']]]
+              for key,part in graded.groupby(['problem','family'])}
+
+    def graded_board(rows, family, metrics=CORE):
+        problem = 'regression' if metrics==CORE else 'classification'
+        panel = rows.merge(lookup[problem,family],on=join,how='left',validate='one_to_one')
+        if panel.n_mild.isna().any():
+            raise ValueError('Missing difficulty scores')
+        board = leaderboard(panel, metrics+LEVELS)
+        unique = panel.drop_duplicates(KEY)
+        board['counts'] = {k:int(unique['n_'+k].sum()) for k in LEVELS+['undefined']}
+        return board
+
     def add_core(scope, family, track, rows, metrics=CORE):
         problem = 'regression' if scope in ('full','small') else 'classification'
         keep = selected[(selected.problem==problem)&(selected.family==family)]
         panel = rows.merge(keep[axes], on=axes, validate='many_to_one')
         if panel.empty:
             return
-        board = leaderboard(panel, metrics)
+        board = graded_board(panel, family, metrics)
         data[scope]['core'+family+track] = board
         for row in board['rows']:
             core_summary.append(dict(scope=scope,family=family,track=track,
@@ -158,9 +178,9 @@ def main():
         data[scope] = {}
         for track, rows in df.groupby('track'):
             add_core(scope,'axis',track,rows)
-            data[scope][track] = leaderboard(rows)
+            data[scope][track] = graded_board(rows, "axis")
             for level in (1, 2):
-                data[scope][track+str(level)] = leaderboard(rows[rows.support >= level])
+                data[scope][track+str(level)] = graded_board(rows[rows.support >= level], "axis")
             reports['metrics'].extend(dict(scope=scope, track=track, **r) for r in summaries(rows))
             for dimension, group, part in strata(rows):
                 scores = part.pivot(index=KEY, columns='model', values='ood')
@@ -185,7 +205,7 @@ def main():
             add_core(scope,family,track,rows)
             for level in (0, 1, 2):
                 panel = rows[rows.support >= level]
-                board = leaderboard(panel)
+                board = graded_board(panel, family)
                 data[scope][family + track + (str(level) if level else '')] = board
                 for row in board['rows']:
                     summaries_new.append(dict(scope=scope, family=family, track=track,
@@ -201,7 +221,7 @@ def main():
         data[scope] = {}
         for (family, track), rows in subset.groupby(['family','track']):
             add_core(scope,family,track,rows,METRICS)
-            board = leaderboard(rows, METRICS)
+            board = graded_board(rows, family, METRICS)
             data[scope][family+track] = board
             for row in board['rows']:
                 class_summary.append(dict(scope=scope,family=family,track=track,
@@ -219,7 +239,7 @@ def main():
             metrics = CORE
             subset['degradation'] = subset.ood * subset.scale_ratio / subset.iid.replace(0, np.nan)
         for track, rows in subset.groupby('track'):
-            board = leaderboard(rows, metrics)
+            board = graded_board(rows, "composition", metrics)
             add_core(scope,'composition',track,rows,metrics)
             data[scope]['composition'+track] = board
             for row in board['rows']:

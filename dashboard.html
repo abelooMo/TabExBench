@@ -46,12 +46,14 @@ p{font-size:13px;line-height:1.8}
 <select id="suite" aria-label="评测范围"><option value="small">小表 · 含基础模型</option><option value="full">全量 · 传统基线</option></select>
 <select id="track" aria-label="评测轨道"><option value="natural">Natural · 自然外推</option><option value="matched">Matched · 协变量匹配</option></select>
 <select id="support" aria-label="外推变量审计"><option value="">审计 · 全部任务</option><option value="1">至少一个模型支持</option><option value="2">两个模型一致支持</option></select>
+<select id="grading" aria-label="距离分组"><option value="">相对距离 · 近中远</option><option value="iqr">外推难度 · 四级</option></select>
 <label><input type="checkbox" id="ci">显示 95% 置信区间</label>
 </nav>
 <div id="count" style="margin-bottom:12px"></div>
+<p id="levelsNote" hidden></p>
 <section><table aria-label="模型核心指标"><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></section>
-<p>点击列名排序，再次点击反向排序。三角形表示当前排序，箭头表示指标优选方向，绿色标出各列最优值。<span id="regNote">误差均为 NRMSE，退化倍数按原始 OOD / IID RMSE 计算。外推增益为 1 − 原始误差 / 边界截断误差。</span><span id="clsNote" hidden>IID、OOD、近距、中距、远距均为对数损失。外推增益按截断前后的对数损失计算。</span><br>
-先在每张表内平均，再对数据集等权平均。列名下方标注有效表数，空分组不计入平均。仅一张有效表的指标不显示区间。置信区间由数据集级配对重采样 10,000 次得到。 <a id="method" href="guide.html#metrics">查看指标定义</a> <a id="criteria" href="guide.html#core">核心任务筛选规则</a> <a id="comboGuide" hidden href="guide.html#composition">查看组合外推规则</a></p>
+<p>点击列名排序，再次点击反向排序。三角形表示当前排序，箭头表示指标优选方向，绿色标出各列最优值。<span id="regNote">误差均为 NRMSE，退化倍数按原始 OOD / IID RMSE 计算。外推增益为 1 − 原始误差 / 边界截断误差。</span><span id="clsNote" hidden>IID、OOD 与各距离组均为对数损失。外推增益按截断前后的对数损失计算。</span><br>
+先在每张表内平均，再对数据集等权平均。列名下方标注有效表数，空分组不计入平均。仅一张有效表的指标不显示区间。置信区间由数据集级配对重采样 10,000 次得到。 <a id="method" href="guide.html#metrics">查看指标定义</a> <a id="levelsLink" href="guide.html#difficulty">难度分级规则</a> <a id="criteria" href="guide.html#core">核心任务筛选规则</a> <a id="comboGuide" hidden href="guide.html#composition">查看组合外推规则</a></p>
 </main>
 <script>
 const data=/*DATA*/;
@@ -60,6 +62,11 @@ const columns=[
  ['far','远距'],['gain','外推增益'],['outside','目标越界'],['rank','平均名次']
 ];
 const classColumns=[['iid','IID'],['ood','OOD'],['accuracy','准确率'],['balanced','平衡准确率'],['f1','宏 F1'],['auc','ROC AUC'],['near','近距'],['middle','中距'],['far','远距'],['gain','外推增益'],['rank','平均名次']];
+const grades=[['mild','轻度'],['moderate','中度'],['hard','高度'],['extreme','极端']];
+function visibleColumns(){
+ const base=el('problem').value?classColumns:columns;
+ return el('grading').value==='iqr'?base.flatMap(c=>c[0]==='near'?grades:['middle','far'].includes(c[0])?[]:[c]):base;
+}
 const higher=k=>['accuracy','balanced','f1','auc','gain'].includes(k);
 const el=id=>document.getElementById(id);
 let key='ood', direction=1;
@@ -68,11 +75,13 @@ function format(k,x){
  if(higher(k))return (100*x).toFixed(1)+'%';
  return x.toFixed(k==='rank'?2:3)+(k==='degradation'?'×':'');
 }
-const filters=['problem','family','suite','subset','track','support'];
+const filters=['problem','family','suite','subset','track','grading','support'];
 function render(){
  const mode=el('problem').value;
  el('suite').hidden=el('support').hidden=el('regNote').hidden=!!mode;
  el('clsNote').hidden=!mode;
+ const fields=visibleColumns();
+ if(!fields.some(([k])=>k===key)){key='ood';direction=1}
  const params=new URLSearchParams({sort:key,dir:direction,ci:el('ci').checked?'1':'0'});
  for(const id of filters)params.set(id,el(id).value);
  const link='guide.html?'+params;
@@ -84,12 +93,17 @@ function render(){
  el('comboGuide').hidden=!combo;
  el('comboGuide').href=link+'#composition';
  el('method').href=link+(mode?'#classification':'#metrics');
- const fields=mode?classColumns:columns;
+ el('levelsLink').href=link+'#difficulty';
+ el('levelsNote').hidden=true;
  const group=core?data[mode||el('suite').value]['core'+(el('family').value||'axis')+el('track').value]:mode?data[mode][(el('family').value||'axis')+el('track').value]:data[el('suite').value][(el('family').value||'')+el('track').value+(combo?'':el('support').value||'')];
  if(!group){
    el('count').textContent='当前范围没有符合核心筛选规则的任务。';
    el('body').innerHTML=el('head').innerHTML='';
    return;
+ }
+ if(el('grading').value==='iqr'){
+   el('levelsNote').hidden=false;
+   el('levelsNote').textContent='按训练四分位距分级，仅替换距离列。各级测试行次（跨任务可重复） · '+grades.map(([k,label])=>label+' '+group.counts[k]).join('　')+'　未分级 '+group.counts.undefined;
  }
  const rows=group.rows.slice().sort((a,b)=>direction*(a[key][0]-b[key][0])||a.model.localeCompare(b.model));
  el('count').textContent=(core?'Core · ':'')+group.datasets+' 张表　/　'+group.tasks+' 个任务　/　'+rows.length+' 个模型';
@@ -105,7 +119,7 @@ function render(){
  el('body').innerHTML=rows.map((r,i)=>'<tr><th scope="row"><b>'+(i+1)+'</b>'+r.model+'</th>'+fields.map(([k])=>{
    const [value,lo,hi]=r[k];
    const interval=el('ci').checked&&r[k][3]>1?'<small>['+format(k,lo)+', '+format(k,hi)+']</small>':'';
-   return '<td class="'+(value===best[k]?'best':'')+'">'+format(k,value)+interval+'</td>';
+   return '<td class="'+(value!=null&&value===best[k]?'best':'')+'">'+format(k,value)+interval+'</td>';
  }).join('')+'</tr>').join('');
 }
 el('head').onclick=e=>{
@@ -115,14 +129,14 @@ el('head').onclick=e=>{
  key=k;render();
 };
 el('problem').onchange=()=>{key='ood';direction=1;render()};
-for(const id of ['family','suite','subset','track','support','ci'])el(id).onchange=render;
+for(const id of ['family','suite','subset','track','grading','support','ci'])el(id).onchange=render;
 const saved=new URLSearchParams(location.search);
 for(const id of filters){
  const value=saved.get(id);
  if(value!==null && [...el(id).options].some(o=>o.value===value))el(id).value=value;
 }
 el('ci').checked=saved.get('ci')==='1';
-if((el('problem').value?classColumns:columns).some(([k])=>k===saved.get('sort'))){
+if(visibleColumns().some(([k])=>k===saved.get('sort'))){
  key=saved.get('sort');direction=saved.get('dir')==='-1'?-1:1;
 }
 render();

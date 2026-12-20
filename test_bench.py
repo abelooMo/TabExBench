@@ -156,7 +156,7 @@ class Protocol(unittest.TestCase):
         html = Path('guide.html').read_text()
         self.assertIn('href="index.html"', html)
         self.assertNotIn('const data=', html)
-        self.assertEqual(html.count('<details'), 10)
+        self.assertEqual(html.count('<details'), 11)
         self.assertEqual(html.count('class=\\"task\\"'), 164)
         audit = pd.read_csv('audit.csv')
         for scope, file in [('full', 'tasks.csv'), ('small', 'small.csv')]:
@@ -177,7 +177,7 @@ class Protocol(unittest.TestCase):
         from xml.etree import ElementTree
         article = Path('guide.html').read_text().split('<article')[1].split('</article>')[0]
         self.assertNotIn('\\', article)
-        self.assertEqual(article.count('display="block"'), 45)
+        self.assertEqual(article.count('display="block"'), 48)
         expressions = re.findall(r'<math .*?</math>', article, re.S)
         self.assertEqual(len(expressions), article.count('<math '))
         for expr in expressions:
@@ -386,3 +386,31 @@ class Protocol(unittest.TestCase):
         self.assertTrue(groups.tasks.nunique().eq(1).all())
         self.assertTrue(groups.track.nunique().eq(2).all())
         self.assertEqual(summary.groupby(['scope','family','track']).ngroups,40)
+
+    def test_difficulty(self):
+        from difficulty import KEY, LEVELS, levels, distance
+        from difficulty_publish import frozen
+        self.assertEqual(list(levels(np.array([.25,.5,1,1.01,np.nan]))),
+                         ['mild','moderate','hard','extreme','undefined'])
+        self.assertTrue(np.isnan(distance(np.array([1,1,1,2]),[0,1,2],[3])).all())
+        rows = pd.read_csv('difficulty_splits.csv',float_precision='round_trip')
+        self.assertFalse(rows.duplicated(KEY+['row']).any())
+        self.assertEqual(len(rows.groupby(KEY)),627)
+        np.testing.assert_array_equal(rows.level,levels(rows.distance_iqr.to_numpy()))
+        scores = pd.read_csv('difficulty_scores.csv')
+        for problem,panel in scores.groupby('problem'):
+            keys = KEY+['model','track']
+            ref = frozen(problem)
+            compare = panel.merge(ref[keys+['ood','n_test']],on=keys,validate='one_to_one')
+            self.assertEqual(len(compare),len(ref))
+            self.assertEqual(len(compare),len(panel))
+            power = 2 if problem=='regression' else 1
+            total = 0
+            error = 0
+            for k in LEVELS+['undefined']:
+                n = compare['n_'+k]
+                self.assertTrue(compare[k].isna().eq(n==0).all())
+                total += n
+                error += n*compare[k].fillna(0)**power
+            np.testing.assert_array_equal(total,compare.n_test)
+            np.testing.assert_allclose((error/total)**(1/power),compare.ood,rtol=1e-4,atol=1e-6)

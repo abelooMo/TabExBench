@@ -1,7 +1,7 @@
 # TabExBench
 
 How much does a tabular model gain from seeing a feature beyond its training range?
-Version 0.11 includes 476 regression and 151 classification tasks.
+Version 0.12 includes 476 regression and 151 classification tasks.
 Save [the leaderboard](index.html) and [the evaluation guide](guide.html) in the same folder. Open index.html locally and use the page tabs to switch between them.
 The offline page contains one sortable table. Select a suite and track,
 then optionally display 95% percentile intervals. Each metric averages tasks
@@ -10,6 +10,40 @@ each column the same dataset indices are resampled for all models (10,000
 draws, seed 42). The degradation column averages raw OOD/IID RMSE ratios.
 The supplementary metrics CSV also reports the median of table means.
 Arrows indicate the preferred metric direction. The default order is OOD NRMSE.
+
+## Distance-based difficulty
+
+Switch the distance selector to four fixed tiers. These replace only the
+three relative distance columns. Each query is graded by its distance beyond
+the training interval divided by the training IQR of the split coordinate.
+For composition take the smaller IQR-scaled move to an observed value on the
+opposite side of either cut. If any required IQR is zero the row is ungraded
+and still contributes to overall OOD. The original clipping rule is unchanged.
+
+| Tier | Distance |
+|---|---|
+| Mild | (0, 0.25] |
+| Moderate | (0.25, 0.5] |
+| Hard | (0.5, 1] |
+| Extreme | (1, infinity) |
+
+Each nonempty task bin contributes its own NRMSE or log loss before table
+averaging. Counts are row occurrences across tasks, not independent samples.
+The tiers describe geometry. A change in table coverage can affect comparisons.
+See [row assignments](difficulty_splits.csv) and [task scores](difficulty_scores.csv).
+Read distance_iqr with round-trip precision when reproducing threshold assignments.
+Seven MLP fits reached the existing iteration cap and their predictions are retained.
+Use the CPU environment and four checkpoints under runs/ described below.
+
+~~~sh
+for problem in classification regression; do
+  for kind in base tabicl tabpfn; do
+    python difficulty.py "$problem" "$kind"
+  done
+done
+python difficulty_publish.py
+python metrics.py
+~~~
 
 ## Core Benchmark
 
