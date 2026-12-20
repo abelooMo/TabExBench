@@ -156,7 +156,7 @@ class Protocol(unittest.TestCase):
         html = Path('guide.html').read_text()
         self.assertIn('href="index.html"', html)
         self.assertNotIn('const data=', html)
-        self.assertEqual(html.count('<details'), 13)
+        self.assertEqual(html.count('<details'), 14)
         self.assertEqual(html.count('class=\\"task\\"'), 164)
         audit = pd.read_csv('audit.csv')
         for scope, file in [('full', 'tasks.csv'), ('small', 'small.csv')]:
@@ -177,7 +177,7 @@ class Protocol(unittest.TestCase):
         from xml.etree import ElementTree
         article = Path('guide.html').read_text().split('<article')[1].split('</article>')[0]
         self.assertNotIn('\\', article)
-        self.assertEqual(article.count('display="block"'), 51)
+        self.assertEqual(article.count('display="block"'), 59)
         expressions = re.findall(r'<math .*?</math>', article, re.S)
         self.assertEqual(len(expressions), article.count('<math '))
         for expr in expressions:
@@ -507,3 +507,29 @@ class Protocol(unittest.TestCase):
                 for row in entries:
                     if row['model'] in original:
                         self.assertEqual(row['ood'],original[row['model']])
+
+    def test_trend_equations(self):
+        from more_models import ResidualForest
+        rng = np.random.default_rng(42)
+        x = rng.normal(size=(80,3))
+        x[:,2] = 1
+        y = 3*x[:,0] + x[:,1]**2
+        model = ResidualForest().fit(x,y)
+        scale = x.std(axis=0)
+        scale[scale==0] = 1
+        z = (x-x.mean(axis=0))/scale
+        beta = np.linalg.solve(z.T@z + np.eye(3),z.T@(y-y.mean()))
+        residual = y-y.mean()-z@beta
+        query = x[:5].copy()
+        query[:,0] = x[:,0].max()+1
+        leaves = model.residual.apply(x)
+        estimates = []
+        for leaf in model.residual.apply(query):
+            estimates.append(np.mean([residual[leaves[:,j]==node].mean()
+                                      for j,node in enumerate(leaf)]))
+        self.assertEqual(leaves.shape[1],50)
+        np.testing.assert_allclose(model.predict(query),
+                                   y.mean()+((query-x.mean(axis=0))/scale)@beta+estimates)
+        shifted = query.copy()
+        shifted[:,0] += 2
+        np.testing.assert_allclose(model.predict(shifted)-model.predict(query),2*beta[0]/scale[0])
