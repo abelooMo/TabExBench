@@ -1,7 +1,7 @@
 # TabExBench
 
 How much does a tabular model gain from seeing a feature beyond its training range?
-Version 0.13 includes 583 regression and 188 classification tasks.
+Version 0.14 includes 583 regression and 188 classification tasks.
 Save [the leaderboard](index.html) and [the evaluation guide](guide.html) in the same folder. Open index.html locally and use the page tabs to switch between them.
 The offline page contains one sortable table. Select a suite and track,
 then optionally display 95% percentile intervals. Each metric averages tasks
@@ -10,6 +10,44 @@ each column the same dataset indices are resampled for all models (10,000
 draws, seed 42). The degradation column averages raw OOD/IID RMSE ratios.
 The supplementary metrics CSV also reports the median of table means.
 Arrows indicate the preferred metric direction. The default order is OOD NRMSE.
+
+## Extended model roster (default)
+
+Select the original roster to reproduce the v0.13 panels described below.
+Full regression now compares 20 baselines. Small regression compares 24
+configurations. All classification panels compare 21. Multiple versions of
+one architecture count separately. The additional [weights](extra_weights.json)
+are pinned by repository revision and SHA-256. They are not redistributed.
+Pretraining overlap with benchmark tables is unknown.
+
+* Added TabDPT 1.3 for both problems, TabICL v1 and v1.1 for classification,
+  and alternate TabPFN v2 weights gn2p4bpt (classification) and wyl4o83o
+  (regression). CPU, single estimator or forward prediction, seed 42.
+* See [model definitions](more_models.py) and guide section 13 for the
+  additional 11 regression and 9 classification baselines. LinearSVR uses
+  squared epsilon-insensitive loss and the primal solver. Classification MLP
+  uses up to 3000 iterations. All feature transforms fit on training rows.
+* [Added scores](extra_scores.csv) are stored once per task, model and track.
+  The [extended summary](extended_summary.csv) uses the same scope and
+  selection keys as the offline page. Ranks are recomputed within each panel.
+  Original CSV reports retain the earlier rosters.
+
+Use the CPU environment below plus tabdpt==1.3.2, faiss-cpu==1.12.0,
+omegaconf==2.3.0 and safetensors==0.6.2. With all frozen splits available,
+download the five checkpoints to runs/extra and run
+
+~~~sh
+python fetch_extra.py
+for problem in regression classification; do
+  for kind in base pfn dpt; do
+    python more_models.py "$kind" "$problem"
+  done
+done
+python more_models.py icl1 classification
+python more_models.py icl11 classification
+python more_publish.py
+python metrics.py
+~~~
 
 ## Joint violations and 2D convex hulls
 
@@ -433,6 +471,6 @@ python -m unittest
 
 Each checkpoint uses one estimator and seed 42. No sub-sampling is applied
 within an eligible table. The other eight tables are untested for these two
-models. The full leaderboard retains the nine conventional baselines.
+models. The original full roster retains nine conventional baselines.
 The publisher checks query counts and task identities and recomputes ranks
 on the common subset. The dashboard template is [dashboard.html](dashboard.html).

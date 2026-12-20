@@ -1,0 +1,27 @@
+{
+  "tabpfn-v2-regressor-wyl4o83o.ckpt": {
+    "repo": "Prior-Labs/TabPFN-v2-reg",
+    "revision": "02a44705ff7790b50cded404bc59adb94da456a1",
+    "sha256": "3fbafef1701600f9602a1ea6770714f08c439b8e17f8276853439cb60a43b2e8"
+  },
+  "tabpfn-v2-classifier-gn2p4bpt.ckpt": {
+    "repo": "Prior-Labs/TabPFN-v2-clf",
+    "revision": "275f19d2add9c2c0de38f9ebaded3856599fa2e7",
+    "sha256": "de01a095da7a083b25a74d1f7d85de524e8bd6137936092feab9790673ad9215"
+  },
+  "tabdpt1_3.safetensors": {
+    "repo": "Layer6/TabDPT",
+    "revision": "a5ca6e01c0fa09ec68c73e958e5199d1932abb3a",
+    "sha256": "97dc3b60bfad6b42ec1a07b7e121d86b0fc7c9fd67c8d2eaac3d815da197eacb"
+  },
+  "tabicl-classifier-v1-20250208.ckpt": {
+    "repo": "jingang/TabICL",
+    "revision": "4dcd344ece2c00be9e831fdd35bed57b5ad83e19",
+    "sha256": "04c5c1d261c1f782dc9b263990dcfa5152b1949ed8451ad16c010cdafbea07e0"
+  },
+  "tabicl-classifier-v1.1-20250506.ckpt": {
+    "repo": "jingang/TabICL",
+    "revision": "4dcd344ece2c00be9e831fdd35bed57b5ad83e19",
+    "sha256": "bb42d1733b49fab3a7a9e42db648c8ff64d8d5705d93c039179add3bfb2db32b"
+  }
+}

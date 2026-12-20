@@ -156,7 +156,7 @@ class Protocol(unittest.TestCase):
         html = Path('guide.html').read_text()
         self.assertIn('href="index.html"', html)
         self.assertNotIn('const data=', html)
-        self.assertEqual(html.count('<details'), 12)
+        self.assertEqual(html.count('<details'), 13)
         self.assertEqual(html.count('class=\\"task\\"'), 164)
         audit = pd.read_csv('audit.csv')
         for scope, file in [('full', 'tasks.csv'), ('small', 'small.csv')]:
@@ -474,3 +474,36 @@ class Protocol(unittest.TestCase):
                 # can round differently from the full-query reduction.
                 tol = 4*np.finfo(np.float32).eps if power==1 else 1e-10
                 np.testing.assert_allclose((err/total)**(1/power),part.ood,atol=tol,rtol=1e-10)
+
+    def test_extended_roster(self):
+        from core import KEY
+        import json
+        from pathlib import Path
+        df = pd.read_csv('extra_scores.csv')
+        self.assertFalse(df.duplicated(KEY+['model','track']).any())
+        self.assertTrue(np.isfinite(df[['iid','ood']]).all().all())
+        self.assertTrue(df[df.foundation].n_rows.le(600).all())
+        for problem,rows in df.groupby('problem'):
+            cat = problem=='classification'
+            natural = rows[rows.track=='natural']
+            self.assertEqual(natural.groupby(KEY).ngroups,188 if cat else 583)
+            self.assertTrue(natural.groupby(KEY).model.nunique().eq(
+                natural.groupby(KEY).n_rows.first().le(600).map({True:13,False:11})).all())
+            for bands in [('near','middle','far'),('mild','moderate','hard','extreme','undefined')]:
+                counts = sum(rows['n_'+k] for k in bands)
+                np.testing.assert_array_equal(counts,rows.n_test)
+                power = 1 if cat else 2
+                err = sum(rows['n_'+k]*rows[k].fillna(0)**power for k in bands)
+                np.testing.assert_allclose((err/counts)**(1/power),rows.ood,rtol=1e-6,atol=1e-7)
+        data = json.loads(Path('index.html').read_text().split('const data=')[1].split(';')[0])
+        for scope,panels in data.items():
+            n = {'small':24,'full':20}.get(scope,21)
+            for group in panels.values():
+                entries = group['extended']
+                self.assertEqual(len(set(r['model'] for r in entries)),n)
+                self.assertEqual(len(entries),n)
+                self.assertAlmostEqual(sum(r['rank'][0] for r in entries),n*(n+1)/2)
+                original = {r['model']:r['ood'] for r in group['rows']}
+                for row in entries:
+                    if row['model'] in original:
+                        self.assertEqual(row['ood'],original[row['model']])

@@ -145,12 +145,31 @@ def main():
     lookup = {key:part[join+LEVELS+['n_'+k for k in LEVELS+['undefined']]]
               for key,part in graded.groupby(['problem','family'])}
 
+    extra = pd.read_csv('extra_scores.csv')
+    additions = {key:part for key,part in extra.groupby(['problem','family'])}
+    extended_summary = []
+
+    def extend(board, rows, family, fields):
+        problem = 'classification' if 'accuracy' in fields else 'regression'
+        extra_rows = additions[problem,family]
+        if problem=='regression' and 'TabICLv2' not in set(rows.model):
+            extra_rows = extra_rows[~extra_rows.foundation]
+        extra_rows = extra_rows.merge(rows[KEY].drop_duplicates(),on=KEY,validate='many_to_one')
+        combined = pd.concat([rows[KEY+['model']+fields],
+                              extra_rows[KEY+['model']+[k for k in fields if k!='rank']]])
+        groups = combined.groupby(KEY)
+        if not groups.model.nunique().eq(combined.model.nunique()).all():
+            raise ValueError('Incomplete extended panel')
+        combined['rank'] = groups.ood.rank()
+        board['extended'] = leaderboard(combined,fields)['rows']
+
     def graded_board(rows, family, metrics=CORE):
         problem = 'regression' if metrics==CORE else 'classification'
         panel = rows.merge(lookup[problem,family],on=join,how='left',validate='one_to_one')
         if panel.n_mild.isna().any():
             raise ValueError('Missing difficulty scores')
         board = leaderboard(panel, metrics+LEVELS)
+        extend(board,panel,family,metrics+LEVELS)
         unique = panel.drop_duplicates(KEY)
         board['counts'] = {k:int(unique['n_'+k].sum()) for k in LEVELS+['undefined']}
         return board
@@ -263,6 +282,7 @@ def main():
                 if part.empty:
                     continue
                 board = leaderboard(part,fields)
+                extend(board,part,family,fields)
                 tasks = part.drop_duplicates(KEY)
                 board['counts'] = {k:int(tasks['n_'+k].sum()) for k in LEVELS+['undefined']}
                 data[name][prefix+family+track] = board
@@ -271,6 +291,12 @@ def main():
                                         tasks=board['tasks'],datasets=board['datasets'],model=r['model'],
                                         **{k:r[k][0] for k in fields}))
     pd.DataFrame(records).to_csv('geometry_summary.csv',index=False,float_format='%.10g')
+    for scope, panels in data.items():
+        for selection, board in panels.items():
+            for row in board['extended']:
+                extended_summary.append(dict(scope=scope,selection=selection,datasets=board['datasets'],
+                    tasks=board['tasks'],model=row['model'],**{k:v[0] for k,v in row.items() if k!='model'}))
+    pd.DataFrame(extended_summary).to_csv('extended_summary.csv',index=False,float_format='%.10g')
     template = Path('dashboard.html').read_text()
     guide = Path('guide_template.html').read_text()
     guide = guide.replace('<!--PROTOCOL-->', text).replace('/*CARDS*/', json.dumps(cards, ensure_ascii=False))

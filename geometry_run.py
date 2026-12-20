@@ -46,38 +46,7 @@ def run(problem,kind):
                 splits.append(pd.DataFrame(dict(**task,row=te,iid_test_row=b,distance=d,
                     distance_iqr=absolute,level=tier,band=bands,gap=gap,
                     clip1=clip[:,0],clip2=clip[:,1])))
-            masks = {'natural':gap>=0}
-            if sum(gap<=.5)>=10:
-                masks['matched'] = gap<=.5
-            for label,model in models(problem,kind).items():
-                if categorical:
-                    iid = cls.loss(y[b],model.fit(x[a],y[a]).predict_proba(x[b]))
-                    predict = model.fit(x[tr],y[tr]).predict_proba
-                else:
-                    iid = bench.rmse(y[b],model.fit(x[a],y[a]).predict(x[b]))/y[a].std()
-                    predict = model.fit(x[tr],y[tr]).predict
-                pred,base = predict(x[te]),predict(clip)
-                def loss(mask,p):
-                    if not mask.any():
-                        return np.nan
-                    target = y[te][mask]
-                    return (cls.loss(target,p[mask]) if categorical else
-                            bench.rmse(target,p[mask])/y[tr].std())
-                for track,mask in masks.items():
-                    raw,boundary = loss(mask,pred),loss(mask,base)
-                    row = dict(**task,model=label,track=track,n_train=len(tr),n_test=mask.sum(),
-                               n_rows=len(y),iid=iid,ood=raw,gain=1-raw/boundary if boundary else np.nan)
-                    if categorical:
-                        row.update(cls.scores(y[te][mask],pred[mask]),classes=len(np.unique(y)),
-                                   test_classes=len(np.unique(y[te][mask])))
-                    else:
-                        outside = mask & ((y[te]<y[tr].min())|(y[te]>y[tr].max()))
-                        row.update(outside=loss(outside,pred),n_outside=outside.sum(),
-                                   degradation=raw*y[tr].std()/(iid*y[a].std()) if iid else np.nan)
-                    for k in ['near','middle','far',*LEVELS,'undefined']:
-                        group = mask & ((bands if k in ('near','middle','far') else tier)==k)
-                        row['n_'+k],row[k] = group.sum(),loss(group,pred)
-                    records.append(row)
+            records.extend(score_task(task,x,y,tr,te,clip,a,b,bands,tier,gap,models(problem,kind)))
     prefix = 'runs/geo-'+problem+'-'
     if kind=='audit':
         pd.DataFrame(audits).to_csv(prefix+'audit.csv',index=False)
@@ -86,6 +55,42 @@ def run(problem,kind):
         pd.DataFrame(records).to_csv(prefix+kind+'.csv',index=False)
         if splits:
             pd.concat(splits).to_csv(prefix+'splits.csv',index=False)
+
+
+def score_task(task,x,y,tr,te,clip,a,b,bands,tier,gap,estimators):
+    categorical = task['problem']=='classification'
+    masks = {'natural':gap>=0}
+    if sum(gap<=.5)>=10:
+        masks['matched'] = gap<=.5
+    for label,model in estimators.items():
+        if categorical:
+            iid = cls.loss(y[b],model.fit(x[a],y[a]).predict_proba(x[b]))
+            predict = model.fit(x[tr],y[tr]).predict_proba
+        else:
+            iid = bench.rmse(y[b],model.fit(x[a],y[a]).predict(x[b]))/y[a].std()
+            predict = model.fit(x[tr],y[tr]).predict
+        pred,base = predict(x[te]),predict(clip)
+        def loss(mask,p):
+            if not mask.any():
+                return np.nan
+            target = y[te][mask]
+            return (cls.loss(target,p[mask]) if categorical else
+                    bench.rmse(target,p[mask])/y[tr].std())
+        for track,mask in masks.items():
+            raw,boundary = loss(mask,pred),loss(mask,base)
+            row = dict(**task,model=label,track=track,n_train=len(tr),n_test=mask.sum(),
+                       n_rows=len(y),iid=iid,ood=raw,gain=1-raw/boundary if boundary else np.nan)
+            if categorical:
+                row.update(cls.scores(y[te][mask],pred[mask]),classes=len(np.unique(y)),
+                           test_classes=len(np.unique(y[te][mask])))
+            else:
+                outside = mask & ((y[te]<y[tr].min())|(y[te]>y[tr].max()))
+                row.update(outside=loss(outside,pred),n_outside=outside.sum(),
+                           degradation=raw*y[tr].std()/(iid*y[a].std()) if iid else np.nan)
+            for k in ['near','middle','far',*LEVELS,'undefined']:
+                group = mask & ((bands if k in ('near','middle','far') else tier)==k)
+                row['n_'+k],row[k] = group.sum(),loss(group,pred)
+            yield row
 
 
 if __name__=='__main__':
