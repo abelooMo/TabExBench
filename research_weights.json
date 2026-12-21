@@ -1,0 +1,56 @@
+{
+  "large-classifier.pt": {
+    "repo": "nvidia/Kumo-Tabular",
+    "file": "large/classifier.pt",
+    "revision": "42d43f72723557a6efef7c52318a3833a8c99452",
+    "sha256": "cc21484316949641cc3d65a7bb6c36cdea854cc569435755ff23b850018ec613"
+  },
+  "large-regressor.pt": {
+    "repo": "nvidia/Kumo-Tabular",
+    "file": "large/regressor.pt",
+    "revision": "42d43f72723557a6efef7c52318a3833a8c99452",
+    "sha256": "745e0e5d97e4256d8a24cb61c2eecbd1128da6c83938c196b7589ea6f62e7421"
+  },
+  "tabpfn-v3-classifier-v3_20260506_ood.ckpt": {
+    "repo": "Prior-Labs/tabpfn_3",
+    "file": "tabpfn-v3-classifier-v3_20260506_ood.ckpt",
+    "revision": "24a16a89d245878b846555110985634aa2e656d7",
+    "sha256": "f973d994ece09f9e28e9319d644bcff3cb0bec9c3170e67e14e71f53df92d18b"
+  },
+  "tabpfn-v3-classifier-v3_default.ckpt": {
+    "repo": "Prior-Labs/tabpfn_3",
+    "file": "tabpfn-v3-classifier-v3_default.ckpt",
+    "revision": "24a16a89d245878b846555110985634aa2e656d7",
+    "sha256": "d0d865d54dfbc524f5703104be90620182dca7e5fb2c16de72e9959ea18f3988"
+  },
+  "tabpfn-v3-regressor-v3_20260506_ood.ckpt": {
+    "repo": "Prior-Labs/tabpfn_3",
+    "file": "tabpfn-v3-regressor-v3_20260506_ood.ckpt",
+    "revision": "24a16a89d245878b846555110985634aa2e656d7",
+    "sha256": "fe1a5aa90cdd7f06e8736a68015b1bb570a413bd302de2d1038364272a8c24d6"
+  },
+  "tabpfn-v3-regressor-v3_default.ckpt": {
+    "repo": "Prior-Labs/tabpfn_3",
+    "file": "tabpfn-v3-regressor-v3_default.ckpt",
+    "revision": "24a16a89d245878b846555110985634aa2e656d7",
+    "sha256": "311ce18d97e9533d8585eaadafe040fbdd8070533209ed8696641dadc97a7301"
+  },
+  "tabfm-classification.safetensors": {
+    "repo": "google/tabfm-1.0.0-pytorch",
+    "file": "classification/model.safetensors",
+    "revision": "77cb9cc1b4fd3a9c77fbb9552c218200bb4dab83",
+    "sha256": "928cb350becdc77cdb7a9e8c36deda88917bfd14a3091894a2dc516db58a2085"
+  },
+  "tabfm-regression.safetensors": {
+    "repo": "google/tabfm-1.0.0-pytorch",
+    "file": "regression/model.safetensors",
+    "revision": "77cb9cc1b4fd3a9c77fbb9552c218200bb4dab83",
+    "sha256": "bd5a615b0322a8f04a895038de6df6fbd71430eca750e1d792f31048654674a9"
+  },
+  "LimiX-2M.ckpt": {
+    "repo": "stable-ai/LimiX-2M",
+    "file": "LimiX-2M.ckpt",
+    "revision": "641d8b81e1c8b1b0e51cb4ae47de22c4844d7a1e",
+    "sha256": "16f385d5201dc17cd6a8eb18becb0b4f8b3603838423b9f06062106acc965513"
+  }
+}

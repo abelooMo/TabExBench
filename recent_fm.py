@@ -12,8 +12,11 @@ ROOT = Path('runs/newfm')
 
 def verified(name):
     path = ROOT/name
-    info = json.loads(Path('fm_weights.json').read_text())[name]
-    if hashlib.sha256(path.read_bytes()).hexdigest()!=info['sha256']:
+    manifest = json.loads(Path('fm_weights.json').read_text())
+    manifest.update(json.loads(Path('research_weights.json').read_text()))
+    with path.open('rb') as stream:
+        digest = hashlib.file_digest(stream,'sha256').hexdigest()
+    if digest!=manifest[name]['sha256']:
         raise ValueError(name)
     return path
 
@@ -66,13 +69,13 @@ def adapter(kind,cat):
     torch.set_num_threads(2)
     if kind=='mitra':
         return Mitra(cat)
-    return Kumo(cat,{'kumo':'small','kumo_medium':'medium'}[kind])
+    return Kumo(cat,{'kumo':'small','kumo_medium':'medium','kumo_large':'large'}[kind])
 
 
 def models(kind,cat,seed):
     model = adapter(kind,cat)
     model.seed = seed
-    labels = {'kumo':'Kumo Tabular Small','kumo_medium':'Kumo Tabular Medium','mitra':'Mitra-v2 ICL'}
+    labels = {'kumo':'Kumo Tabular Small','kumo_medium':'Kumo Tabular Medium','kumo_large':'Kumo Tabular Large','mitra':'Mitra-v2 ICL'}
     return {labels[kind]:model}
 
 

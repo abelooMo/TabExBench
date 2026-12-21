@@ -484,6 +484,23 @@ class Protocol(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ordered_probabilities(values,invalid,3)
 
+    def test_v3_pairs(self):
+        from v3_pairs import paired,BASE,OOD
+        frame = pd.read_csv('seed_scores.csv')
+        frame = frame[frame.model.isin([BASE,OOD])]
+        result,tables = paired(frame)
+        self.assertEqual(len(result),28)
+        self.assertTrue((result.adjusted>=result.p).all())
+        self.assertTrue((result.wins+result.ties+result.losses==result.datasets).all())
+        np.testing.assert_allclose(tables.ood-tables.default,tables.delta)
+        keys = ['problem','family','track']
+        np.testing.assert_allclose(result.set_index(keys).sort_index().delta,
+                                   tables.groupby(keys).delta.mean(),atol=1e-12)
+        with self.assertRaises(ValueError):
+            paired(frame.iloc[1:])
+        pd.testing.assert_frame_equal(pd.read_csv('v3_comparison.csv'),result,
+                                      check_exact=False,atol=1e-10)
+
     def test_extended_roster(self):
         from core import KEY
         import json
@@ -497,7 +514,8 @@ class Protocol(unittest.TestCase):
             natural = rows[rows.track=='natural']
             keys = KEY+['track','n_train','n_test']
             reference = set(rows[rows.model=='TabDPT-1.3'][keys].itertuples(index=False,name=None))
-            labels = ['Kumo Tabular Small','Mitra-v2 ICL','Kumo Tabular Medium','TabDPT-1.2']
+            labels = ['Kumo Tabular Small','Mitra-v2 ICL','Kumo Tabular Medium','TabDPT-1.2',
+                      'Kumo Tabular Large','LimiX-2M','TabPFN-3','TabPFN-3 OOD']
             if cat:
                 labels.append('Orion-MSP v1.0')
             else:
@@ -508,7 +526,7 @@ class Protocol(unittest.TestCase):
                 self.assertEqual(set(added[keys].itertuples(index=False,name=None)),reference)
             self.assertEqual(natural.groupby(KEY).ngroups,188 if cat else 583)
             self.assertTrue(natural.groupby(KEY).model.nunique().eq(
-                natural.groupby(KEY).n_rows.first().le(600).map({True:18 if cat else 17,False:11})).all())
+                natural.groupby(KEY).n_rows.first().le(600).map({True:22 if cat else 21,False:11})).all())
             for bands in [('near','middle','far'),('mild','moderate','hard','extreme','undefined')]:
                 counts = sum(rows['n_'+k] for k in bands)
                 np.testing.assert_array_equal(counts,rows.n_test)
@@ -517,7 +535,7 @@ class Protocol(unittest.TestCase):
                 np.testing.assert_allclose((err/counts)**(1/power),rows.ood,rtol=1e-6,atol=1e-7)
         data = json.loads(Path('index.html').read_text().split('const data=')[1].split(';')[0])
         for scope,panels in data.items():
-            n = {'small':28,'full':20}.get(scope,26)
+            n = {'small':32,'full':20}.get(scope,30)
             for group in panels.values():
                 entries = group['extended']
                 self.assertEqual(len(set(r['model'] for r in entries)),n)

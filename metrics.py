@@ -129,6 +129,8 @@ def protocol(audit):
     counts = audit.support.value_counts()
     summary = f'一致支持 {counts[2]} · 一个支持 {counts[1]} · 均未达标 {counts[0]}'
     text = Path('protocol.html').read_text().replace('<!--COUNTS-->', summary)
+    from v3_pairs import publish
+    text = text.replace('<!--V3PAIRS-->',publish())
     return render_math(text).replace('<!--OPTIONS-->', ''.join(choices)), cards
 
 

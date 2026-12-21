@@ -26,7 +26,7 @@ import difficulty
 from geometry_run import score_task
 from core import KEY
 
-BOTH = ('base','pfn','dpt','kumo','mitra','kumo_medium','dpt12')
+BOTH = ('base','pfn','dpt','kumo','mitra','kumo_medium','dpt12','kumo_large','limix','v3','v3ood')
 CLASS_ONLY = ('icl1','icl11','orion')
 
 
@@ -120,7 +120,10 @@ def foundation(kind,cat,seed=42):
     if kind=='orion':
         from recent_fm import orion
         return {'Orion-MSP v1.0':orion(seed)}
-    if kind in ('kumo','kumo_medium','mitra'):
+    if kind in ('v3','v3ood','limix','tabfm'):
+        from research_fm import build
+        return build(kind,cat,seed)
+    if kind in ('kumo','kumo_medium','kumo_large','mitra'):
         from recent_fm import models
         return models(kind,cat,seed)
     if kind in ('dpt','dpt12'):
@@ -188,7 +191,7 @@ def run(problem,kind):
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('kind',choices=BOTH+CLASS_ONLY)
+    parser.add_argument('kind',choices=BOTH+CLASS_ONLY+('tabfm',))
     parser.add_argument('problem',choices=['classification','regression'])
     args = parser.parse_args()
     if args.kind in CLASS_ONLY and args.problem!='classification':

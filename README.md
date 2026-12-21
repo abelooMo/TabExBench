@@ -1,7 +1,7 @@
 # TabExBench
 
 How much does a tabular model gain from seeing a feature beyond its training range?
-Version 0.18 includes 583 regression and 188 classification tasks.
+Version 0.19 includes 583 regression and 188 classification tasks.
 Save [the leaderboard](index.html) and [the evaluation guide](guide.html) in the same folder. Open index.html locally and use the page tabs to switch between them.
 The offline page contains one sortable table. Select a suite and track,
 then optionally display 95% percentile intervals. Each metric averages tasks
@@ -10,6 +10,73 @@ each column the same dataset indices are resampled for all models (10,000
 draws, seed 42). The degradation column averages raw OOD/IID RMSE ratios.
 The supplementary metrics CSV also reports the median of table means.
 Arrows indicate the preferred metric direction. The default order is OOD NRMSE.
+
+## Foundation models and paired extrapolation comparison in v0.19
+
+The four published additions cover the 435 eligible regression tasks and all 188
+classification tasks. The 600-row cap, feature splits, boundary queries,
+matched masks and training sizes are unchanged. No remote prediction API
+is used. Pretraining overlap is unknown. The estimator budget varies by
+model, so these are configuration comparisons, not compute-matched trials.
+
+* [TabPFN-3](https://huggingface.co/Prior-Labs/tabpfn_3) and **TabPFN-3 OOD**
+  use the default and 20260506_ood checkpoints. [The release notes](https://huggingface.co/Prior-Labs/tabpfn_3/discussions/2)
+  describe the change. [Our audit](check_v3.py) compares every parameter
+  tensor and checks which preprocessors actually execute at all three seeds.
+  Both defaults use squashing_scaler_default and quantile_uni. The OOD
+  classifier uses squashing_scaler_max10 and none. The OOD regressor uses
+  quantile_uni_extrapolate and squashing_scaler_max10. Both arms use two
+  estimators for classification and four for regression so both paths run.
+* [LimiX-2M](https://huggingface.co/stable-ai/LimiX-2M) uses the frozen 2M
+  backbone with a seeded feature permutation and no retrieval. We bypass
+  the wrapper that concatenates query and training rows before preprocessing.
+  Constant columns and target standardization use training rows only.
+  The classification temperature is 0.9. This is a single-pass protocol.
+* [Kumo Tabular Large](https://huggingface.co/nvidia/Kumo-Tabular) follows
+  the same single-estimator procedure as Small and Medium.
+* [TabFM 1.0](https://huggingface.co/google/tabfm-1.0.0-pytorch) uses the
+  Google PyTorch 1.0.0 weights (pending, excluded from rankings) and the SDM default recipe, one estimator.
+  The two weight files together require about 13.15 GB of storage.
+
+[Paired results](v3_comparison.csv) and [per-table differences](v3_datasets.csv)
+use OOD minus default **configuration** on the same OOD rows. A negative
+difference favors the specialized preset. Each table contributes once after
+averaging task and seed losses. The all-family panel pools tasks within
+tables. The two-sided signed-rank tests use Holm adjustment across all
+28 exploratory panels together. The intervals are pointwise, paired,
+whole-table bootstrap intervals. The leaderboard retains Ridge and Logistic
+as its references. Run python metrics.py to rebuild from published scores.
+
+### Reproducing the additional runs
+
+Review the model cards, including the [TabPFN-3](https://huggingface.co/Prior-Labs/tabpfn_3/blob/main/LICENSE)
+and [TabFM](https://huggingface.co/google/tabfm-1.0.0-pytorch/blob/main/LICENSE)
+research licenses, before using the opt-in download. No weights are included.
+Use the earlier CPU environment with the SDM packages below. Run from the
+repository root. Keep v3 dependencies out of the v2 environment.
+
+~~~sh
+python fetch_extra.py --research
+git clone https://github.com/limix-ldm/LimiX.git runs/newfm/limold
+git -C runs/newfm/limold checkout bba544844c2191ad5b08141b8eb8780c6a5740e1
+python -m pip install --target runs/v3lib --no-deps tabpfn==10.5.0 joblib==1.5.2 skrub==0.10.0 matplotlib==3.11.2 seaborn==0.13.2 lightgbm==4.7.0 contourpy cycler fonttools kiwisolver pillow pyparsing
+(
+  export PYTHONPATH="runs/v3lib:runs/newfm/limold:runs/fmlib:${PYTHONPATH}"
+  export HF_HUB_OFFLINE=1 TABPFN_DISABLE_TELEMETRY=1
+  python check_v3.py
+  for kind in v3 v3ood limix; do
+    for problem in regression classification; do
+      python more_models.py "$kind" "$problem"
+    done
+    python seed_run.py "$kind"
+  done
+)
+~~~
+
+Run the Kumo Large commands in the SDM environment alongside Medium as
+shown below. Finish all single-seed runs before more_publish.py and all
+repeated runs before seed_stats.py. Published CSVs suffice to rebuild the
+pages without downloading models.
 
 ## Additional foundation models in v0.18
 
@@ -107,7 +174,7 @@ After reproducing the earlier panels, use the same CPU dependencies and
 checkpoints listed below. Regenerate the repeated results with
 
 ~~~sh
-for kind in base trees tabpfn pfn tabicl icl1 icl11 dpt kumo kumo_medium orion; do
+for kind in base trees tabpfn pfn tabicl icl1 icl11 dpt kumo kumo_medium kumo_large orion; do
   python seed_run.py "$kind"
 done
 PYTHONPATH="runs/dpt12lib:${PYTHONPATH}" python seed_run.py dpt12
@@ -118,8 +185,8 @@ python metrics.py
 ## Extended model roster (default)
 
 Select the original roster to reproduce the v0.13 panels described below.
-Full regression now compares 20 baselines. Small regression compares 28
-configurations. All classification panels compare 26. Multiple versions of
+Full regression now compares 20 baselines. Small regression compares 32
+configurations. All classification panels compare 30. Multiple versions of
 one architecture count separately. The additional [weights](extra_weights.json)
 are pinned by repository revision and SHA-256. They are not redistributed.
 Pretraining overlap with benchmark tables is unknown.
@@ -143,7 +210,7 @@ download five checkpoints to runs/extra and eight to runs/newfm. Run
 ~~~sh
 python fetch_extra.py
 for problem in regression classification; do
-  for kind in base pfn dpt kumo kumo_medium mitra; do
+  for kind in base pfn dpt kumo kumo_medium kumo_large mitra; do
     python more_models.py "$kind" "$problem"
   done
   PYTHONPATH="runs/dpt12lib:${PYTHONPATH}" python more_models.py dpt12 "$problem"
