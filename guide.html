@@ -68,7 +68,7 @@ a{color:#006551}
 <p>当前版本沿用人工选定的 50 张公开回归表。40 张来自 pydataset 0.2.0 收录的 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math> 数据，10 张来自 UCI。选表时考虑数值响应、可解释且有多个有序取值的输入，以及材料、工程、环境、经济等领域的覆盖。计数和葡萄酒质量评分按数值回归处理。没有按本轮模型成绩淘汰数据集，也没有对公开数据总体做随机抽样。</p>
 <p>任务清单预先指定每张表的预测目标、可外推的数值列及其余输入。单轴任务每次只沿一个指定数值列切分，其他候选轴仍留作输入。共享单车不把可相加得到总量的租赁分项作为输入。清单由 bench.py、extension.py 和 uci.py 生成，可在第 3 节核对。</p>
 <p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math> 表按所选列删除不完整行。UCI 按加载后的字段去除重复行及缺失行，电厂只取第一张工作表，葡萄酒只取红酒，首尔租车只取运营时段。指定类别列按整张表的类别词表独热编码，即为每个类别建立一列，用 1 和 0 标明是否属于该类。模型需要的数值标准化在各自训练集拟合。重复主体可跨集合，实验衡量特征越界，无法据此判断新主体或未来时段的泛化。</p>
-<p>“全量 · 传统基线”在单轴 · 单侧覆盖 50 张表，扩展榜含 20 个传统基线。“小表 · 含基础模型”取清洗后不超过 600 行的 42 张表，在相同任务上加入 12 个预训练配置，见第 13 节。基础模型可能接触过公开表，尚未核实预训练重叠。切换轨道或审计子集后，以页首实际覆盖数为准。</p>
+<p>“全量 · 传统基线”在单轴 · 单侧覆盖 50 张表，扩展榜含 20 个传统基线。“小表 · 含基础模型”取清洗后不超过 600 行的 42 张表，在相同任务上加入 13 个预训练配置，见第 13 节。基础模型可能接触过公开表，尚未核实预训练重叠。切换轨道或审计子集后，以页首实际覆盖数为准。</p>
 </details>
 <details><summary>02　单轴 · 单侧与 IID 对照</summary>
 <p>单轴表示只按一个输入列划分训练和测试区域。单侧表示只留出该列较大或较小的一端。以下计数和随机切分适用于回归，分类的额外条件见第 8 节。</p>
@@ -284,7 +284,7 @@ a{color:#006551}
 <tr><td>双变量同时越界</td><td>27</td><td>14</td></tr>
 <tr><td>二维凸包外推</td><td>10</td><td>9</td></tr>
 </tbody></table></div>
-<p>表内数字为任务数，Matched 是 Natural 中通过门槛的任务子集。扩展榜的 30 个分类配置使用相同切分。Prior 始终输出训练集的类别比例。Logistic 和 KNN 在训练集上标准化输入。Forest、CatBoost、XGBoost 使用树模型。TabPFN-v2 和 TabICLv2 各使用一个估计器。</p>
+<p>表内数字为任务数，Matched 是 Natural 中通过门槛的任务子集。扩展榜的 31 个分类配置使用相同切分。Prior 始终输出训练集的类别比例。Logistic 和 KNN 在训练集上标准化输入。Forest、CatBoost、XGBoost 使用树模型。TabPFN-v2 和 TabICLv2 各使用一个估计器。</p>
 <h4>先区分概率、预测类别和实际出现的类别</h4>
 <p>令 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>A</mi></mrow></math> 表示要评分的一组测试行，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow></math> 是第 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math> 行的真实类别。模型对原表每个类别 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math> 给出概率 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>c</mi></mrow></msub></mrow></math>，同一行所有类别的概率之和为 1。预测类别 <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>y</mi><mo stretchy="false">&#x0005E;</mo></mover><mi>i</mi></msub></mrow></math> 取概率最大的一类，并列取编码顺序最靠前的一类。即使某类在测试中没出现，模型仍可预测它。</p>
 <div class="eq">
@@ -434,11 +434,12 @@ a{color:#006551}
 <p><a href="geometry_coverage.csv">候选与排除原因</a>　<a href="geometry_splits.csv">逐行距离与截断点</a>　<a href="geometry_audit.csv">逐任务审计</a>　<a href="geometry_scores.csv">逐模型成绩</a>　<a href="geometry_summary.csv">榜单汇总</a></p>
 </details>
 <details id="models"><summary>13　参评模型与版本</summary>
-<p>“扩展模型”为默认榜单。“原版模型”保留 v0.13 的参评范围和分数。全量回归由 9 项增至 20 项，小表回归由 11 项增至 32 项，分类由 8 项增至 30 项。计数单位为独立参评配置，同一架构可以有多份权重。任务和样本不变，平均名次按所选参评范围重新计算。</p>
+<p>“扩展模型”为默认榜单。“原版模型”保留 v0.13 的参评范围和分数。全量回归由 9 项增至 20 项，小表回归由 11 项增至 33 项，分类由 8 项增至 31 项。计数单位为独立参评配置，同一架构可以有多份权重。任务和样本不变，平均名次按所选参评范围重新计算。</p>
 <h4>表格基础模型</h4>
 <div class="guide-scroll"><table><thead><tr><th>榜单名称</th><th>小表回归</th><th>分类</th><th>权重说明</th></tr></thead><tbody>
 <tr><td>TabPFN-3</td><td>是</td><td>是</td><td>Prior Labs，官方默认配置</td></tr>
 <tr><td>TabPFN-3 OOD</td><td>是</td><td>是</td><td>Prior Labs，20260506_ood</td></tr>
+<tr><td>TabFM 1.0</td><td>是</td><td>是</td><td>Google，1.0.0</td></tr>
 <tr><td>LimiX-2M</td><td>是</td><td>是</td><td>Stable AI，2M 轻量权重</td></tr>
 <tr><td>Kumo Tabular Large</td><td>是</td><td>是</td><td>NVIDIA Kumo Tabular 单表大型权重</td></tr>
 <tr><td>Kumo Tabular Medium</td><td>是</td><td>是</td><td>NVIDIA Kumo Tabular 单表中型权重</td></tr>
@@ -465,7 +466,7 @@ a{color:#006551}
 <div class="guide-scroll"><table><thead><tr><th>任务</th><th>轨道</th><th>表数</th><th>默认版</th><th>OOD 版</th><th>差值</th><th>差值的 95% 区间</th><th>胜 / 平 / 负</th><th>校正后 p 值</th></tr></thead><tbody><tr><td>分类</td><td>Matched</td><td>12</td><td>0.4945</td><td>0.4674</td><td>-0.0271</td><td>[-0.0752, +0.0059]</td><td>7 / 0 / 5</td><td>1</td></tr><tr><td>分类</td><td>Natural</td><td>12</td><td>0.5109</td><td>0.4802</td><td>-0.0307</td><td>[-0.0728, -0.0007]</td><td>7 / 0 / 5</td><td>1</td></tr><tr><td>小表回归</td><td>Matched</td><td>36</td><td>0.7907</td><td>0.8246</td><td>+0.0339</td><td>[-0.0567, +0.1528]</td><td>17 / 0 / 19</td><td>1</td></tr><tr><td>小表回归</td><td>Natural</td><td>42</td><td>1.2542</td><td>1.1996</td><td>-0.0546</td><td>[-0.1946, +0.0744]</td><td>24 / 0 / 18</td><td>1</td></tr></tbody></table></div>
 <p>这里直接比较 TabPFN-3 的两个版本。双侧配对符号秩检验使用每张表的差值，Holm 校正覆盖两个预测问题、两个轨道及六类外推任务与合并结果，共 28 项探索性比较。合并时同一表内每个任务等权。榜单的显著性列仍以 Ridge 或 Logistic 为参照，检验范围不同。<a href="v3_comparison.csv">全部配对检验</a> · <a href="v3_datasets.csv">逐表差异</a></p>
 <p><strong>LimiX-2M</strong> 使用单次上下文推理。输入采用统一数值编码，按训练行剔除常数列，按种子打乱列顺序。直接调用模型主干，关闭检索，不在合并的训练和测试行上拟合额外变换。分类将类别输出除以 0.9 后用 softmax 转为概率。回归用训练目标的均值和标准差进行标准化，预测后还原单位。</p>
-<p><strong>TabFM 1.0</strong> 仍在准备，尚未计入排名。评测使用 Google 的分类和回归权重及单估计器预处理流程。分类按类别标签对齐概率列，回归采用模型的点预测。<a href="research_weights.json">本轮权重、版本与校验值</a></p>
+<p><strong>TabFM 1.0</strong> 使用 Google 的分类和回归权重及单估计器预处理流程。分类按类别标签对齐概率列，回归采用模型的点预测。<a href="research_weights.json">本轮权重、版本与校验值</a></p>
 <p><strong>Kumo Tabular Small、Kumo Tabular Medium 与 Kumo Tabular Large</strong> 分别使用同一单表模型系列的小型、中型、大型权重，输入为基准统一编码后的数值特征。每次预测使用一个估计器。分类直接使用各类别的预测概率，回归取模型输出的分位数预测的算术平均。多种子评测分别使用 42、17 和 2025 运行推理。</p>
 <p><strong>Mitra-v2 ICL</strong> 采用上下文学习，即每次预测把带标签的训练行和待预测行一起输入，保持模型参数不变。删除训练集中的常数列。分类对本任务类别对应的输出做 softmax 归一化，得到类别概率。回归按训练目标最小值和最大值把训练目标缩放到 [0, 1]，在 [−0.5, 1.5] 上等分为 1000 个区间。选取预测概率最高的区间，用其中点反变换回原始单位。此配置关闭随机翻转和排列，三个种子复用同一结果。成绩仅代表本榜冻结权重推理，未使用微调或多模型集成。</p>
 <p><strong>Orion-MSP v1.0</strong> 仅参加分类。模型通过多尺度稀疏注意力处理特征之间的关系，利用带有类别标签的训练行预测待测行的类别概率。每次只使用一个估计器。原始测试行和对应的边界对照行使用相同随机种子，以免随机注意力连接的变化影响增益。</p>

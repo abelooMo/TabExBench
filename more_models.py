@@ -26,7 +26,7 @@ import difficulty
 from geometry_run import score_task
 from core import KEY
 
-BOTH = ('base','pfn','dpt','kumo','mitra','kumo_medium','dpt12','kumo_large','limix','v3','v3ood')
+BOTH = ('base','pfn','dpt','kumo','mitra','kumo_medium','dpt12','kumo_large','limix','v3','v3ood','tabfm')
 CLASS_ONLY = ('icl1','icl11','orion')
 
 
@@ -191,7 +191,7 @@ def run(problem,kind):
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('kind',choices=BOTH+CLASS_ONLY+('tabfm',))
+    parser.add_argument('kind',choices=BOTH+CLASS_ONLY)
     parser.add_argument('problem',choices=['classification','regression'])
     args = parser.parse_args()
     if args.kind in CLASS_ONLY and args.problem!='classification':

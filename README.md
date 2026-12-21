@@ -1,7 +1,7 @@
 # TabExBench
 
 How much does a tabular model gain from seeing a feature beyond its training range?
-Version 0.19 includes 583 regression and 188 classification tasks.
+Version 0.19.1 includes 583 regression and 188 classification tasks.
 Save [the leaderboard](index.html) and [the evaluation guide](guide.html) in the same folder. Open index.html locally and use the page tabs to switch between them.
 The offline page contains one sortable table. Select a suite and track,
 then optionally display 95% percentile intervals. Each metric averages tasks
@@ -13,7 +13,7 @@ Arrows indicate the preferred metric direction. The default order is OOD NRMSE.
 
 ## Foundation models and paired extrapolation comparison in v0.19
 
-The four published additions cover the 435 eligible regression tasks and all 188
+All five additions cover the 435 eligible regression tasks and all 188
 classification tasks. The 600-row cap, feature splits, boundary queries,
 matched masks and training sizes are unchanged. No remote prediction API
 is used. Pretraining overlap is unknown. The estimator budget varies by
@@ -35,7 +35,7 @@ model, so these are configuration comparisons, not compute-matched trials.
 * [Kumo Tabular Large](https://huggingface.co/nvidia/Kumo-Tabular) follows
   the same single-estimator procedure as Small and Medium.
 * [TabFM 1.0](https://huggingface.co/google/tabfm-1.0.0-pytorch) uses the
-  Google PyTorch 1.0.0 weights (pending, excluded from rankings) and the SDM default recipe, one estimator.
+  Google PyTorch 1.0.0 weights and the SDM default recipe, one estimator.
   The two weight files together require about 13.15 GB of storage.
 
 [Paired results](v3_comparison.csv) and [per-table differences](v3_datasets.csv)
@@ -64,7 +64,7 @@ python -m pip install --target runs/v3lib --no-deps tabpfn==10.5.0 joblib==1.5.2
   export PYTHONPATH="runs/v3lib:runs/newfm/limold:runs/fmlib:${PYTHONPATH}"
   export HF_HUB_OFFLINE=1 TABPFN_DISABLE_TELEMETRY=1
   python check_v3.py
-  for kind in v3 v3ood limix; do
+  for kind in v3 v3ood limix tabfm; do
     for problem in regression classification; do
       python more_models.py "$kind" "$problem"
     done
@@ -185,8 +185,8 @@ python metrics.py
 ## Extended model roster (default)
 
 Select the original roster to reproduce the v0.13 panels described below.
-Full regression now compares 20 baselines. Small regression compares 32
-configurations. All classification panels compare 30. Multiple versions of
+Full regression now compares 20 baselines. Small regression compares 33
+configurations. All classification panels compare 31. Multiple versions of
 one architecture count separately. The additional [weights](extra_weights.json)
 are pinned by repository revision and SHA-256. They are not redistributed.
 Pretraining overlap with benchmark tables is unknown.
