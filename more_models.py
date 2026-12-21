@@ -107,6 +107,9 @@ def foundation(kind,cat,seed=42):
     import torch
     torch.set_num_threads(2)
     opts = dict(device='cpu',n_estimators=1,random_state=seed)
+    if kind in ('kumo','mitra'):
+        from recent_fm import models
+        return models(kind,cat,seed)
     if kind=='dpt':
         return {'TabDPT-1.3':dpt_model(cat)}
     if kind=='pfn':
@@ -171,7 +174,7 @@ def run(problem,kind):
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('kind',choices=['dpt','pfn','icl1','icl11','base'])
+    parser.add_argument('kind',choices=['kumo','mitra','dpt','pfn','icl1','icl11','base'])
     parser.add_argument('problem',choices=['classification','regression'])
     args = parser.parse_args()
     if args.kind.startswith('icl') and args.problem!='classification':

@@ -76,6 +76,13 @@ def models():
                     n_jobs=1, tree_method='hist', random_state=42))
 
 
+def ordered_probabilities(values,columns,n_classes):
+    labels = [int(c) for c in columns]
+    if sorted(labels)!=list(range(n_classes)):
+        raise ValueError('Unexpected Kumo class labels')
+    return values[:,[labels.index(i) for i in range(n_classes)]]
+
+
 def loss(y, p):
     return -np.log(np.clip(p[np.arange(len(y)),y],1e-15,1)).mean() if len(y) else np.nan
 

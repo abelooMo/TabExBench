@@ -475,6 +475,15 @@ class Protocol(unittest.TestCase):
                 tol = 4*np.finfo(np.float32).eps if power==1 else 1e-10
                 np.testing.assert_allclose((err/total)**(1/power),part.ood,atol=tol,rtol=1e-10)
 
+    def test_kumo_probability_columns(self):
+        from classification import ordered_probabilities
+        values = np.array([[.3,.1,.6],[.4,.5,.1]])
+        actual = ordered_probabilities(values,('1','2','0'),3)
+        np.testing.assert_array_equal(actual,[[.6,.3,.1],[.1,.4,.5]])
+        for invalid in [('0','0','2'),('0','2'),('0','1','3')]:
+            with self.assertRaises(ValueError):
+                ordered_probabilities(values,invalid,3)
+
     def test_extended_roster(self):
         from core import KEY
         import json
@@ -486,9 +495,15 @@ class Protocol(unittest.TestCase):
         for problem,rows in df.groupby('problem'):
             cat = problem=='classification'
             natural = rows[rows.track=='natural']
+            keys = KEY+['track','n_train','n_test']
+            reference = set(rows[rows.model=='TabDPT-1.3'][keys].itertuples(index=False,name=None))
+            for label in ('Kumo Tabular Small','Mitra-v2 ICL'):
+                added = rows[rows.model==label]
+                self.assertTrue(added.foundation.all())
+                self.assertEqual(set(added[keys].itertuples(index=False,name=None)),reference)
             self.assertEqual(natural.groupby(KEY).ngroups,188 if cat else 583)
             self.assertTrue(natural.groupby(KEY).model.nunique().eq(
-                natural.groupby(KEY).n_rows.first().le(600).map({True:13,False:11})).all())
+                natural.groupby(KEY).n_rows.first().le(600).map({True:15,False:11})).all())
             for bands in [('near','middle','far'),('mild','moderate','hard','extreme','undefined')]:
                 counts = sum(rows['n_'+k] for k in bands)
                 np.testing.assert_array_equal(counts,rows.n_test)
@@ -497,7 +512,7 @@ class Protocol(unittest.TestCase):
                 np.testing.assert_allclose((err/counts)**(1/power),rows.ood,rtol=1e-6,atol=1e-7)
         data = json.loads(Path('index.html').read_text().split('const data=')[1].split(';')[0])
         for scope,panels in data.items():
-            n = {'small':24,'full':20}.get(scope,21)
+            n = {'small':26,'full':20}.get(scope,23)
             for group in panels.values():
                 entries = group['extended']
                 self.assertEqual(len(set(r['model'] for r in entries)),n)

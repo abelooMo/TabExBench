@@ -9,9 +9,9 @@ from seed_run import SEEDS, KINDS
 
 JOIN = KEY+['track','model']
 COLS = ['seed_'+str(seed) for seed in SEEDS]
-FIXED = {'classification':{'Prior','Logistic','KNN','GaussianNB','LDA','Spline-Logit'},
+FIXED = {'classification':{'Prior','Logistic','KNN','GaussianNB','LDA','Spline-Logit','Mitra-v2 ICL'},
          'regression':{'Mean','Ridge','Quadratic','KNN','Lasso','ElasticNet','BayesianRidge',
-                       'Huber','Spline-Ridge','Median'}}
+                       'Huber','Spline-Ridge','Median','Mitra-v2 ICL'}}
 
 
 def publish():

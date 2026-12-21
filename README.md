@@ -1,7 +1,7 @@
 # TabExBench
 
 How much does a tabular model gain from seeing a feature beyond its training range?
-Version 0.16 includes 583 regression and 188 classification tasks.
+Version 0.17 includes 583 regression and 188 classification tasks.
 Save [the leaderboard](index.html) and [the evaluation guide](guide.html) in the same folder. Open index.html locally and use the page tabs to switch between them.
 The offline page contains one sortable table. Select a suite and track,
 then optionally display 95% percentile intervals. Each metric averages tasks
@@ -10,6 +10,28 @@ each column the same dataset indices are resampled for all models (10,000
 draws, seed 42). The degradation column averages raw OOD/IID RMSE ratios.
 The supplementary metrics CSV also reports the median of table means.
 Arrows indicate the preferred metric direction. The default order is OOD NRMSE.
+
+## Local foundation models in v0.17
+
+[Kumo Tabular Small](https://huggingface.co/nvidia/Kumo-Tabular) uses one
+estimator, numeric encoded inputs and mean predicted quantiles for regression.
+[Mitra-v2 ICL](https://huggingface.co/autogluon/mitra-classifier-2) uses the
+frozen AutoGluon Tab2D backbone with separate [regression weights](https://huggingface.co/autogluon/mitra-regressor-2).
+It drops constant columns and uses the most probable bin center for regression.
+This deterministic CPU configuration omits fine-tuning, mirroring, permutations
+and ensembling. Only Kumo reruns inference for seeds 17 and 2025.
+Both use the same small-table splits as TabDPT. See [adapters](recent_fm.py)
+and [pinned checkpoints](fm_weights.json). No benchmark data leaves the machine
+during these predictions.
+
+For these two models add the following packages to the existing Python 3.12
+CPU environment (torch 2.8.0). Only the standalone Mitra modules from the
+AutoGluon wheel are used. Run from the project root before the roster commands.
+
+~~~sh
+python -m pip install --target runs/fmlib --no-deps structured-data-models==0.4.0 pyarrow==27.0.0 jinja2==3.1.6 markupsafe==3.0.4 autogluon.tabular==1.6.0 einx==0.3.0 frozendict==2.5.1
+export PYTHONPATH="runs/fmlib:${PYTHONPATH}"
+~~~
 
 ## Dataset-level Elo
 
@@ -62,7 +84,7 @@ After reproducing the earlier panels, use the same CPU dependencies and
 checkpoints listed below. Regenerate the repeated results with
 
 ~~~sh
-for kind in base trees tabpfn pfn tabicl icl1 icl11 dpt; do
+for kind in base trees tabpfn pfn tabicl icl1 icl11 dpt kumo; do
   python seed_run.py "$kind"
 done
 python seed_stats.py
@@ -72,8 +94,8 @@ python metrics.py
 ## Extended model roster (default)
 
 Select the original roster to reproduce the v0.13 panels described below.
-Full regression now compares 20 baselines. Small regression compares 24
-configurations. All classification panels compare 21. Multiple versions of
+Full regression now compares 20 baselines. Small regression compares 26
+configurations. All classification panels compare 23. Multiple versions of
 one architecture count separately. The additional [weights](extra_weights.json)
 are pinned by repository revision and SHA-256. They are not redistributed.
 Pretraining overlap with benchmark tables is unknown.
@@ -92,12 +114,12 @@ Pretraining overlap with benchmark tables is unknown.
 
 Use the CPU environment below plus tabdpt==1.3.2, faiss-cpu==1.12.0,
 omegaconf==2.3.0 and safetensors==0.6.2. With all frozen splits available,
-download the five checkpoints to runs/extra and run
+download five checkpoints to runs/extra and four to runs/newfm. Run
 
 ~~~sh
 python fetch_extra.py
 for problem in regression classification; do
-  for kind in base pfn dpt; do
+  for kind in base pfn dpt kumo mitra; do
     python more_models.py "$kind" "$problem"
   done
 done

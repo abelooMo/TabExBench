@@ -10,7 +10,7 @@ import more_models as more
 from core import KEY
 
 SEEDS = (42, 17, 2025)
-KINDS = ('base','trees','tabpfn','pfn','tabicl','icl1','icl11','dpt')
+KINDS = ('base','trees','tabpfn','pfn','tabicl','icl1','icl11','dpt','kumo')
 
 
 def seeded(problem,kind,n,seed):

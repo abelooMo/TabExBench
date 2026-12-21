@@ -1,0 +1,26 @@
+{
+  "classifier.pt": {
+    "repo": "nvidia/Kumo-Tabular",
+    "file": "small/classifier.pt",
+    "revision": "42d43f72723557a6efef7c52318a3833a8c99452",
+    "sha256": "1ff91f484e19021aaf7d9eff6cc07e6d95a60b4aaad473e83e2ab2c3bfd2b617"
+  },
+  "regressor.pt": {
+    "repo": "nvidia/Kumo-Tabular",
+    "file": "small/regressor.pt",
+    "revision": "42d43f72723557a6efef7c52318a3833a8c99452",
+    "sha256": "fc672f536501d64356036050ac2acea7e46927f7b9ad38366abe048f88e7d423"
+  },
+  "classifier.safetensors": {
+    "repo": "autogluon/mitra-classifier-2",
+    "file": "model.safetensors",
+    "revision": "edada0d20759c58ada8c8605c25f22f6e98ea5f0",
+    "sha256": "5ffab0e2cf52f61c5b7c7eb1e8542996736d1023a0212190cc09abc2119a1e09"
+  },
+  "regressor.safetensors": {
+    "repo": "autogluon/mitra-regressor-2",
+    "file": "model.safetensors",
+    "revision": "246c7d310fff04296a2388df5f448e3ffe809283",
+    "sha256": "8c90b8f281a793f9feb19f8fc3c5529c58ac844dd7ffc690a0fdbb96fae0967c"
+  }
+}

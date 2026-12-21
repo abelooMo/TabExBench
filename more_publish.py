@@ -7,7 +7,7 @@ from difficulty_publish import frozen
 
 def collect(problem):
     cat = problem=='classification'
-    kinds = ['base','pfn','dpt']+(['icl1','icl11'] if cat else [])
+    kinds = ['base','pfn','dpt','kumo','mitra']+(['icl1','icl11'] if cat else [])
     old = pd.concat([frozen(problem),pd.read_csv('geometry_scores.csv').query('problem==@problem')])
     keys = KEY+['track']
     expected = old[old.model==('Prior' if cat else 'Mean')].drop_duplicates(keys)
