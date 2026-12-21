@@ -48,7 +48,8 @@ p{font-size:13px;line-height:1.8}
 <select id="roster" aria-label="参评模型"><option value="extended">扩展模型</option><option value="original">原版模型</option></select>
 <select id="track" aria-label="评测轨道"><option value="natural">Natural · 自然外推</option><option value="matched">Matched · 协变量匹配</option></select>
 <select id="support" aria-label="外推变量审计"><option value="">审计 · 全部任务</option><option value="1">至少一个模型支持</option><option value="2">两个模型一致支持</option></select>
-<select id="analysis" aria-label="统计视图"><option value="">单次评测 · 42</option><option value="seeds">多种子 · 显著性</option></select>
+<select id="analysis" aria-label="统计视图"><option value="">单次评测 · 42</option><option value="seeds">多种子 · 显著性</option><option value="elo">Elo · 数据集对局</option></select>
+<select id="dataset" aria-label="查看单表对局" hidden><option value="">全部数据集</option></select>
 <select id="grading" aria-label="距离分组"><option value="">相对距离 · 近中远</option><option value="iqr">外推难度 · 四级</option></select>
 <label id="ciLabel"><input type="checkbox" id="ci">显示 95% 置信区间</label>
 </nav>
@@ -72,12 +73,14 @@ function modelName(name){
  return name==='TabPFN-v2/wyl4o83o'?'TabPFN-v2 · 回归备选权重':
         name==='TabPFN-v2/gn2p4bpt'?'TabPFN-v2 · 分类备选权重':name;
 }
+const eloColumns=[['elo','Elo'],['rate','得分率'],['mean_ood','OOD 均值'],['wins','胜'],['ties','平'],['losses','负']];
 function visibleColumns(){
+ if(el('analysis').value==='elo')return eloColumns;
  if(el('analysis').value==='seeds')return statColumns;
  const base=el('problem').value?classColumns:columns;
  return el('grading').value==='iqr'?base.flatMap(c=>c[0]==='near'?grades:['middle','far'].includes(c[0])?[]:[c]):base;
 }
-const higher=k=>['accuracy','balanced','f1','auc','gain'].includes(k);
+const higher=k=>['elo','rate','wins','accuracy','balanced','f1','auc','gain'].includes(k);
 const el=id=>document.getElementById(id);
 let key='ood', direction=1;
 function format(k,x){
@@ -91,10 +94,12 @@ function render(){
  el('suite').hidden=el('support').hidden=el('regNote').hidden=!!mode;
  el('clsNote').hidden=!mode;
  const stats=el('analysis').value==='seeds';
- el('grading').hidden=el('ciLabel').hidden=el('basicNote').hidden=stats;
+ const elo=el('analysis').value==='elo';
+ el('dataset').hidden=true;
+ el('grading').hidden=el('ciLabel').hidden=el('basicNote').hidden=stats||elo;
  el('statsNote').hidden=true;
  const fields=visibleColumns();
- if(!fields.some(([k])=>k===key)){key=stats?'mean_ood':'ood';direction=1}
+ if(!fields.some(([k])=>k===key)){key=elo?'elo':stats?'mean_ood':'ood';direction=elo?-1:1}
  const params=new URLSearchParams({sort:key,dir:direction,ci:el('ci').checked?'1':'0'});
  for(const id of filters)params.set(id,el(id).value);
  const link='guide.html?'+params;
@@ -115,6 +120,10 @@ function render(){
  if(!group){
    el('count').textContent='当前范围没有符合筛选条件的任务。';
    el('body').innerHTML=el('head').innerHTML='';
+   return;
+ }
+ if(elo){
+   renderElo(group,params);
    return;
  }
  if(stats){
@@ -142,6 +151,35 @@ function render(){
    return '<td class="'+(value!=null&&value===best[k]?'best':'')+'">'+format(k,value)+interval+'</td>';
  }).join('')+'</tr>').join('');
 }
+let selectedTable=new URLSearchParams(location.search).get('dataset')||'';
+function renderElo(group,params){
+ const scores=el('roster').value==='original'?group.original_elo:group.elo;
+ const menu=el('dataset');
+ menu.hidden=false;
+ const names=Object.keys(scores.tables);
+ if(!names.includes(selectedTable))selectedTable='';
+ menu.replaceChildren(new Option('全部数据集',''),...names.map(n=>new Option(n,n)));
+ menu.value=selectedTable;
+ params.set('dataset',selectedTable);
+ const link='guide.html?'+params;
+ document.querySelector('.tabs a:last-child').href=link;
+ const count=scores.rows.length;
+ const rows=scores.rows.map((r,j)=>{
+   if(!selectedTable)return r;
+   const [mean_ood,wins,ties,losses]=scores.tables[selectedTable][j];
+   return {...r,mean_ood,wins,ties,losses,rate:(wins+ties*.5)/(count-1)};
+ }).sort((a,b)=>direction*(a[key]-b[key])||a.model.localeCompare(b.model));
+ el('count').textContent=group.datasets+' 张表　/　'+count+' 个模型　/　每个模型共 '+group.datasets*(count-1)+' 场对局'+(group.datasets<5?'　有效表不足五张，请谨慎解读':'');
+ el('head').innerHTML='<th>模型</th>'+eloColumns.map(([k,title])=>{
+   const label=k==='elo'?'跨表 Elo':title;
+   return '<th><button data-key="'+k+'">'+label+(key===k?(direction===1?' ▲':' ▼'):'')+'</button><small>'+(k==='elo'?'95% 区间':selectedTable?'当前表':'全部表')+'</small></th>';
+ }).join('');
+ el('body').innerHTML=rows.map((r,i)=>'<tr><th scope="row"><b>'+(i+1)+'</b>'+modelName(r.model)+'</th><td>'+r.elo.toFixed(1)+(r.low==null?'':'<small>['+r.low.toFixed(1)+', '+r.high.toFixed(1)+']</small>')+'</td><td>'+(100*r.rate).toFixed(1)+'%</td><td>'+r.mean_ood.toFixed(4)+'</td><td>'+r.wins+'</td><td>'+r.ties+'</td><td>'+r.losses+'</td></tr>').join('');
+ el('statsNote').hidden=false;
+ el('statsNote').innerHTML='每张表内先平均任务和三个种子的 OOD，再两两对局，误差低者胜。胜得 1 分，平得半分。跨表 Elo 均值为 1500，分数越高越好。选择单张表只切换得分率、OOD 和胜平负，跨表 Elo 保持不变。 <a href="'+link+'#elo">查看 Elo 计算方法</a>';
+}
+el('dataset').onchange=()=>{selectedTable=el('dataset').value;render()};
+el('analysis').onchange=()=>{key='';render()};
 function renderStats(group,link){
  const list=el('roster').value==='original'?group.original_stats:group.stats;
  const rows=list.slice().sort((a,b)=>a[key]==null&&b[key]!=null?1:b[key]==null&&a[key]!=null?-1:direction*(a[key]-b[key])||a.model.localeCompare(b.model));
@@ -164,7 +202,7 @@ el('head').onclick=e=>{
  key=k;render();
 };
 el('problem').onchange=()=>{key='ood';direction=1;render()};
-for(const id of ['family','suite','subset','track','roster','analysis','grading','support','ci'])el(id).onchange=render;
+for(const id of ['family','suite','subset','track','roster','grading','support','ci'])el(id).onchange=render;
 const saved=new URLSearchParams(location.search);
 for(const id of filters){
  const value=saved.get(id);

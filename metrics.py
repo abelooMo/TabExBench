@@ -150,6 +150,8 @@ def main():
     from seed_stats import compare, COLS
     repeats = {key:part[join+COLS] for key,part in
                pd.read_csv('seed_scores.csv').groupby(['problem','family'])}
+    from elo import rate
+    ratings, matches = [], []
     inference = []
     extended_summary = []
 
@@ -170,6 +172,8 @@ def main():
                                              validate='one_to_one')
         np.testing.assert_allclose(panel.ood,panel.seed_42,rtol=1e-6,atol=1e-8)
         reference = 'Ridge' if problem=='regression' else 'Logistic'
+        board['elo'] = rate(panel)
+        board['original_elo'] = rate(panel[panel.model.isin(rows.model.unique())])
         board['stats'] = compare(panel,reference)
         board['original_stats'] = compare(panel[panel.model.isin(rows.model.unique())],reference)
 
@@ -304,6 +308,14 @@ def main():
     for scope, panels in data.items():
         for selection, board in panels.items():
             for roster,field in [('extended','stats'),('original','original_stats')]:
+                scores = board['elo' if roster=='extended' else 'original_elo']
+                meta = dict(scope=scope,selection=selection,roster=roster)
+                ratings.extend(dict(**meta,datasets=board['datasets'],tasks=board['tasks'],**r)
+                               for r in scores['rows'])
+                for name,details in scores['tables'].items():
+                    for r,(ood,w,t,l) in zip(scores['rows'],details):
+                        matches.append(dict(**meta,dataset=name,model=r['model'],ood=ood,
+                                            wins=w,ties=t,losses=l))
                 inference.extend(dict(scope=scope,selection=selection,roster=roster,
                                       datasets=board['datasets'],tasks=board['tasks'],**r)
                                  for r in board[field])
@@ -312,6 +324,8 @@ def main():
                     tasks=board['tasks'],model=row['model'],**{k:v[0] for k,v in row.items() if k!='model'}))
     pd.DataFrame(extended_summary).to_csv('extended_summary.csv',index=False,float_format='%.10g')
     pd.DataFrame(inference).to_csv('seed_summary.csv',index=False,float_format='%.12g')
+    pd.DataFrame(ratings).to_csv('elo_summary.csv',index=False,float_format='%.12g')
+    pd.DataFrame(matches).to_csv('elo_datasets.csv',index=False,float_format='%.15g')
     template = Path('dashboard.html').read_text()
     guide = Path('guide_template.html').read_text()
     guide = guide.replace('<!--PROTOCOL-->', text).replace('/*CARDS*/', json.dumps(cards, ensure_ascii=False))

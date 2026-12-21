@@ -156,7 +156,7 @@ class Protocol(unittest.TestCase):
         html = Path('guide.html').read_text()
         self.assertIn('href="index.html"', html)
         self.assertNotIn('const data=', html)
-        self.assertEqual(html.count('<details'), 15)
+        self.assertEqual(html.count('<details'), 16)
         self.assertEqual(html.count('class=\\"task\\"'), 164)
         audit = pd.read_csv('audit.csv')
         for scope, file in [('full', 'tasks.csv'), ('small', 'small.csv')]:
@@ -177,7 +177,7 @@ class Protocol(unittest.TestCase):
         from xml.etree import ElementTree
         article = Path('guide.html').read_text().split('<article')[1].split('</article>')[0]
         self.assertNotIn('\\', article)
-        self.assertEqual(article.count('display="block"'), 65)
+        self.assertEqual(article.count('display="block"'), 69)
         expressions = re.findall(r'<math .*?</math>', article, re.S)
         self.assertEqual(len(expressions), article.count('<math '))
         for expr in expressions:
@@ -571,3 +571,35 @@ class Protocol(unittest.TestCase):
             else:
                 self.assertTrue(test.adjusted.between(0,1).all())
                 self.assertTrue((test.adjusted>=test.p).all())
+
+    def test_dataset_elo(self):
+        from elo import fit,rate
+        from seed_stats import COLS
+        # One real win and one prior draw imply odds of three to one.
+        ratings = fit(np.array([1.,0.]),1)
+        self.assertAlmostEqual(ratings.mean(),1500)
+        self.assertAlmostEqual(ratings[0]-ratings[1],400*np.log10(3))
+        rows = []
+        for name,repeats in [('A',1),('B',8)]:
+            for model in ['X','Y']:
+                loss = float((name=='A')==(model=='X'))
+                rows.extend([dict(dataset=name,model=model,**dict.fromkeys(COLS,loss))]*repeats)
+        result = rate(pd.DataFrame(rows))
+        for row in result['rows']:
+            self.assertEqual(row['elo'],1500)
+            self.assertEqual((row['wins'],row['losses']),(1,1))
+        summary = pd.read_csv('elo_summary.csv')
+        grouped = summary.groupby(['scope','selection','roster'])
+        self.assertEqual(grouped.ngroups,280)
+        np.testing.assert_allclose(grouped.elo.mean(),1500)
+        np.testing.assert_allclose(grouped.rate.mean(),.5)
+        np.testing.assert_array_equal(grouped.wins.sum(),grouped.losses.sum())
+        n = grouped.elo.transform('size')
+        self.assertTrue((summary.wins+summary.ties+summary.losses==summary.datasets*(n-1)).all())
+        self.assertTrue(summary.low.isna().eq(summary.datasets==1).all())
+        detail = pd.read_csv('elo_datasets.csv')
+        by_model = detail.groupby(['scope','selection','roster','model'])
+        expected = summary.set_index(['scope','selection','roster','model']).sort_index()
+        np.testing.assert_allclose(by_model.ood.mean(),expected.mean_ood)
+        for field in ['wins','ties','losses']:
+            np.testing.assert_array_equal(by_model[field].sum(),expected[field])

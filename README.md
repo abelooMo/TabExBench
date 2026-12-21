@@ -1,7 +1,7 @@
 # TabExBench
 
 How much does a tabular model gain from seeing a feature beyond its training range?
-Version 0.15 includes 583 regression and 188 classification tasks.
+Version 0.16 includes 583 regression and 188 classification tasks.
 Save [the leaderboard](index.html) and [the evaluation guide](guide.html) in the same folder. Open index.html locally and use the page tabs to switch between them.
 The offline page contains one sortable table. Select a suite and track,
 then optionally display 95% percentile intervals. Each metric averages tasks
@@ -10,6 +10,22 @@ each column the same dataset indices are resampled for all models (10,000
 draws, seed 42). The degradation column averages raw OOD/IID RMSE ratios.
 The supplementary metrics CSV also reports the median of table means.
 Arrows indicate the preferred metric direction. The default order is OOD NRMSE.
+
+## Dataset-level Elo
+
+Choose Elo · 数据集对局 to inspect [ratings](elo_summary.csv) or the
+[per-table results](elo_datasets.csv). For each panel and roster, average
+OOD losses over tasks and three seeds within each dataset. Each pair plays
+once per table. Lower loss wins, differences rounded to zero at 12 decimals
+score half a point. A single-table selection shows local losses and outcomes
+while retaining the global ratings for that panel.
+
+Fit batch Bradley–Terry ratings with base 10, scale 400 and mean 1500.
+One synthetic draw per pair keeps ratings finite and is excluded from the
+displayed counts. The 95% percentile intervals use 1,000 whole-table
+bootstrap samples, seed 42. Single-table panels have no interval. Ratings
+are relative to each panel and do not measure error magnitude. Rebuild
+with python metrics.py using the published seed_scores.csv.
 
 ## Training seeds and paired comparisons
 
