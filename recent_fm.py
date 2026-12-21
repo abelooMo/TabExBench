@@ -39,12 +39,13 @@ class Predictor:
 
 
 class Kumo(Predictor):
-    def __init__(self,cat):
+    def __init__(self,cat,size):
         from sdm.models import KumoTabular
         self.cat = cat
         task = 'classification' if cat else 'regression'
-        path = verified('classifier.pt' if cat else 'regressor.pt')
-        self.model = KumoTabular(task=task,size='small',pretrained=False,device='cpu')
+        prefix = '' if size=='small' else size+'-'
+        path = verified(prefix+('classifier.pt' if cat else 'regressor.pt'))
+        self.model = KumoTabular(task=task,size=size,pretrained=False,device='cpu')
         state = torch.load(path,weights_only=True,map_location='cpu')
         state = {k.replace('.sdpa.query_scaling.', '.query_scaling.'):v for k,v in state.items()}
         next(iter(self.model.models.values())).load_state_dict(state)
@@ -63,13 +64,16 @@ class Kumo(Predictor):
 @lru_cache(None)
 def adapter(kind,cat):
     torch.set_num_threads(2)
-    return Kumo(cat) if kind=='kumo' else Mitra(cat)
+    if kind=='mitra':
+        return Mitra(cat)
+    return Kumo(cat,{'kumo':'small','kumo_medium':'medium'}[kind])
 
 
 def models(kind,cat,seed):
     model = adapter(kind,cat)
     model.seed = seed
-    return {'Kumo Tabular Small' if kind=='kumo' else 'Mitra-v2 ICL':model}
+    labels = {'kumo':'Kumo Tabular Small','kumo_medium':'Kumo Tabular Medium','mitra':'Mitra-v2 ICL'}
+    return {labels[kind]:model}
 
 
 class Mitra(Predictor):
@@ -109,3 +113,26 @@ class Mitra(Predictor):
         if self.cat:
             return scores[:,:self.classes].softmax(-1)
         return lo+(hi-lo)*(bins[scores.argmax(-1)]+(bins[1]-bins[0])/2)
+
+
+@lru_cache(None)
+def orion(seed):
+    from orion_msp import OrionMSPClassifier
+
+    class FrozenOrion(OrionMSPClassifier):
+        def _load_model(self):
+            # Keep frozen parameters only. fit rebuilds all table transforms.
+            if not hasattr(self,'model_'):
+                super()._load_model()
+
+        def predict_proba(self,x):
+            # Use identical sparse attention draws on the query and clipped rows.
+            with torch.random.fork_rng(devices=[]):
+                torch.random.default_generator.manual_seed(self.random_state)
+                p = super().predict_proba(x)
+            if not np.isfinite(p).all() or (p<0).any() or not np.allclose(p.sum(1),1,atol=1e-5):
+                raise ValueError('Invalid Orion probabilities')
+            return ordered_probabilities(p,self.classes_,len(self.classes_))
+
+    return FrozenOrion(n_estimators=1,device='cpu',random_state=seed,use_amp=False,
+                       model_path=verified('orion10.ckpt'),allow_auto_download=False)

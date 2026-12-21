@@ -5,7 +5,7 @@ import pandas as pd
 from scipy.stats import rankdata
 from core import KEY
 from difficulty_publish import frozen
-from seed_run import SEEDS, KINDS
+from seed_run import SEEDS, KINDS, CLASS_ONLY
 
 JOIN = KEY+['track','model']
 COLS = ['seed_'+str(seed) for seed in SEEDS]
@@ -21,7 +21,7 @@ def publish():
     base = base.rename(columns={'ood':'seed_42'})
     repeated = pd.concat([pd.read_csv(f'runs/seed-{kind}-{problem}.csv')
                           for kind in KINDS for problem in FIXED
-                          if not (problem=='regression' and kind.startswith('icl'))])
+                          if not (problem=='regression' and kind in CLASS_ONLY)])
     runs = repeated.pivot(index=JOIN+['n_test'],columns='seed',values='ood').add_prefix('seed_')
     panel = base.merge(runs.reset_index(),on=JOIN+['n_test'],how='outer',validate='one_to_one')
     fixed = np.array([m in FIXED[p] for p,m in zip(panel.problem,panel.model)])

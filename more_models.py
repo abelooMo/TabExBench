@@ -26,6 +26,9 @@ import difficulty
 from geometry_run import score_task
 from core import KEY
 
+BOTH = ('base','pfn','dpt','kumo','mitra','kumo_medium','dpt12')
+CLASS_ONLY = ('icl1','icl11','orion')
+
 
 class ResidualForest:
     seed = 42
@@ -81,11 +84,18 @@ def checkpoint(name):
 class TabDPT:
     seed = 42
 
-    def __init__(self,cat):
+    def __init__(self,cat,version):
         from tabdpt import TabDPTRegressor, TabDPTClassifier
+        from recent_fm import verified
+        from importlib.metadata import version as package_version
+        required = {'1.2':'1.2.0','1.3':'1.3.2'}[version]
+        if package_version('tabdpt')!=required:
+            raise RuntimeError(f'TabDPT-{version} requires tabdpt=={required}. See README for PYTHONPATH.')
+        path = (checkpoint('tabdpt1_3.safetensors') if version=='1.3'
+                else str(verified('tabdpt1_2.safetensors').resolve()))
         model = TabDPTClassifier if cat else TabDPTRegressor
         self.model = model(device='cpu',compile=False,use_flash=False,verbose=False,
-                           model_weight_path=checkpoint('tabdpt1_3.safetensors'))
+                           model_weight_path=path)
 
     def fit(self,x,y):
         self.model.fit(x.copy(),y.copy())
@@ -99,19 +109,23 @@ class TabDPT:
 
 
 @lru_cache(None)
-def dpt_model(cat):
-    return TabDPT(cat)
+def dpt_model(cat,version):
+    return TabDPT(cat,version)
 
 
 def foundation(kind,cat,seed=42):
     import torch
     torch.set_num_threads(2)
     opts = dict(device='cpu',n_estimators=1,random_state=seed)
-    if kind in ('kumo','mitra'):
+    if kind=='orion':
+        from recent_fm import orion
+        return {'Orion-MSP v1.0':orion(seed)}
+    if kind in ('kumo','kumo_medium','mitra'):
         from recent_fm import models
         return models(kind,cat,seed)
-    if kind=='dpt':
-        return {'TabDPT-1.3':dpt_model(cat)}
+    if kind in ('dpt','dpt12'):
+        version = '1.3' if kind=='dpt' else '1.2'
+        return {'TabDPT-'+version:dpt_model(cat,version)}
     if kind=='pfn':
         from tabpfn import TabPFNClassifier,TabPFNRegressor
         model = TabPFNClassifier if cat else TabPFNRegressor
@@ -174,9 +188,9 @@ def run(problem,kind):
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('kind',choices=['kumo','mitra','dpt','pfn','icl1','icl11','base'])
+    parser.add_argument('kind',choices=BOTH+CLASS_ONLY)
     parser.add_argument('problem',choices=['classification','regression'])
     args = parser.parse_args()
-    if args.kind.startswith('icl') and args.problem!='classification':
-        parser.error('TabICL v1 checkpoints are classification only')
+    if args.kind in CLASS_ONLY and args.problem!='classification':
+        parser.error('Orion-MSP and TabICL v1 checkpoints are classification only')
     run(args.problem,args.kind)

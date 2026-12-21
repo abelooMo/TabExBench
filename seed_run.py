@@ -10,7 +10,8 @@ import more_models as more
 from core import KEY
 
 SEEDS = (42, 17, 2025)
-KINDS = ('base','trees','tabpfn','pfn','tabicl','icl1','icl11','dpt','kumo')
+CLASS_ONLY = more.CLASS_ONLY
+KINDS = ('trees','tabpfn','tabicl')+tuple(k for k in more.BOTH if k!='mitra')+CLASS_ONLY
 
 
 def seeded(problem,kind,n,seed):
@@ -34,7 +35,7 @@ def seeded(problem,kind,n,seed):
         models = (difficulty.models(problem,kind,seed) if kind in ('tabpfn','tabicl')
                   else more.foundation(kind,cat,seed))
         for label,model in models.items():
-            if kind=='dpt':
+            if kind in ('dpt','dpt12'):
                 model.seed = seed
             yield label,model
 
@@ -79,5 +80,5 @@ if __name__=='__main__':
     kind = parser.parse_args().kind
     Path('runs').mkdir(exist_ok=True)
     run(kind,'classification')
-    if not kind.startswith('icl'):
+    if kind not in CLASS_ONLY:
         run(kind,'regression')

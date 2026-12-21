@@ -497,13 +497,18 @@ class Protocol(unittest.TestCase):
             natural = rows[rows.track=='natural']
             keys = KEY+['track','n_train','n_test']
             reference = set(rows[rows.model=='TabDPT-1.3'][keys].itertuples(index=False,name=None))
-            for label in ('Kumo Tabular Small','Mitra-v2 ICL'):
+            labels = ['Kumo Tabular Small','Mitra-v2 ICL','Kumo Tabular Medium','TabDPT-1.2']
+            if cat:
+                labels.append('Orion-MSP v1.0')
+            else:
+                self.assertNotIn('Orion-MSP v1.0',set(rows.model))
+            for label in labels:
                 added = rows[rows.model==label]
                 self.assertTrue(added.foundation.all())
                 self.assertEqual(set(added[keys].itertuples(index=False,name=None)),reference)
             self.assertEqual(natural.groupby(KEY).ngroups,188 if cat else 583)
             self.assertTrue(natural.groupby(KEY).model.nunique().eq(
-                natural.groupby(KEY).n_rows.first().le(600).map({True:15,False:11})).all())
+                natural.groupby(KEY).n_rows.first().le(600).map({True:18 if cat else 17,False:11})).all())
             for bands in [('near','middle','far'),('mild','moderate','hard','extreme','undefined')]:
                 counts = sum(rows['n_'+k] for k in bands)
                 np.testing.assert_array_equal(counts,rows.n_test)
@@ -512,7 +517,7 @@ class Protocol(unittest.TestCase):
                 np.testing.assert_allclose((err/counts)**(1/power),rows.ood,rtol=1e-6,atol=1e-7)
         data = json.loads(Path('index.html').read_text().split('const data=')[1].split(';')[0])
         for scope,panels in data.items():
-            n = {'small':26,'full':20}.get(scope,23)
+            n = {'small':28,'full':20}.get(scope,26)
             for group in panels.values():
                 entries = group['extended']
                 self.assertEqual(len(set(r['model'] for r in entries)),n)
