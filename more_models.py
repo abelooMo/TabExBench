@@ -28,9 +28,11 @@ from core import KEY
 
 
 class ResidualForest:
+    seed = 42
+
     def fit(self,x,y):
         self.trend = make_pipeline(StandardScaler(),Ridge()).fit(x,y)
-        self.residual = ExtraTreesRegressor(n_estimators=50,random_state=42).fit(x,y-self.trend.predict(x))
+        self.residual = ExtraTreesRegressor(n_estimators=50,random_state=self.seed).fit(x,y-self.trend.predict(x))
         return self
 
     def predict(self,x):
@@ -77,6 +79,8 @@ def checkpoint(name):
 
 
 class TabDPT:
+    seed = 42
+
     def __init__(self,cat):
         from tabdpt import TabDPTRegressor, TabDPTClassifier
         model = TabDPTClassifier if cat else TabDPTRegressor
@@ -88,10 +92,10 @@ class TabDPT:
         return self
 
     def predict(self,x):
-        return self.model.predict(x,n_ensembles=1,seed=42).reshape(-1)
+        return self.model.predict(x,n_ensembles=1,seed=self.seed).reshape(-1)
 
     def predict_proba(self,x):
-        return self.model.predict_proba(x,seed=42)
+        return self.model.predict_proba(x,seed=self.seed)
 
 
 @lru_cache(None)
@@ -99,10 +103,10 @@ def dpt_model(cat):
     return TabDPT(cat)
 
 
-def foundation(kind,cat):
+def foundation(kind,cat,seed=42):
     import torch
     torch.set_num_threads(2)
-    opts = dict(device='cpu',n_estimators=1,random_state=42)
+    opts = dict(device='cpu',n_estimators=1,random_state=seed)
     if kind=='dpt':
         return {'TabDPT-1.3':dpt_model(cat)}
     if kind=='pfn':

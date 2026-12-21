@@ -54,13 +54,13 @@ def tasks(saved,problem,limit):
                     yield key,x,y,tr,te,x[:,:2]
 
 
-def models(problem,kind):
+def models(problem,kind,seed=42):
     categorical = problem=='classification'
     if kind=='base':
         return cls.models() if categorical else bench.models()
     import torch
     torch.set_num_threads(2)
-    opts = dict(device='cpu',n_estimators=1,random_state=42)
+    opts = dict(device='cpu',n_estimators=1,random_state=seed)
     if kind=='tabicl':
         from tabicl import TabICLClassifier, TabICLRegressor
         model = TabICLClassifier if categorical else TabICLRegressor

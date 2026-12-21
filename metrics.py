@@ -147,6 +147,10 @@ def main():
 
     extra = pd.read_csv('extra_scores.csv')
     additions = {key:part for key,part in extra.groupby(['problem','family'])}
+    from seed_stats import compare, COLS
+    repeats = {key:part[join+COLS] for key,part in
+               pd.read_csv('seed_scores.csv').groupby(['problem','family'])}
+    inference = []
     extended_summary = []
 
     def extend(board, rows, family, fields):
@@ -162,6 +166,12 @@ def main():
             raise ValueError('Incomplete extended panel')
         combined['rank'] = groups.ood.rank()
         board['extended'] = leaderboard(combined,fields)['rows']
+        panel = combined[join+['ood']].merge(repeats[problem,family],on=join,how='left',
+                                             validate='one_to_one')
+        np.testing.assert_allclose(panel.ood,panel.seed_42,rtol=1e-6,atol=1e-8)
+        reference = 'Ridge' if problem=='regression' else 'Logistic'
+        board['stats'] = compare(panel,reference)
+        board['original_stats'] = compare(panel[panel.model.isin(rows.model.unique())],reference)
 
     def graded_board(rows, family, metrics=CORE):
         problem = 'regression' if metrics==CORE else 'classification'
@@ -293,10 +303,15 @@ def main():
     pd.DataFrame(records).to_csv('geometry_summary.csv',index=False,float_format='%.10g')
     for scope, panels in data.items():
         for selection, board in panels.items():
+            for roster,field in [('extended','stats'),('original','original_stats')]:
+                inference.extend(dict(scope=scope,selection=selection,roster=roster,
+                                      datasets=board['datasets'],tasks=board['tasks'],**r)
+                                 for r in board[field])
             for row in board['extended']:
                 extended_summary.append(dict(scope=scope,selection=selection,datasets=board['datasets'],
                     tasks=board['tasks'],model=row['model'],**{k:v[0] for k,v in row.items() if k!='model'}))
     pd.DataFrame(extended_summary).to_csv('extended_summary.csv',index=False,float_format='%.10g')
+    pd.DataFrame(inference).to_csv('seed_summary.csv',index=False,float_format='%.12g')
     template = Path('dashboard.html').read_text()
     guide = Path('guide_template.html').read_text()
     guide = guide.replace('<!--PROTOCOL-->', text).replace('/*CARDS*/', json.dumps(cards, ensure_ascii=False))

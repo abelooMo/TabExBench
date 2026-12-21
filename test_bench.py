@@ -156,7 +156,7 @@ class Protocol(unittest.TestCase):
         html = Path('guide.html').read_text()
         self.assertIn('href="index.html"', html)
         self.assertNotIn('const data=', html)
-        self.assertEqual(html.count('<details'), 14)
+        self.assertEqual(html.count('<details'), 15)
         self.assertEqual(html.count('class=\\"task\\"'), 164)
         audit = pd.read_csv('audit.csv')
         for scope, file in [('full', 'tasks.csv'), ('small', 'small.csv')]:
@@ -177,7 +177,7 @@ class Protocol(unittest.TestCase):
         from xml.etree import ElementTree
         article = Path('guide.html').read_text().split('<article')[1].split('</article>')[0]
         self.assertNotIn('\\', article)
-        self.assertEqual(article.count('display="block"'), 59)
+        self.assertEqual(article.count('display="block"'), 65)
         expressions = re.findall(r'<math .*?</math>', article, re.S)
         self.assertEqual(len(expressions), article.count('<math '))
         for expr in expressions:
@@ -533,3 +533,41 @@ class Protocol(unittest.TestCase):
         shifted = query.copy()
         shifted[:,0] += 2
         np.testing.assert_allclose(model.predict(shifted)-model.predict(query),2*beta[0]/scale[0])
+
+    def test_signed_rank_and_holm(self):
+        import itertools
+        from scipy.stats import rankdata
+        from seed_stats import signed_rank,holm
+        for x in ([1,-1,2,2,-4,0], [1,2,3,4,5], [0,0], [-3,0,1,1,-1]):
+            nonzero = np.array([d for d in x if d])
+            ranks = rankdata(abs(nonzero))
+            states = itertools.product([-1,1],repeat=len(ranks))
+            threshold = abs(np.sign(nonzero) @ ranks)
+            exact = np.mean([abs(np.dot(signs,ranks))>=threshold for signs in states])
+            self.assertAlmostEqual(exact,signed_rank(x))
+        np.testing.assert_allclose(holm([.04,.001,.02,.8]),[.08,.004,.06,.8])
+
+    def test_repeated_panels(self):
+        from seed_stats import JOIN,COLS,FIXED
+        df = pd.read_csv('seed_scores.csv')
+        self.assertFalse(df.duplicated(JOIN).any())
+        self.assertEqual(len(df[JOIN[:5]].drop_duplicates()),771)
+        self.assertTrue(np.isfinite(df[COLS]).all().all())
+        for problem,fixed in FIXED.items():
+            part = df[df.problem==problem]
+            self.assertEqual(set(part.loc[part.fixed,'model']),fixed)
+            self.assertTrue(part.loc[part.fixed,COLS].nunique(axis=1).eq(1).all())
+        summary = pd.read_csv('seed_summary.csv')
+        for (scope,selection,roster),group in summary.groupby(['scope','selection','roster']):
+            n = group.datasets.iloc[0]
+            test = group[group.model!=group.reference]
+            self.assertTrue((test.wins+test.ties+test.losses).eq(n).all())
+            np.testing.assert_allclose(group[COLS].mean(axis=1),group.mean_ood,rtol=1e-9)
+            np.testing.assert_allclose(group[COLS].std(axis=1),group.seed_sd,atol=1e-7)
+            ref = group[group.model==group.reference].mean_ood.item()
+            np.testing.assert_allclose(test.mean_ood-ref,test.delta,atol=1e-7)
+            if n==1:
+                self.assertTrue(test[['p','adjusted','low','high']].isna().all().all())
+            else:
+                self.assertTrue(test.adjusted.between(0,1).all())
+                self.assertTrue((test.adjusted>=test.p).all())

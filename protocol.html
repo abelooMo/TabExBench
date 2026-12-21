@@ -2,7 +2,7 @@
 <h2>评测流程与任务审计</h2>
 <p>TabExBench 比较模型在训练时未覆盖的输入区域中的预测表现。每张表的每一行是一条样本，输入列是模型可用的信息，目标列是要预测的结果。回归预测数值，分类预测各类别的概率。一个任务指定一张表、一个目标和一次训练集与测试集的划分。训练集用于拟合模型，测试集用于检验预测。</p>
 <p><strong>先选任务，再读分数。</strong>榜单每一行代表一个模型。IID 衡量随机切分下的表现，OOD 衡量留出指定输入区域后的表现。两列都越低越好。回归使用归一化均方根误差，分类使用对数损失，数值不能跨两类问题直接比较。↑ 表示越大越好，↓ 表示越小越好。百分数列在汇总后乘以 100 显示。</p>
-<p><a href="#models">参评模型</a>　<a href="#trend">Trend+Trees</a>　<a href="#geometry">双变量越界与凸包</a>　<a href="#difficulty">外推难度</a>　<a href="#core">核心任务筛选</a>　<a href="#metrics">回归指标</a>　<a href="#classification">分类指标</a>　<a href="#aggregate">平均与置信区间</a>　<a href="#composition">组合外推</a></p>
+<p><a href="#seeds">多种子与显著性</a>　<a href="#models">参评模型</a>　<a href="#trend">Trend+Trees</a>　<a href="#geometry">双变量越界与凸包</a>　<a href="#difficulty">外推难度</a>　<a href="#core">核心任务筛选</a>　<a href="#metrics">回归指标</a>　<a href="#classification">分类指标</a>　<a href="#aggregate">平均与置信区间</a>　<a href="#composition">组合外推</a></p>
 <p>第 1 至 4 节介绍单轴 · 单侧，第 7、9、12 节说明其他任务类型。符号按所在公式定义。集合中的冒号表示筛选条件，∈ 表示属于，∉ 表示不属于，∩ 表示交集。集合两侧的竖线表示元素数，数值两侧的竖线表示绝对值。点击公式编号可复制 LaTeX 源码。</p>
 <details><summary>01　数据集如何选取？哪些变量进入模型？</summary>
 <p>当前版本沿用人工选定的 50 张公开回归表。40 张来自 pydataset 0.2.0 收录的 \(R\) 数据，10 张来自 UCI。选表时考虑数值响应、可解释且有多个有序取值的输入，以及材料、工程、环境、经济等领域的覆盖。计数和葡萄酒质量评分按数值回归处理。没有按本轮模型成绩淘汰数据集，也没有对公开数据总体做随机抽样。</p>
@@ -382,10 +382,10 @@
 <tr><td>TabICLv1.1</td><td>—</td><td>是</td><td>2025-05-06</td></tr>
 <tr><td>TabICLv2</td><td>是</td><td>是</td><td>原版，2026-02-12</td></tr>
 <tr><td>TabPFN-v2</td><td>是</td><td>是</td><td>原版，默认回归权重与微调分类权重</td></tr>
-<tr><td>TabPFN-v2/wyl4o83o</td><td>是</td><td>—</td><td>另一份回归权重</td></tr>
-<tr><td>TabPFN-v2/gn2p4bpt</td><td>—</td><td>是</td><td>另一份分类权重</td></tr>
+<tr><td>TabPFN-v2 · 回归备选权重</td><td>是</td><td>—</td><td>tabpfn-v2-regressor-wyl4o83o.ckpt</td></tr>
+<tr><td>TabPFN-v2 · 分类备选权重</td><td>—</td><td>是</td><td>tabpfn-v2-classifier-gn2p4bpt.ckpt</td></tr>
 </tbody></table></div>
-<p>所有基础模型采用 CPU 单估计器或单次推理，随机种子为 42。小表按原表清洗后最多 600 行选取。分类表全部满足该规模限制。模型可能在预训练期间接触过公开表，尚未排除数据重叠。<a href="extra_weights.json">新增权重与校验值</a></p>
+<p>备选权重文件名中的 wyl4o83o 与 gn2p4bpt 是权重标识。结果文件仍用 TabPFN-v2/wyl4o83o 和 TabPFN-v2/gn2p4bpt 识别这两个配置。所有基础模型采用 CPU 单估计器或单次推理，单次榜种子为 42。小表按原表清洗后最多 600 行选取。分类表全部满足该规模限制。模型可能在预训练期间接触过公开表，尚未排除数据重叠。<a href="extra_weights.json">新增权重与校验值</a></p>
 <h4>新增回归基线</h4>
 <p>Median 预测训练目标中位数。Lasso、ElasticNet 和 BayesianRidge 是三种线性正则化方法。Huber 降低大残差的影响。LinearSVR 使用平方不敏感损失。Spline-Ridge 逐列生成三次样条，边界外线性延伸。RBF-Ridge 用 Nyström 近似径向基核。<a href="#trend">Trend+Trees</a> 先拟合岭回归，再用极端随机树拟合训练残差，预测时相加。</p>
 <h4>新增分类基线</h4>
@@ -410,7 +410,7 @@
 <p class="symbols">\(\hat g(x)\) 是输入 \(x\) 的线性趋势预测，由拟合截距 \(\hat b\) 和 \(p\) 列标准化值 \(z_j(x)\) 与系数 \(\hat\beta_j\) 的乘积之和构成。\(r_i\) 是第 \(i\) 行真实目标 \(y_i\) 减去训练输入 \(x_i\) 上的趋势预测。这里使用同一次拟合的样本内残差，未做交叉拟合。</p></div>
 </div>
 <h4>第二阶段　拟合残差函数</h4>
-<p>每棵树都使用全部训练行，输入为编码后、未经第一阶段标准化的特征，目标为残差。每个节点考虑全部输入列，为可分裂的列随机提出切分阈值，再按平方误差选取候选切分。随机种子为 42，不限制最大深度，叶节点最少 1 行，内部节点至少 2 行才可分裂。</p>
+<p>每棵树都使用全部训练行，输入为编码后、未经第一阶段标准化的特征，目标为残差。每个节点考虑全部输入列，为可分裂的列随机提出切分阈值，再按平方误差选取候选切分。单次榜随机种子为 42，不限制最大深度，叶节点最少 1 行，内部节点至少 2 行才可分裂。</p>
 <div class="eq">
 <div class="rule"><strong>选择节点的切分</strong>
 \[E(A)=\sum_{i\in A}(r_i-\bar r_A)^2,\qquad \bar r_A=\frac{1}{|A|}\sum_{i\in A}r_i,\qquad \Delta=E(A)-E(A_L)-E(A_R)\]
@@ -429,5 +429,38 @@
 <p class="symbols">\(x\) 为起始输入，\(e_j\) 为仅第 \(j\) 个分量等于 1 的单位向量，\(t\) 为该列在原始单位下的有符号位移。若两端的第 \(j\) 列均严格位于训练范围的同一侧之外，各树的叶节点保持不变。此时模型 \(\hat f\) 的预测变化只由岭回归系数 \(\hat\beta_j\) 和训练缩放因子 \(s_j\) 决定。</p></div>
 </div>
 <p>组合外推和二维凸包外推中，两轴仍可处在各自训练范围内，移动时可能跨越树的切分阈值。因此，最后一式的固定斜率结论不能直接推广到这两类任务。实现见 <a href="more_models.py">more_models.py 中的 ResidualForest</a>。此处使用 50 棵树，独立的 ExtraTrees 基线使用 100 棵。</p>
+</details>
+<details id="seeds"><summary>15　多种子 · 显著性</summary>
+<p>“单次评测 · 42”保留原有结果。“多种子 · 显著性”只比较总体 OOD，回归用归一化均方根误差，分类用对数损失。固定任务、外推训练与测试行、匹配子集、审计结论和预训练权重。复用原种子 42 的分数，以 17 和 2025 重跑带随机参数的模型。改变拟合或推理种子，不重新预训练基础模型。确定性配置沿用同一分数。相同结果也可能来自模型在当前配置下未使用随机性。</p>
+<h4>OOD 均值、种子标准差、种子 42、种子 17、种子 2025</h4>
+<div class="eq">
+<div class="rule"><strong>每个种子先在表内平均，再跨表等权平均</strong>
+\[A_{m,d,s}=\frac{1}{|T_d|}\sum_{t\in T_d}e_{m,t,s},\qquad B_{m,s}=\frac{1}{D}\sum_{d=1}^{D}A_{m,d,s}\]
+<p class="symbols">\(m\) 为模型，\(d\) 为数据表，\(s\) 为种子。\(T_d\) 是该表在当前筛选下的任务集合，\(|T_d|\) 为任务数。\(e_{m,t,s}\) 是模型在任务 \(t\) 上的 OOD 误差。\(A_{m,d,s}\) 为表内均值，\(D\) 为有效表数。\(B_{m,s}\) 对应三个种子列中的一列。</p></div>
+<div class="rule"><strong>计算跨种子均值与样本标准差</strong>
+\[\bar B_m=\frac{1}{S}\sum_{s\in J}B_{m,s},\qquad u_m=\sqrt{\frac{1}{S-1}\sum_{s\in J}(B_{m,s}-\bar B_m)^2}\]
+<p class="symbols">\(J=\{42,17,2025\}\) 为种子集合，\(S=3\) 为种子数。模型 \(m\) 的种子分数 \(B_{m,s}\) 的均值 \(\bar B_m\) 对应 OOD 均值。\(u_m\) 为种子标准差，衡量整个榜单分数的波动。仅三个种子时该估计较粗，不能用它衡量跨表不确定性。</p></div>
+</div>
+<h4>配对差值、95% 配对区间、胜 / 平 / 负</h4>
+<div class="eq">
+<div class="rule"><strong>同表、同种子比较模型与参照</strong>
+\[\delta_{m,d}=\frac{1}{S}\sum_{s\in J}(A_{m,d,s}-A_{b,d,s}),\qquad \Delta_m=\frac{1}{D}\sum_{d=1}^{D}\delta_{m,d}\]
+<p class="symbols">\(m\) 为当前模型，\(b\) 为参照模型，回归取 Ridge，分类取 Logistic。\(A\) 为对应模型在表 \(d\)、种子 \(s\) 下的任务均值。对集合 \(J\) 中的 \(S\) 个种子平均得到表级差值 \(\delta_{m,d}\)，再对 \(D\) 张表平均得到榜单配对差值 \(\Delta_m\)。负值表示当前模型平均误差较低。</p></div>
+</div>
+<p>将表级差值保留 12 位小数后，按负、零、正分别统计胜、平、负的表数。用未舍入的表级差值按第 6 节重采样 10,000 次，取均值分布的第 2.5 和 97.5 百分位作为配对区间。区间未做多重比较校正。实验单位为表，同表的种子和任务不单独计为独立证据。</p>
+<h4>校正 p 值</h4>
+<div class="eq">
+<div class="rule"><strong>双侧 Wilcoxon 符号秩检验</strong>
+\[W^+=\sum_{d=1}^{N}r_d\,\mathbf{1}\{\delta_{m,d}>0\},\qquad W^-=\sum_{d=1}^{N}r_d-W^+\]
+<p class="symbols">删除舍入后为零的差值，将剩余 \(N\) 张表重新编号为 \(d\)。\(r_d\) 是模型 \(m\) 的表级差值绝对值 \(|\delta_{m,d}|\) 的升序名次，并列取平均名次。指示函数在差值为正时取 1。\(W^+\) 和 \(W^-\) 为正差与负差各自的秩和。</p></div>
+<div class="rule"><strong>精确双侧概率</strong>
+\[p=\min\left\{1,\ 2\Pr\left(\sum_{d=1}^{N}r_d Z_d\le\min\{W^+,W^-\}\right)\right\}\]
+<p class="symbols">在各表差值独立、分布关于零对称的原假设下，固定非零差的 \(N\) 个秩 \(r_d\)。各表的随机符号指示量 \(Z_d\) 独立且等概率取 0 或 1。取随机秩和不超过观测正负秩和中较小者的概率 \(\Pr\)，加倍后上限为 1，得到原始 \(p\) 值。差值全为零时取 1。</p></div>
+<div class="rule"><strong>Holm 多重比较校正</strong>
+\[p^{\mathrm{adj}}_{(i)}=\min\left\{1,\max_{1\le j\le i}(K-j+1)p_{(j)}\right\}\]
+<p class="symbols">\(K\) 为同一筛选面板内相对参照的比较数。\(p_{(j)}\) 是原始概率升序排列后的第 \(j\) 项。校正后的第 \(i\) 项取前 \(i\) 个加权概率的最大值并截于 1，再映射回各模型。星号表示校正值严格小于 0.05。参照自身不检验。仅一张表时不报告区间或检验。</p></div>
+</div>
+<p>检验关注配对差值的符号和秩，区间估计平均差，两者可能给出不同结论。Holm 只在当前模型范围、任务、轨道和筛选条件下校正。跨面板挑选结果仍有多重比较风险。共享样本或来源的表可能相关，少量表也会限制检验能力。未达显著不能证明两模型等效。</p>
+<p><a href="seed_scores.csv">任务级种子结果</a> 中 fixed 标记确定性复用。<a href="seed_summary.csv">多种子与配对统计</a> 包含原始及校正 p 值。</p>
 </details>
 </article>

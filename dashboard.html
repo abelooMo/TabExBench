@@ -13,6 +13,7 @@ h1 span{font-size:16px;letter-spacing:0;font-weight:500;color:#526974;margin-lef
 #count,p,small{color:#536975}
 nav{justify-content:flex-start;margin:24px 0 16px}
 select{font:inherit;color:inherit;background:white;padding:8px;border-radius:7px;border:1px solid #cbd5d9;max-width:100%}
+[hidden]{display:none!important}
 label{display:flex;align-items:center;gap:6px;margin-left:auto}
 input{accent-color:#007a65}
 a{color:#006551}
@@ -47,13 +48,15 @@ p{font-size:13px;line-height:1.8}
 <select id="roster" aria-label="参评模型"><option value="extended">扩展模型</option><option value="original">原版模型</option></select>
 <select id="track" aria-label="评测轨道"><option value="natural">Natural · 自然外推</option><option value="matched">Matched · 协变量匹配</option></select>
 <select id="support" aria-label="外推变量审计"><option value="">审计 · 全部任务</option><option value="1">至少一个模型支持</option><option value="2">两个模型一致支持</option></select>
+<select id="analysis" aria-label="统计视图"><option value="">单次评测 · 42</option><option value="seeds">多种子 · 显著性</option></select>
 <select id="grading" aria-label="距离分组"><option value="">相对距离 · 近中远</option><option value="iqr">外推难度 · 四级</option></select>
-<label><input type="checkbox" id="ci">显示 95% 置信区间</label>
+<label id="ciLabel"><input type="checkbox" id="ci">显示 95% 置信区间</label>
 </nav>
 <div id="count" style="margin-bottom:12px"></div>
 <p id="levelsNote" hidden></p>
 <section><table aria-label="模型核心指标"><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></section>
-<p>点击列名排序，再次点击反向排序。三角形表示当前排序，箭头表示指标优选方向，绿色标出各列最优值。<span id="regNote">误差均为 NRMSE，退化倍数按原始 OOD / IID RMSE 计算。外推增益为 1 − 原始误差 / 边界截断误差。</span><span id="clsNote" hidden>IID、OOD 与各距离组均为对数损失。外推增益按截断前后的对数损失计算。</span><br>
+<p id="statsNote" hidden></p>
+<p id="basicNote">点击列名排序，再次点击反向排序。三角形表示当前排序，箭头表示指标优选方向，绿色标出各列最优值。<span id="regNote">误差均为 NRMSE，退化倍数按原始 OOD / IID RMSE 计算。外推增益为 1 − 原始误差 / 边界截断误差。</span><span id="clsNote" hidden>IID、OOD 与各距离组均为对数损失。外推增益按截断前后的对数损失计算。</span><br>
 先在每张表内平均，再对数据集等权平均。列名下方标注有效表数，空分组不计入平均。仅一张有效表的指标不显示区间。置信区间由数据集级配对重采样 10,000 次得到。 <a id="method" href="guide.html#metrics">查看指标定义</a> <a id="modelsLink" href="guide.html#models">参评模型</a> <a id="levelsLink" href="guide.html#difficulty">难度分级规则</a> <a id="criteria" href="guide.html#core">核心任务筛选规则</a> <a id="comboGuide" hidden href="guide.html#composition">查看组合外推规则</a></p>
 </main>
 <script>
@@ -64,7 +67,13 @@ const columns=[
 ];
 const classColumns=[['iid','IID'],['ood','OOD'],['accuracy','准确率'],['balanced','平衡准确率'],['f1','宏 F1'],['auc','ROC AUC'],['near','近距'],['middle','中距'],['far','远距'],['gain','外推增益'],['rank','平均名次']];
 const grades=[['mild','轻度'],['moderate','中度'],['hard','高度'],['extreme','极端']];
+const statColumns=[['mean_ood','OOD 均值'],['seed_sd','种子标准差'],['seed_42','种子 42'],['seed_17','种子 17'],['seed_2025','种子 2025'],['delta','配对差值'],['adjusted','校正 p 值']];
+function modelName(name){
+ return name==='TabPFN-v2/wyl4o83o'?'TabPFN-v2 · 回归备选权重':
+        name==='TabPFN-v2/gn2p4bpt'?'TabPFN-v2 · 分类备选权重':name;
+}
 function visibleColumns(){
+ if(el('analysis').value==='seeds')return statColumns;
  const base=el('problem').value?classColumns:columns;
  return el('grading').value==='iqr'?base.flatMap(c=>c[0]==='near'?grades:['middle','far'].includes(c[0])?[]:[c]):base;
 }
@@ -76,13 +85,16 @@ function format(k,x){
  if(higher(k))return (100*x).toFixed(1)+'%';
  return x.toFixed(k==='rank'?2:3)+(k==='degradation'?'×':'');
 }
-const filters=['problem','family','suite','subset','track','roster','grading','support'];
+const filters=['problem','family','suite','subset','track','roster','analysis','grading','support'];
 function render(){
  const mode=el('problem').value;
  el('suite').hidden=el('support').hidden=el('regNote').hidden=!!mode;
  el('clsNote').hidden=!mode;
+ const stats=el('analysis').value==='seeds';
+ el('grading').hidden=el('ciLabel').hidden=el('basicNote').hidden=stats;
+ el('statsNote').hidden=true;
  const fields=visibleColumns();
- if(!fields.some(([k])=>k===key)){key='ood';direction=1}
+ if(!fields.some(([k])=>k===key)){key=stats?'mean_ood':'ood';direction=1}
  const params=new URLSearchParams({sort:key,dir:direction,ci:el('ci').checked?'1':'0'});
  for(const id of filters)params.set(id,el(id).value);
  const link='guide.html?'+params;
@@ -105,6 +117,10 @@ function render(){
    el('body').innerHTML=el('head').innerHTML='';
    return;
  }
+ if(stats){
+   renderStats(group,link);
+   return;
+ }
  if(el('grading').value==='iqr'){
    el('levelsNote').hidden=false;
    el('levelsNote').textContent='按训练四分位距分级，仅替换距离列。各级测试行次（跨任务可重复） · '+grades.map(([k,label])=>label+' '+group.counts[k]).join('　')+'　未分级 '+group.counts.undefined;
@@ -120,11 +136,26 @@ function render(){
    const attr=active?' aria-sort="'+(direction===1?'ascending':'descending')+'"':'';
    return '<th scope="col"'+attr+'><button data-key="'+k+'">'+name+(active?(direction===1?' ▲':' ▼'):(up?' ↑':' ↓'))+'</button><small>'+rows[0][k][3]+' 表</small></th>';
  }).join('');
- el('body').innerHTML=rows.map((r,i)=>'<tr><th scope="row"><b>'+(i+1)+'</b>'+r.model+'</th>'+fields.map(([k])=>{
+ el('body').innerHTML=rows.map((r,i)=>'<tr><th scope="row"><b>'+(i+1)+'</b>'+modelName(r.model)+'</th>'+fields.map(([k])=>{
    const [value,lo,hi]=r[k];
    const interval=el('ci').checked&&r[k][3]>1?'<small>['+format(k,lo)+', '+format(k,hi)+']</small>':'';
    return '<td class="'+(value!=null&&value===best[k]?'best':'')+'">'+format(k,value)+interval+'</td>';
  }).join('')+'</tr>').join('');
+}
+function renderStats(group,link){
+ const list=el('roster').value==='original'?group.original_stats:group.stats;
+ const rows=list.slice().sort((a,b)=>a[key]==null&&b[key]!=null?1:b[key]==null&&a[key]!=null?-1:direction*(a[key]-b[key])||a.model.localeCompare(b.model));
+ el('count').textContent=group.datasets+' 张表　/　'+group.tasks+' 个任务　/　'+list.length+' 个模型　/　参照 '+rows[0].reference;
+ el('head').innerHTML='<th>模型</th>'+statColumns.map(([k,title])=>'<th><button data-key="'+k+'">'+title+(k===key?(direction===1?' ▲':' ▼'):'')+'</button>'+(k==='delta'?'<small>95% 配对区间</small>':'')+'</th>').join('')+'<th>胜 / 平 / 负</th>';
+ const num=x=>x==null?'—':x.toFixed(4);
+ el('body').innerHTML=rows.map((r,i)=>'<tr><th scope="row"><b>'+(i+1)+'</b>'+modelName(r.model)+'</th>'+statColumns.map(([k])=>{
+   let value=num(r[k]);
+   if(k==='delta'&&r.low!=null)value+='<small>['+num(r.low)+', '+num(r.high)+']</small>';
+   if(k==='adjusted'&&r.adjusted!=null&&r.adjusted<.05)value=(r.adjusted<.0001?'&lt;0.0001':value)+' *';
+   return '<td>'+value+'</td>';
+ }).join('')+'<td>'+(r.delta==null?'参照':r.wins+' / '+r.ties+' / '+r.losses)+'</td></tr>').join('');
+ el('statsNote').hidden=false;
+ el('statsNote').innerHTML=(group.datasets<5?'有效表不足五张，推断能力有限。':'')+'固定外推切分，比较三个训练种子的 OOD。差值为当前模型减参照，负值表示误差更低。胜平负按表统计。* 表示本面板内 Holm 校正后双侧 p 值小于 0.05。仅一张表时不报告检验或区间。 <a href="'+link+'#seeds">查看统计方法</a>';
 }
 el('head').onclick=e=>{
  const k=e.target.dataset.key;
@@ -133,7 +164,7 @@ el('head').onclick=e=>{
  key=k;render();
 };
 el('problem').onchange=()=>{key='ood';direction=1;render()};
-for(const id of ['family','suite','subset','track','roster','grading','support','ci'])el(id).onchange=render;
+for(const id of ['family','suite','subset','track','roster','analysis','grading','support','ci'])el(id).onchange=render;
 const saved=new URLSearchParams(location.search);
 for(const id of filters){
  const value=saved.get(id);

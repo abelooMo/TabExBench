@@ -1,7 +1,7 @@
 # TabExBench
 
 How much does a tabular model gain from seeing a feature beyond its training range?
-Version 0.14 includes 583 regression and 188 classification tasks.
+Version 0.15 includes 583 regression and 188 classification tasks.
 Save [the leaderboard](index.html) and [the evaluation guide](guide.html) in the same folder. Open index.html locally and use the page tabs to switch between them.
 The offline page contains one sortable table. Select a suite and track,
 then optionally display 95% percentile intervals. Each metric averages tasks
@@ -10,6 +10,48 @@ each column the same dataset indices are resampled for all models (10,000
 draws, seed 42). The degradation column averages raw OOD/IID RMSE ratios.
 The supplementary metrics CSV also reports the median of table means.
 Arrows indicate the preferred metric direction. The default order is OOD NRMSE.
+
+## Training seeds and paired comparisons
+
+Choose 多种子 · 显著性 to see fixed-split OOD results. The default single-seed
+view remains unchanged. The alternative TabPFN-v2 checkpoint IDs wyl4o83o
+(regression) and gn2p4bpt (classification) are shown as task-specific
+alternative weights. Their CSV identifiers remain stable.
+
+For all 771 tasks, seed 42 comes from the published evaluations. Seeds 17
+and 2025 rerun training or inference with identical query sets and frozen
+weights. Deterministic methods reuse the published value (fixed=True).
+Thirteen regression MLP fits reached the existing iteration cap in the two
+new runs. Their predictions are retained. No resampling of the feature split, audit or IID controls is involved.
+All statistics refer to OOD NRMSE for regression and OOD log loss for
+classification. [Task-level seed scores](seed_scores.csv) and
+[panel-level comparisons](seed_summary.csv) use unrounded values before display.
+
+Average tasks within each table, then tables equally. Report the sample
+standard deviation of the three panel means. Average paired differences
+over seeds within table against Ridge or Logistic. Negative favors the
+candidate. The 95% paired percentile interval resamples tables 10,000 times
+with replacement (seed 42). It is a pointwise interval for the mean difference.
+
+Round differences to 12 decimal places for W/T/L and two-sided signed-rank
+tests. Discard zeros, assign midranks, and compute the exact conditional sign
+distribution by subset-sum counting on doubled ranks. All-zero differences
+give p=1. Omit tests and intervals with one table. Holm adjustment covers
+all non-reference comparisons within the selected panel and roster.
+Searching across panels is exploratory. Independent tables and symmetric
+null differences are assumptions. Shared data sources can undermine
+independence. Three seeds give limited precision for training variability.
+
+After reproducing the earlier panels, use the same CPU dependencies and
+checkpoints listed below. Regenerate the repeated results with
+
+~~~sh
+for kind in base trees tabpfn pfn tabicl icl1 icl11 dpt; do
+  python seed_run.py "$kind"
+done
+python seed_stats.py
+python metrics.py
+~~~
 
 ## Extended model roster (default)
 
