@@ -156,7 +156,7 @@ class Protocol(unittest.TestCase):
         html = Path('guide.html').read_text()
         self.assertIn('href="index.html"', html)
         self.assertNotIn('const data=', html)
-        self.assertEqual(html.count('<details'), 16)
+        self.assertEqual(html.count('<details'), 17)
         self.assertEqual(html.count('class=\\"task\\"'), 164)
         audit = pd.read_csv('audit.csv')
         for scope, file in [('full', 'tasks.csv'), ('small', 'small.csv')]:
@@ -177,7 +177,7 @@ class Protocol(unittest.TestCase):
         from xml.etree import ElementTree
         article = Path('guide.html').read_text().split('<article')[1].split('</article>')[0]
         self.assertNotIn('\\', article)
-        self.assertEqual(article.count('display="block"'), 69)
+        self.assertEqual(article.count('display="block"'), 74)
         expressions = re.findall(r'<math .*?</math>', article, re.S)
         self.assertEqual(len(expressions), article.count('<math '))
         for expr in expressions:

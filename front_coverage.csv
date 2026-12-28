@@ -1,0 +1,681 @@
+problem,dataset,family,axis,side,n_train,n_test,status
+classification,boot/urine,progress50,gravity,high,40,7,size
+classification,boot/urine,progress60,gravity,high,40,7,size
+classification,boot/urine,progress70,gravity,high,40,7,size
+classification,boot/urine,progress80,gravity,high,40,7,size
+classification,boot/urine,progress90,gravity,high,40,7,size
+classification,boot/urine,progress50,gravity,low,40,4,size
+classification,boot/urine,progress60,gravity,low,40,4,size
+classification,boot/urine,progress70,gravity,low,40,4,size
+classification,boot/urine,progress80,gravity,low,40,4,size
+classification,boot/urine,progress90,gravity,low,40,4,size
+classification,boot/urine,conditional,gravity & ph,high,40,0,size
+classification,boot/urine,conditional,gravity & ph,low,40,0,size
+classification,boot/urine,radial,gravity & ph,outer,40,18,eligible
+classification,boot/urine,explicit,gravity & ph,outer,40,18,eligible
+classification,rpart/kyphosis,progress50,Age,high,41,7,size
+classification,rpart/kyphosis,progress60,Age,high,41,7,size
+classification,rpart/kyphosis,progress70,Age,high,41,7,size
+classification,rpart/kyphosis,progress80,Age,high,41,7,size
+classification,rpart/kyphosis,progress90,Age,high,41,7,size
+classification,rpart/kyphosis,progress50,Age,low,41,8,size
+classification,rpart/kyphosis,progress60,Age,low,41,8,size
+classification,rpart/kyphosis,progress70,Age,low,41,8,size
+classification,rpart/kyphosis,progress80,Age,low,41,8,size
+classification,rpart/kyphosis,progress90,Age,low,41,8,size
+classification,rpart/kyphosis,conditional,Age & Start,high,43,3,size
+classification,rpart/kyphosis,conditional,Age & Start,low,43,0,size
+classification,rpart/kyphosis,radial,Age & Start,outer,43,18,eligible
+classification,rpart/kyphosis,explicit,Age & Start,outer,43,18,eligible
+classification,vcd/Arthritis,progress50,Age,high,44,9,size
+classification,vcd/Arthritis,progress60,Age,high,44,9,size
+classification,vcd/Arthritis,progress70,Age,high,44,9,size
+classification,vcd/Arthritis,progress80,Age,high,44,9,size
+classification,vcd/Arthritis,progress90,Age,high,44,9,size
+classification,vcd/Arthritis,progress50,Age,low,45,8,size
+classification,vcd/Arthritis,progress60,Age,low,45,8,size
+classification,vcd/Arthritis,progress70,Age,low,45,8,size
+classification,vcd/Arthritis,progress80,Age,low,45,8,size
+classification,vcd/Arthritis,progress90,Age,low,45,8,size
+classification,MASS/cats,progress50,Bwt,high,82,14,eligible
+classification,MASS/cats,progress60,Bwt,high,82,14,eligible
+classification,MASS/cats,progress70,Bwt,high,82,14,eligible
+classification,MASS/cats,progress80,Bwt,high,82,14,eligible
+classification,MASS/cats,progress90,Bwt,high,82,14,eligible
+classification,MASS/cats,progress50,Bwt,low,74,15,eligible
+classification,MASS/cats,progress60,Bwt,low,74,15,eligible
+classification,MASS/cats,progress70,Bwt,low,74,15,eligible
+classification,MASS/cats,progress80,Bwt,low,74,15,eligible
+classification,MASS/cats,progress90,Bwt,low,74,15,eligible
+classification,MASS/cats,conditional,Bwt & Hwt,high,75,32,eligible
+classification,MASS/cats,conditional,Bwt & Hwt,low,75,31,eligible
+classification,MASS/cats,radial,Bwt & Hwt,outer,75,33,eligible
+classification,MASS/cats,explicit,Bwt & Hwt,outer,75,33,eligible
+classification,datasets/iris,progress50,Sepal.Length,high,80,13,eligible
+classification,datasets/iris,progress60,Sepal.Length,high,80,13,eligible
+classification,datasets/iris,progress70,Sepal.Length,high,80,13,eligible
+classification,datasets/iris,progress80,Sepal.Length,high,80,13,eligible
+classification,datasets/iris,progress90,Sepal.Length,high,80,13,eligible
+classification,datasets/iris,progress50,Sepal.Length,low,77,11,class_support
+classification,datasets/iris,progress60,Sepal.Length,low,77,11,class_support
+classification,datasets/iris,progress70,Sepal.Length,low,77,11,class_support
+classification,datasets/iris,progress80,Sepal.Length,low,77,11,class_support
+classification,datasets/iris,progress90,Sepal.Length,low,77,11,class_support
+classification,datasets/iris,conditional,Sepal.Length & Sepal.Width,high,79,6,size
+classification,datasets/iris,conditional,Sepal.Length & Sepal.Width,low,79,9,size
+classification,datasets/iris,radial,Sepal.Length & Sepal.Width,outer,79,34,eligible
+classification,datasets/iris,explicit,Sepal.Length & Sepal.Width,outer,79,34,eligible
+classification,sklearn/wine,progress50,alcohol,high,93,17,eligible
+classification,sklearn/wine,progress60,alcohol,high,93,17,eligible
+classification,sklearn/wine,progress70,alcohol,high,93,17,eligible
+classification,sklearn/wine,progress80,alcohol,high,93,17,eligible
+classification,sklearn/wine,progress90,alcohol,high,93,17,eligible
+classification,sklearn/wine,progress50,alcohol,low,91,18,eligible
+classification,sklearn/wine,progress60,alcohol,low,91,18,eligible
+classification,sklearn/wine,progress70,alcohol,low,91,18,eligible
+classification,sklearn/wine,progress80,alcohol,low,91,18,eligible
+classification,sklearn/wine,progress90,alcohol,low,91,18,eligible
+classification,sklearn/wine,conditional,alcohol & malic_acid,high,94,5,size
+classification,sklearn/wine,conditional,alcohol & malic_acid,low,94,7,size
+classification,sklearn/wine,radial,alcohol & malic_acid,outer,94,40,eligible
+classification,sklearn/wine,explicit,alcohol & malic_acid,outer,94,40,eligible
+classification,MASS/birthwt,progress50,age,high,107,15,eligible
+classification,MASS/birthwt,progress60,age,high,107,15,eligible
+classification,MASS/birthwt,progress70,age,high,107,15,eligible
+classification,MASS/birthwt,progress80,age,high,107,15,eligible
+classification,MASS/birthwt,progress90,age,high,107,15,eligible
+classification,MASS/birthwt,progress50,age,low,95,13,eligible
+classification,MASS/birthwt,progress60,age,low,95,13,eligible
+classification,MASS/birthwt,progress70,age,low,95,13,eligible
+classification,MASS/birthwt,progress80,age,low,95,13,eligible
+classification,MASS/birthwt,progress90,age,low,95,13,eligible
+classification,MASS/birthwt,conditional,age & lwt,high,99,10,eligible
+classification,MASS/birthwt,conditional,age & lwt,low,99,23,eligible
+classification,MASS/birthwt,radial,age & lwt,outer,99,43,eligible
+classification,MASS/birthwt,explicit,age & lwt,outer,99,43,eligible
+classification,MASS/crabs,progress50,FL,high,100,20,eligible
+classification,MASS/crabs,progress60,FL,high,100,20,eligible
+classification,MASS/crabs,progress70,FL,high,100,20,eligible
+classification,MASS/crabs,progress80,FL,high,100,20,eligible
+classification,MASS/crabs,progress90,FL,high,100,20,eligible
+classification,MASS/crabs,progress50,FL,low,100,20,eligible
+classification,MASS/crabs,progress60,FL,low,100,20,eligible
+classification,MASS/crabs,progress70,FL,low,100,20,eligible
+classification,MASS/crabs,progress80,FL,low,100,20,eligible
+classification,MASS/crabs,progress90,FL,low,100,20,eligible
+classification,MASS/crabs,conditional,FL & CW,high,105,44,eligible
+classification,MASS/crabs,conditional,FL & CW,low,105,44,eligible
+classification,MASS/crabs,radial,FL & CW,outer,105,45,eligible
+classification,MASS/crabs,explicit,FL & CW,outer,105,45,eligible
+classification,MASS/Pima.tr,progress50,age,high,104,20,eligible
+classification,MASS/Pima.tr,progress60,age,high,104,20,eligible
+classification,MASS/Pima.tr,progress70,age,high,104,20,eligible
+classification,MASS/Pima.tr,progress80,age,high,104,20,eligible
+classification,MASS/Pima.tr,progress90,age,high,104,20,eligible
+classification,MASS/Pima.tr,progress50,age,low,108,0,size
+classification,MASS/Pima.tr,progress60,age,low,108,0,size
+classification,MASS/Pima.tr,progress70,age,low,108,0,size
+classification,MASS/Pima.tr,progress80,age,low,108,0,size
+classification,MASS/Pima.tr,progress90,age,low,108,0,size
+classification,MASS/Pima.tr,conditional,age & bmi,high,105,4,size
+classification,MASS/Pima.tr,conditional,age & bmi,low,105,17,eligible
+classification,MASS/Pima.tr,radial,age & bmi,outer,105,45,eligible
+classification,MASS/Pima.tr,explicit,age & bmi,outer,105,45,eligible
+classification,MASS/fgl,progress50,RI,high,108,22,class_support
+classification,MASS/fgl,progress60,RI,high,108,22,class_support
+classification,MASS/fgl,progress70,RI,high,108,22,class_support
+classification,MASS/fgl,progress80,RI,high,108,22,class_support
+classification,MASS/fgl,progress90,RI,high,108,22,class_support
+classification,MASS/fgl,progress50,RI,low,108,22,eligible
+classification,MASS/fgl,progress60,RI,low,108,22,eligible
+classification,MASS/fgl,progress70,RI,low,108,22,eligible
+classification,MASS/fgl,progress80,RI,low,108,22,eligible
+classification,MASS/fgl,progress90,RI,low,108,22,eligible
+classification,MASS/fgl,conditional,RI & Na,high,113,16,eligible
+classification,MASS/fgl,conditional,RI & Na,low,113,48,eligible
+classification,MASS/fgl,radial,RI & Na,outer,113,48,class_support
+classification,MASS/fgl,explicit,RI & Na,outer,113,48,class_support
+classification,datasets/infert,progress50,age,high,135,18,eligible
+classification,datasets/infert,progress60,age,high,135,18,eligible
+classification,datasets/infert,progress70,age,high,135,18,eligible
+classification,datasets/infert,progress80,age,high,135,18,eligible
+classification,datasets/infert,progress90,age,high,135,18,eligible
+classification,datasets/infert,progress50,age,low,134,15,eligible
+classification,datasets/infert,progress60,age,low,134,15,eligible
+classification,datasets/infert,progress70,age,low,134,15,eligible
+classification,datasets/infert,progress80,age,low,134,15,eligible
+classification,datasets/infert,progress90,age,low,134,15,eligible
+classification,datasets/infert,conditional,age & parity,high,130,20,eligible
+classification,datasets/infert,conditional,age & parity,low,132,9,size
+classification,datasets/infert,radial,age & parity,outer,130,56,eligible
+classification,datasets/infert,explicit,age & parity,outer,130,56,eligible
+classification,sklearn/breast_cancer,progress50,mean_radius,high,285,56,eligible
+classification,sklearn/breast_cancer,progress60,mean_radius,high,285,56,eligible
+classification,sklearn/breast_cancer,progress70,mean_radius,high,285,56,eligible
+classification,sklearn/breast_cancer,progress80,mean_radius,high,285,56,eligible
+classification,sklearn/breast_cancer,progress90,mean_radius,high,285,56,eligible
+classification,sklearn/breast_cancer,progress50,mean_radius,low,285,55,eligible
+classification,sklearn/breast_cancer,progress60,mean_radius,low,285,55,eligible
+classification,sklearn/breast_cancer,progress70,mean_radius,low,285,55,eligible
+classification,sklearn/breast_cancer,progress80,mean_radius,low,285,55,eligible
+classification,sklearn/breast_cancer,progress90,mean_radius,low,285,55,eligible
+classification,sklearn/breast_cancer,conditional,mean_radius & mean_texture,high,299,50,eligible
+classification,sklearn/breast_cancer,conditional,mean_radius & mean_texture,low,299,79,eligible
+classification,sklearn/breast_cancer,radial,mean_radius & mean_texture,outer,299,128,eligible
+classification,sklearn/breast_cancer,explicit,mean_radius & mean_texture,outer,299,128,eligible
+regression,MASS/Rubber,progress50,hard,high,17,2,size
+regression,MASS/Rubber,progress60,hard,high,17,2,size
+regression,MASS/Rubber,progress70,hard,high,17,2,size
+regression,MASS/Rubber,progress80,hard,high,17,2,size
+regression,MASS/Rubber,progress90,hard,high,17,2,size
+regression,MASS/Rubber,progress50,hard,low,16,3,size
+regression,MASS/Rubber,progress60,hard,low,16,3,size
+regression,MASS/Rubber,progress70,hard,low,16,3,size
+regression,MASS/Rubber,progress80,hard,low,16,3,size
+regression,MASS/Rubber,progress90,hard,low,16,3,size
+regression,datasets/trees,progress50,Girth,high,17,3,size
+regression,datasets/trees,progress60,Girth,high,17,3,size
+regression,datasets/trees,progress70,Girth,high,17,3,size
+regression,datasets/trees,progress80,Girth,high,17,3,size
+regression,datasets/trees,progress90,Girth,high,17,3,size
+regression,datasets/trees,progress50,Girth,low,16,3,size
+regression,datasets/trees,progress60,Girth,low,16,3,size
+regression,datasets/trees,progress70,Girth,low,16,3,size
+regression,datasets/trees,progress80,Girth,low,16,3,size
+regression,datasets/trees,progress90,Girth,low,16,3,size
+regression,boot/nuclear,progress50,cap,high,17,2,size
+regression,boot/nuclear,progress60,cap,high,17,2,size
+regression,boot/nuclear,progress70,cap,high,17,2,size
+regression,boot/nuclear,progress80,cap,high,17,2,size
+regression,boot/nuclear,progress90,cap,high,17,2,size
+regression,boot/nuclear,progress50,cap,low,17,4,size
+regression,boot/nuclear,progress60,cap,low,17,4,size
+regression,boot/nuclear,progress70,cap,low,17,4,size
+regression,boot/nuclear,progress80,cap,low,17,4,size
+regression,boot/nuclear,progress90,cap,low,17,4,size
+regression,MASS/petrol,progress50,SG,high,18,4,size
+regression,MASS/petrol,progress60,SG,high,18,4,size
+regression,MASS/petrol,progress70,SG,high,18,4,size
+regression,MASS/petrol,progress80,SG,high,18,4,size
+regression,MASS/petrol,progress90,SG,high,18,4,size
+regression,MASS/petrol,progress50,SG,low,17,3,size
+regression,MASS/petrol,progress60,SG,low,17,3,size
+regression,MASS/petrol,progress70,SG,low,17,3,size
+regression,MASS/petrol,progress80,SG,low,17,3,size
+regression,MASS/petrol,progress90,SG,low,17,3,size
+regression,MASS/hills,progress50,dist,high,23,4,size
+regression,MASS/hills,progress60,dist,high,23,4,size
+regression,MASS/hills,progress70,dist,high,23,4,size
+regression,MASS/hills,progress80,dist,high,23,4,size
+regression,MASS/hills,progress90,dist,high,23,4,size
+regression,MASS/hills,progress50,dist,low,20,2,size
+regression,MASS/hills,progress60,dist,low,20,2,size
+regression,MASS/hills,progress70,dist,low,20,2,size
+regression,MASS/hills,progress80,dist,low,20,2,size
+regression,MASS/hills,progress90,dist,low,20,2,size
+regression,MASS/hills,conditional,dist & climb,high,19,7,size
+regression,MASS/hills,conditional,dist & climb,low,19,6,size
+regression,MASS/hills,radial,dist & climb,outer,19,8,size
+regression,MASS/hills,explicit,dist & climb,outer,19,8,size
+regression,robustbase/toxicity,progress50,logKow,high,19,4,size
+regression,robustbase/toxicity,progress60,logKow,high,19,4,size
+regression,robustbase/toxicity,progress70,logKow,high,19,4,size
+regression,robustbase/toxicity,progress80,logKow,high,19,4,size
+regression,robustbase/toxicity,progress90,logKow,high,19,4,size
+regression,robustbase/toxicity,progress50,logKow,low,19,4,size
+regression,robustbase/toxicity,progress60,logKow,low,19,4,size
+regression,robustbase/toxicity,progress70,logKow,low,19,4,size
+regression,robustbase/toxicity,progress80,logKow,low,19,4,size
+regression,robustbase/toxicity,progress90,logKow,low,19,4,size
+regression,car/Highway1,progress50,ADT,high,20,4,size
+regression,car/Highway1,progress60,ADT,high,20,4,size
+regression,car/Highway1,progress70,ADT,high,20,4,size
+regression,car/Highway1,progress80,ADT,high,20,4,size
+regression,car/Highway1,progress90,ADT,high,20,4,size
+regression,car/Highway1,progress50,ADT,low,20,3,size
+regression,car/Highway1,progress60,ADT,low,20,3,size
+regression,car/Highway1,progress70,ADT,low,20,3,size
+regression,car/Highway1,progress80,ADT,low,20,3,size
+regression,car/Highway1,progress90,ADT,low,20,3,size
+regression,datasets/swiss,progress50,Agriculture,high,24,5,size
+regression,datasets/swiss,progress60,Agriculture,high,24,5,size
+regression,datasets/swiss,progress70,Agriculture,high,24,5,size
+regression,datasets/swiss,progress80,Agriculture,high,24,5,size
+regression,datasets/swiss,progress90,Agriculture,high,24,5,size
+regression,datasets/swiss,progress50,Agriculture,low,24,5,size
+regression,datasets/swiss,progress60,Agriculture,low,24,5,size
+regression,datasets/swiss,progress70,Agriculture,low,24,5,size
+regression,datasets/swiss,progress80,Agriculture,low,24,5,size
+regression,datasets/swiss,progress90,Agriculture,low,24,5,size
+regression,datasets/rock,progress50,area,high,24,5,size
+regression,datasets/rock,progress60,area,high,24,5,size
+regression,datasets/rock,progress70,area,high,24,5,size
+regression,datasets/rock,progress80,area,high,24,5,size
+regression,datasets/rock,progress90,area,high,24,5,size
+regression,datasets/rock,progress50,area,low,24,5,size
+regression,datasets/rock,progress60,area,low,24,5,size
+regression,datasets/rock,progress70,area,low,24,5,size
+regression,datasets/rock,progress80,area,low,24,5,size
+regression,datasets/rock,progress90,area,low,24,5,size
+regression,datasets/rock,conditional,area & peri,high,25,8,size
+regression,datasets/rock,conditional,area & peri,low,25,7,size
+regression,datasets/rock,radial,area & peri,outer,25,11,eligible
+regression,datasets/rock,explicit,area & peri,outer,25,11,eligible
+regression,car/Soils,progress50,pH,high,24,5,size
+regression,car/Soils,progress60,pH,high,24,5,size
+regression,car/Soils,progress70,pH,high,24,5,size
+regression,car/Soils,progress80,pH,high,24,5,size
+regression,car/Soils,progress90,pH,high,24,5,size
+regression,car/Soils,progress50,pH,low,24,5,size
+regression,car/Soils,progress60,pH,low,24,5,size
+regression,car/Soils,progress70,pH,low,24,5,size
+regression,car/Soils,progress80,pH,low,24,5,size
+regression,car/Soils,progress90,pH,low,24,5,size
+regression,car/Soils,conditional,pH & Dens,high,25,6,size
+regression,car/Soils,conditional,pH & Dens,low,25,6,size
+regression,car/Soils,radial,pH & Dens,outer,25,11,eligible
+regression,car/Soils,explicit,pH & Dens,outer,25,11,eligible
+regression,MASS/topo,progress50,x,high,26,6,size
+regression,MASS/topo,progress60,x,high,26,6,size
+regression,MASS/topo,progress70,x,high,26,6,size
+regression,MASS/topo,progress80,x,high,26,6,size
+regression,MASS/topo,progress90,x,high,26,6,size
+regression,MASS/topo,progress50,x,low,26,5,size
+regression,MASS/topo,progress60,x,low,26,5,size
+regression,MASS/topo,progress70,x,low,26,5,size
+regression,MASS/topo,progress80,x,low,26,5,size
+regression,MASS/topo,progress90,x,low,26,5,size
+regression,MASS/topo,conditional,x & y,high,27,7,size
+regression,MASS/topo,conditional,x & y,low,27,5,size
+regression,MASS/topo,radial,x & y,outer,27,12,eligible
+regression,MASS/topo,explicit,x & y,outer,27,12,eligible
+regression,MASS/whiteside,progress50,Temp,high,30,6,size
+regression,MASS/whiteside,progress60,Temp,high,30,6,size
+regression,MASS/whiteside,progress70,Temp,high,30,6,size
+regression,MASS/whiteside,progress80,Temp,high,30,6,size
+regression,MASS/whiteside,progress90,Temp,high,30,6,size
+regression,MASS/whiteside,progress50,Temp,low,29,6,size
+regression,MASS/whiteside,progress60,Temp,low,29,6,size
+regression,MASS/whiteside,progress70,Temp,low,29,6,size
+regression,MASS/whiteside,progress80,Temp,low,29,6,size
+regression,MASS/whiteside,progress90,Temp,low,29,6,size
+regression,MASS/Rabbit,progress50,Dose,high,30,0,size
+regression,MASS/Rabbit,progress60,Dose,high,30,0,size
+regression,MASS/Rabbit,progress70,Dose,high,30,0,size
+regression,MASS/Rabbit,progress80,Dose,high,30,0,size
+regression,MASS/Rabbit,progress90,Dose,high,30,0,size
+regression,MASS/Rabbit,progress50,Dose,low,30,0,size
+regression,MASS/Rabbit,progress60,Dose,low,30,0,size
+regression,MASS/Rabbit,progress70,Dose,low,30,0,size
+regression,MASS/Rabbit,progress80,Dose,low,30,0,size
+regression,MASS/Rabbit,progress90,Dose,low,30,0,size
+regression,robustbase/pulpfiber,progress50,X1,high,32,7,size
+regression,robustbase/pulpfiber,progress60,X1,high,32,7,size
+regression,robustbase/pulpfiber,progress70,X1,high,32,7,size
+regression,robustbase/pulpfiber,progress80,X1,high,32,7,size
+regression,robustbase/pulpfiber,progress90,X1,high,32,7,size
+regression,robustbase/pulpfiber,progress50,X1,low,32,7,size
+regression,robustbase/pulpfiber,progress60,X1,low,32,7,size
+regression,robustbase/pulpfiber,progress70,X1,low,32,7,size
+regression,robustbase/pulpfiber,progress80,X1,low,32,7,size
+regression,robustbase/pulpfiber,progress90,X1,low,32,7,size
+regression,robustbase/pulpfiber,conditional,X1 & X2,high,33,10,eligible
+regression,robustbase/pulpfiber,conditional,X1 & X2,low,33,12,eligible
+regression,robustbase/pulpfiber,radial,X1 & X2,outer,33,14,eligible
+regression,robustbase/pulpfiber,explicit,X1 & X2,outer,33,14,eligible
+regression,MASS/UScereal,progress50,carbo,high,34,6,size
+regression,MASS/UScereal,progress60,carbo,high,34,6,size
+regression,MASS/UScereal,progress70,carbo,high,34,6,size
+regression,MASS/UScereal,progress80,carbo,high,34,6,size
+regression,MASS/UScereal,progress90,carbo,high,34,6,size
+regression,MASS/UScereal,progress50,carbo,low,33,3,size
+regression,MASS/UScereal,progress60,carbo,low,33,3,size
+regression,MASS/UScereal,progress70,carbo,low,33,3,size
+regression,MASS/UScereal,progress80,carbo,low,33,3,size
+regression,MASS/UScereal,progress90,carbo,low,33,3,size
+regression,MASS/UScereal,conditional,carbo & sugars,high,34,2,size
+regression,MASS/UScereal,conditional,carbo & sugars,low,34,13,eligible
+regression,MASS/UScereal,radial,carbo & sugars,outer,34,15,eligible
+regression,MASS/UScereal,explicit,carbo & sugars,outer,34,15,eligible
+regression,boot/urine,progress50,urea,high,39,8,size
+regression,boot/urine,progress60,urea,high,39,8,size
+regression,boot/urine,progress70,urea,high,39,8,size
+regression,boot/urine,progress80,urea,high,39,8,size
+regression,boot/urine,progress90,urea,high,39,8,size
+regression,boot/urine,progress50,urea,low,39,8,size
+regression,boot/urine,progress60,urea,low,39,8,size
+regression,boot/urine,progress70,urea,low,39,8,size
+regression,boot/urine,progress80,urea,low,39,8,size
+regression,boot/urine,progress90,urea,low,39,8,size
+regression,boot/urine,conditional,urea & gravity,high,40,15,eligible
+regression,boot/urine,conditional,urea & gravity,low,40,16,eligible
+regression,boot/urine,radial,urea & gravity,outer,40,18,eligible
+regression,boot/urine,explicit,urea & gravity,outer,40,18,eligible
+regression,lattice/ethanol,progress50,E,high,44,9,size
+regression,lattice/ethanol,progress60,E,high,44,9,size
+regression,lattice/ethanol,progress70,E,high,44,9,size
+regression,lattice/ethanol,progress80,E,high,44,9,size
+regression,lattice/ethanol,progress90,E,high,44,9,size
+regression,lattice/ethanol,progress50,E,low,44,9,size
+regression,lattice/ethanol,progress60,E,low,44,9,size
+regression,lattice/ethanol,progress70,E,low,44,9,size
+regression,lattice/ethanol,progress80,E,low,44,9,size
+regression,lattice/ethanol,progress90,E,low,44,9,size
+regression,lattice/ethanol,conditional,E & C,high,46,0,size
+regression,lattice/ethanol,conditional,E & C,low,46,1,size
+regression,lattice/ethanol,radial,E & C,outer,46,20,eligible
+regression,lattice/ethanol,explicit,E & C,outer,46,20,eligible
+regression,MASS/Cars93,progress50,Weight,high,47,10,eligible
+regression,MASS/Cars93,progress60,Weight,high,47,10,eligible
+regression,MASS/Cars93,progress70,Weight,high,47,10,eligible
+regression,MASS/Cars93,progress80,Weight,high,47,10,eligible
+regression,MASS/Cars93,progress90,Weight,high,47,10,eligible
+regression,MASS/Cars93,progress50,Weight,low,47,10,eligible
+regression,MASS/Cars93,progress60,Weight,low,47,10,eligible
+regression,MASS/Cars93,progress70,Weight,low,47,10,eligible
+regression,MASS/Cars93,progress80,Weight,low,47,10,eligible
+regression,MASS/Cars93,progress90,Weight,low,47,10,eligible
+regression,MASS/Cars93,conditional,Weight & Horsepower,high,49,18,eligible
+regression,MASS/Cars93,conditional,Weight & Horsepower,low,49,8,size
+regression,MASS/Cars93,radial,Weight & Horsepower,outer,49,21,eligible
+regression,MASS/Cars93,explicit,Weight & Horsepower,outer,49,21,eligible
+regression,car/Prestige,progress50,income,high,51,11,eligible
+regression,car/Prestige,progress60,income,high,51,11,eligible
+regression,car/Prestige,progress70,income,high,51,11,eligible
+regression,car/Prestige,progress80,income,high,51,11,eligible
+regression,car/Prestige,progress90,income,high,51,11,eligible
+regression,car/Prestige,progress50,income,low,51,11,eligible
+regression,car/Prestige,progress60,income,low,51,11,eligible
+regression,car/Prestige,progress70,income,low,51,11,eligible
+regression,car/Prestige,progress80,income,low,51,11,eligible
+regression,car/Prestige,progress90,income,low,51,11,eligible
+regression,car/Prestige,conditional,income & education,high,54,20,eligible
+regression,car/Prestige,conditional,income & education,low,54,21,eligible
+regression,car/Prestige,radial,income & education,outer,54,23,eligible
+regression,car/Prestige,explicit,income & education,outer,54,23,eligible
+regression,datasets/airquality,progress50,Temp,high,57,10,eligible
+regression,datasets/airquality,progress60,Temp,high,57,10,eligible
+regression,datasets/airquality,progress70,Temp,high,57,10,eligible
+regression,datasets/airquality,progress80,Temp,high,57,10,eligible
+regression,datasets/airquality,progress90,Temp,high,57,10,eligible
+regression,datasets/airquality,progress50,Temp,low,57,10,eligible
+regression,datasets/airquality,progress60,Temp,low,57,10,eligible
+regression,datasets/airquality,progress70,Temp,low,57,10,eligible
+regression,datasets/airquality,progress80,Temp,low,57,10,eligible
+regression,datasets/airquality,progress90,Temp,low,57,10,eligible
+regression,datasets/airquality,conditional,Temp & Wind,high,59,13,eligible
+regression,datasets/airquality,conditional,Temp & Wind,low,59,4,size
+regression,datasets/airquality,radial,Temp & Wind,outer,59,25,eligible
+regression,datasets/airquality,explicit,Temp & Wind,outer,59,25,eligible
+regression,MASS/cats,progress50,Bwt,high,82,14,eligible
+regression,MASS/cats,progress60,Bwt,high,82,14,eligible
+regression,MASS/cats,progress70,Bwt,high,82,14,eligible
+regression,MASS/cats,progress80,Bwt,high,82,14,eligible
+regression,MASS/cats,progress90,Bwt,high,82,14,eligible
+regression,MASS/cats,progress50,Bwt,low,74,15,eligible
+regression,MASS/cats,progress60,Bwt,low,74,15,eligible
+regression,MASS/cats,progress70,Bwt,low,74,15,eligible
+regression,MASS/cats,progress80,Bwt,low,74,15,eligible
+regression,MASS/cats,progress90,Bwt,low,74,15,eligible
+regression,datasets/iris,progress50,Sepal.Length,high,80,13,eligible
+regression,datasets/iris,progress60,Sepal.Length,high,80,13,eligible
+regression,datasets/iris,progress70,Sepal.Length,high,80,13,eligible
+regression,datasets/iris,progress80,Sepal.Length,high,80,13,eligible
+regression,datasets/iris,progress90,Sepal.Length,high,80,13,eligible
+regression,datasets/iris,progress50,Sepal.Length,low,77,11,eligible
+regression,datasets/iris,progress60,Sepal.Length,low,77,11,eligible
+regression,datasets/iris,progress70,Sepal.Length,low,77,11,eligible
+regression,datasets/iris,progress80,Sepal.Length,low,77,11,eligible
+regression,datasets/iris,progress90,Sepal.Length,low,77,11,eligible
+regression,datasets/iris,conditional,Sepal.Length & Sepal.Width,high,79,6,size
+regression,datasets/iris,conditional,Sepal.Length & Sepal.Width,low,79,9,size
+regression,datasets/iris,radial,Sepal.Length & Sepal.Width,outer,79,34,eligible
+regression,datasets/iris,explicit,Sepal.Length & Sepal.Width,outer,79,34,eligible
+regression,Ecdat/Nerlove,progress50,output,high,80,16,eligible
+regression,Ecdat/Nerlove,progress60,output,high,80,16,eligible
+regression,Ecdat/Nerlove,progress70,output,high,80,16,eligible
+regression,Ecdat/Nerlove,progress80,output,high,80,16,eligible
+regression,Ecdat/Nerlove,progress90,output,high,80,16,eligible
+regression,Ecdat/Nerlove,progress50,output,low,80,16,eligible
+regression,Ecdat/Nerlove,progress60,output,low,80,16,eligible
+regression,Ecdat/Nerlove,progress70,output,low,80,16,eligible
+regression,Ecdat/Nerlove,progress80,output,low,80,16,eligible
+regression,Ecdat/Nerlove,progress90,output,low,80,16,eligible
+regression,lme4/sleepstudy,progress50,Days,high,90,18,eligible
+regression,lme4/sleepstudy,progress60,Days,high,90,18,eligible
+regression,lme4/sleepstudy,progress70,Days,high,90,18,eligible
+regression,lme4/sleepstudy,progress80,Days,high,90,18,eligible
+regression,lme4/sleepstudy,progress90,Days,high,90,18,eligible
+regression,lme4/sleepstudy,progress50,Days,low,90,18,eligible
+regression,lme4/sleepstudy,progress60,Days,low,90,18,eligible
+regression,lme4/sleepstudy,progress70,Days,low,90,18,eligible
+regression,lme4/sleepstudy,progress80,Days,low,90,18,eligible
+regression,lme4/sleepstudy,progress90,Days,low,90,18,eligible
+regression,Ecdat/Journals,progress50,pages,high,90,18,eligible
+regression,Ecdat/Journals,progress60,pages,high,90,18,eligible
+regression,Ecdat/Journals,progress70,pages,high,90,18,eligible
+regression,Ecdat/Journals,progress80,pages,high,90,18,eligible
+regression,Ecdat/Journals,progress90,pages,high,90,18,eligible
+regression,Ecdat/Journals,progress50,pages,low,90,18,eligible
+regression,Ecdat/Journals,progress60,pages,low,90,18,eligible
+regression,Ecdat/Journals,progress70,pages,low,90,18,eligible
+regression,Ecdat/Journals,progress80,pages,low,90,18,eligible
+regression,Ecdat/Journals,progress90,pages,low,90,18,eligible
+regression,datasets/attenu,progress50,dist,high,92,19,eligible
+regression,datasets/attenu,progress60,dist,high,92,19,eligible
+regression,datasets/attenu,progress70,dist,high,92,19,eligible
+regression,datasets/attenu,progress80,dist,high,92,19,eligible
+regression,datasets/attenu,progress90,dist,high,92,19,eligible
+regression,datasets/attenu,progress50,dist,low,92,19,eligible
+regression,datasets/attenu,progress60,dist,low,92,19,eligible
+regression,datasets/attenu,progress70,dist,low,92,19,eligible
+regression,datasets/attenu,progress80,dist,low,92,19,eligible
+regression,datasets/attenu,progress90,dist,low,92,19,eligible
+regression,datasets/attenu,conditional,dist & mag,high,96,27,eligible
+regression,datasets/attenu,conditional,dist & mag,low,96,39,eligible
+regression,datasets/attenu,radial,dist & mag,outer,97,40,eligible
+regression,datasets/attenu,explicit,dist & mag,outer,97,40,eligible
+regression,MASS/birthwt,progress50,age,high,107,15,eligible
+regression,MASS/birthwt,progress60,age,high,107,15,eligible
+regression,MASS/birthwt,progress70,age,high,107,15,eligible
+regression,MASS/birthwt,progress80,age,high,107,15,eligible
+regression,MASS/birthwt,progress90,age,high,107,15,eligible
+regression,MASS/birthwt,progress50,age,low,95,13,eligible
+regression,MASS/birthwt,progress60,age,low,95,13,eligible
+regression,MASS/birthwt,progress70,age,low,95,13,eligible
+regression,MASS/birthwt,progress80,age,low,95,13,eligible
+regression,MASS/birthwt,progress90,age,low,95,13,eligible
+regression,MASS/birthwt,conditional,age & lwt,high,99,10,eligible
+regression,MASS/birthwt,conditional,age & lwt,low,99,23,eligible
+regression,MASS/birthwt,radial,age & lwt,outer,99,43,eligible
+regression,MASS/birthwt,explicit,age & lwt,outer,99,43,eligible
+regression,MASS/crabs,progress50,FL,high,100,20,eligible
+regression,MASS/crabs,progress60,FL,high,100,20,eligible
+regression,MASS/crabs,progress70,FL,high,100,20,eligible
+regression,MASS/crabs,progress80,FL,high,100,20,eligible
+regression,MASS/crabs,progress90,FL,high,100,20,eligible
+regression,MASS/crabs,progress50,FL,low,100,20,eligible
+regression,MASS/crabs,progress60,FL,low,100,20,eligible
+regression,MASS/crabs,progress70,FL,low,100,20,eligible
+regression,MASS/crabs,progress80,FL,low,100,20,eligible
+regression,MASS/crabs,progress90,FL,low,100,20,eligible
+regression,MASS/crabs,conditional,FL & CW,high,105,44,eligible
+regression,MASS/crabs,conditional,FL & CW,low,105,44,eligible
+regression,MASS/crabs,radial,FL & CW,outer,105,45,eligible
+regression,MASS/crabs,explicit,FL & CW,outer,105,45,eligible
+regression,plm/Grunfeld,progress50,value,high,100,20,eligible
+regression,plm/Grunfeld,progress60,value,high,100,20,eligible
+regression,plm/Grunfeld,progress70,value,high,100,20,eligible
+regression,plm/Grunfeld,progress80,value,high,100,20,eligible
+regression,plm/Grunfeld,progress90,value,high,100,20,eligible
+regression,plm/Grunfeld,progress50,value,low,100,20,eligible
+regression,plm/Grunfeld,progress60,value,low,100,20,eligible
+regression,plm/Grunfeld,progress70,value,low,100,20,eligible
+regression,plm/Grunfeld,progress80,value,low,100,20,eligible
+regression,plm/Grunfeld,progress90,value,low,100,20,eligible
+regression,MASS/cpus,progress50,syct,high,106,20,eligible
+regression,MASS/cpus,progress60,syct,high,106,20,eligible
+regression,MASS/cpus,progress70,syct,high,106,20,eligible
+regression,MASS/cpus,progress80,syct,high,106,20,eligible
+regression,MASS/cpus,progress90,syct,high,106,20,eligible
+regression,MASS/cpus,progress50,syct,low,107,18,eligible
+regression,MASS/cpus,progress60,syct,low,107,18,eligible
+regression,MASS/cpus,progress70,syct,low,107,18,eligible
+regression,MASS/cpus,progress80,syct,low,107,18,eligible
+regression,MASS/cpus,progress90,syct,low,107,18,eligible
+regression,MASS/cpus,conditional,syct & mmax,high,110,10,eligible
+regression,MASS/cpus,conditional,syct & mmax,low,110,45,eligible
+regression,MASS/cpus,radial,syct & mmax,outer,110,47,eligible
+regression,MASS/cpus,explicit,syct & mmax,outer,110,47,eligible
+regression,MASS/fgl,progress50,Na,high,108,22,eligible
+regression,MASS/fgl,progress60,Na,high,108,22,eligible
+regression,MASS/fgl,progress70,Na,high,108,22,eligible
+regression,MASS/fgl,progress80,Na,high,108,22,eligible
+regression,MASS/fgl,progress90,Na,high,108,22,eligible
+regression,MASS/fgl,progress50,Na,low,108,22,eligible
+regression,MASS/fgl,progress60,Na,low,108,22,eligible
+regression,MASS/fgl,progress70,Na,low,108,22,eligible
+regression,MASS/fgl,progress80,Na,low,108,22,eligible
+regression,MASS/fgl,progress90,Na,low,108,22,eligible
+regression,MASS/fgl,conditional,Na & Ca,high,113,17,eligible
+regression,MASS/fgl,conditional,Na & Ca,low,113,37,eligible
+regression,MASS/fgl,radial,Na & Ca,outer,113,48,eligible
+regression,MASS/fgl,explicit,Na & Ca,outer,113,48,eligible
+regression,ggplot2/mpg,progress50,displ,high,123,17,eligible
+regression,ggplot2/mpg,progress60,displ,high,123,17,eligible
+regression,ggplot2/mpg,progress70,displ,high,123,17,eligible
+regression,ggplot2/mpg,progress80,displ,high,123,17,eligible
+regression,ggplot2/mpg,progress90,displ,high,123,17,eligible
+regression,ggplot2/mpg,progress50,displ,low,120,22,eligible
+regression,ggplot2/mpg,progress60,displ,low,120,22,eligible
+regression,ggplot2/mpg,progress70,displ,low,120,22,eligible
+regression,ggplot2/mpg,progress80,displ,low,120,22,eligible
+regression,ggplot2/mpg,progress90,displ,low,120,22,eligible
+regression,UCI/yacht_hydrodynamics,progress50,froude,high,154,22,eligible
+regression,UCI/yacht_hydrodynamics,progress60,froude,high,154,22,eligible
+regression,UCI/yacht_hydrodynamics,progress70,froude,high,154,22,eligible
+regression,UCI/yacht_hydrodynamics,progress80,froude,high,154,22,eligible
+regression,UCI/yacht_hydrodynamics,progress90,froude,high,154,22,eligible
+regression,UCI/yacht_hydrodynamics,progress50,froude,low,154,22,eligible
+regression,UCI/yacht_hydrodynamics,progress60,froude,low,154,22,eligible
+regression,UCI/yacht_hydrodynamics,progress70,froude,low,154,22,eligible
+regression,UCI/yacht_hydrodynamics,progress80,froude,low,154,22,eligible
+regression,UCI/yacht_hydrodynamics,progress90,froude,low,154,22,eligible
+regression,UCI/yacht_hydrodynamics,conditional,froude & prismatic,high,165,4,size
+regression,UCI/yacht_hydrodynamics,conditional,froude & prismatic,low,162,0,size
+regression,UCI/yacht_hydrodynamics,radial,froude & prismatic,outer,163,68,eligible
+regression,UCI/yacht_hydrodynamics,explicit,froude & prismatic,outer,163,68,eligible
+regression,Ecdat/Diamond,progress50,carat,high,155,15,eligible
+regression,Ecdat/Diamond,progress60,carat,high,155,15,eligible
+regression,Ecdat/Diamond,progress70,carat,high,155,15,eligible
+regression,Ecdat/Diamond,progress80,carat,high,155,15,eligible
+regression,Ecdat/Diamond,progress90,carat,high,155,15,eligible
+regression,Ecdat/Diamond,progress50,carat,low,155,31,eligible
+regression,Ecdat/Diamond,progress60,carat,low,155,31,eligible
+regression,Ecdat/Diamond,progress70,carat,low,155,31,eligible
+regression,Ecdat/Diamond,progress80,carat,low,155,31,eligible
+regression,Ecdat/Diamond,progress90,carat,low,155,31,eligible
+regression,Ecdat/Gasoline,progress50,lincomep,high,171,35,eligible
+regression,Ecdat/Gasoline,progress60,lincomep,high,171,35,eligible
+regression,Ecdat/Gasoline,progress70,lincomep,high,171,35,eligible
+regression,Ecdat/Gasoline,progress80,lincomep,high,171,35,eligible
+regression,Ecdat/Gasoline,progress90,lincomep,high,171,35,eligible
+regression,Ecdat/Gasoline,progress50,lincomep,low,171,35,eligible
+regression,Ecdat/Gasoline,progress60,lincomep,low,171,35,eligible
+regression,Ecdat/Gasoline,progress70,lincomep,low,171,35,eligible
+regression,Ecdat/Gasoline,progress80,lincomep,low,171,35,eligible
+regression,Ecdat/Gasoline,progress90,lincomep,low,171,35,eligible
+regression,Ecdat/Gasoline,conditional,lincomep & lrpmg,high,180,73,eligible
+regression,Ecdat/Gasoline,conditional,lincomep & lrpmg,low,180,4,size
+regression,Ecdat/Gasoline,radial,lincomep & lrpmg,outer,180,77,eligible
+regression,Ecdat/Gasoline,explicit,lincomep & lrpmg,outer,180,77,eligible
+regression,MASS/gilgais,progress50,pH00,high,188,27,eligible
+regression,MASS/gilgais,progress60,pH00,high,188,27,eligible
+regression,MASS/gilgais,progress70,pH00,high,188,27,eligible
+regression,MASS/gilgais,progress80,pH00,high,188,27,eligible
+regression,MASS/gilgais,progress90,pH00,high,188,27,eligible
+regression,MASS/gilgais,progress50,pH00,low,191,36,eligible
+regression,MASS/gilgais,progress60,pH00,low,191,36,eligible
+regression,MASS/gilgais,progress70,pH00,low,191,36,eligible
+regression,MASS/gilgais,progress80,pH00,low,191,36,eligible
+regression,MASS/gilgais,progress90,pH00,low,191,36,eligible
+regression,MASS/gilgais,conditional,pH00 & e00,high,192,10,eligible
+regression,MASS/gilgais,conditional,pH00 & e00,low,192,3,size
+regression,MASS/gilgais,radial,pH00 & e00,outer,194,80,eligible
+regression,MASS/gilgais,explicit,pH00 & e00,outer,194,80,eligible
+regression,UCI/auto_mpg,progress50,weight,high,196,40,eligible
+regression,UCI/auto_mpg,progress60,weight,high,196,40,eligible
+regression,UCI/auto_mpg,progress70,weight,high,196,40,eligible
+regression,UCI/auto_mpg,progress80,weight,high,196,40,eligible
+regression,UCI/auto_mpg,progress90,weight,high,196,40,eligible
+regression,UCI/auto_mpg,progress50,weight,low,196,39,eligible
+regression,UCI/auto_mpg,progress60,weight,low,196,39,eligible
+regression,UCI/auto_mpg,progress70,weight,low,196,39,eligible
+regression,UCI/auto_mpg,progress80,weight,low,196,39,eligible
+regression,UCI/auto_mpg,progress90,weight,low,196,39,eligible
+regression,UCI/auto_mpg,conditional,weight & horsepower,high,206,84,eligible
+regression,UCI/auto_mpg,conditional,weight & horsepower,low,206,73,eligible
+regression,UCI/auto_mpg,radial,weight & horsepower,outer,206,88,eligible
+regression,UCI/auto_mpg,explicit,weight & horsepower,outer,206,88,eligible
+regression,MASS/Sitka,progress50,Time,high,237,0,size
+regression,MASS/Sitka,progress60,Time,high,237,0,size
+regression,MASS/Sitka,progress70,Time,high,237,0,size
+regression,MASS/Sitka,progress80,Time,high,237,0,size
+regression,MASS/Sitka,progress90,Time,high,237,0,size
+regression,MASS/Sitka,progress50,Time,low,237,0,size
+regression,MASS/Sitka,progress60,Time,low,237,0,size
+regression,MASS/Sitka,progress70,Time,low,237,0,size
+regression,MASS/Sitka,progress80,Time,low,237,0,size
+regression,MASS/Sitka,progress90,Time,low,237,0,size
+regression,car/Salaries,progress50,yrs.service,high,200,38,eligible
+regression,car/Salaries,progress60,yrs.service,high,200,38,eligible
+regression,car/Salaries,progress70,yrs.service,high,200,38,eligible
+regression,car/Salaries,progress80,yrs.service,high,200,38,eligible
+regression,car/Salaries,progress90,yrs.service,high,200,38,eligible
+regression,car/Salaries,progress50,yrs.service,low,205,39,eligible
+regression,car/Salaries,progress60,yrs.service,low,205,39,eligible
+regression,car/Salaries,progress70,yrs.service,low,205,39,eligible
+regression,car/Salaries,progress80,yrs.service,low,205,39,eligible
+regression,car/Salaries,progress90,yrs.service,low,205,39,eligible
+regression,car/Salaries,conditional,yrs.service & yrs.since.phd,high,209,85,eligible
+regression,car/Salaries,conditional,yrs.service & yrs.since.phd,low,208,90,eligible
+regression,car/Salaries,radial,yrs.service & yrs.since.phd,outer,208,90,eligible
+regression,car/Salaries,explicit,yrs.service & yrs.since.phd,outer,208,90,eligible
+regression,UCI/real_estate_valuation_data_set,progress50,age,high,208,42,eligible
+regression,UCI/real_estate_valuation_data_set,progress60,age,high,208,42,eligible
+regression,UCI/real_estate_valuation_data_set,progress70,age,high,208,42,eligible
+regression,UCI/real_estate_valuation_data_set,progress80,age,high,208,42,eligible
+regression,UCI/real_estate_valuation_data_set,progress90,age,high,208,42,eligible
+regression,UCI/real_estate_valuation_data_set,progress50,age,low,209,40,eligible
+regression,UCI/real_estate_valuation_data_set,progress60,age,low,209,40,eligible
+regression,UCI/real_estate_valuation_data_set,progress70,age,low,209,40,eligible
+regression,UCI/real_estate_valuation_data_set,progress80,age,low,209,40,eligible
+regression,UCI/real_estate_valuation_data_set,progress90,age,low,209,40,eligible
+regression,UCI/real_estate_valuation_data_set,conditional,age & mrt,high,218,1,size
+regression,UCI/real_estate_valuation_data_set,conditional,age & mrt,low,218,1,size
+regression,UCI/real_estate_valuation_data_set,radial,age & mrt,outer,218,93,eligible
+regression,UCI/real_estate_valuation_data_set,explicit,age & mrt,outer,218,93,eligible
+regression,Ecdat/Housing,progress50,lotsize,high,277,54,eligible
+regression,Ecdat/Housing,progress60,lotsize,high,277,54,eligible
+regression,Ecdat/Housing,progress70,lotsize,high,277,54,eligible
+regression,Ecdat/Housing,progress80,lotsize,high,277,54,eligible
+regression,Ecdat/Housing,progress90,lotsize,high,277,54,eligible
+regression,Ecdat/Housing,progress50,lotsize,low,274,52,eligible
+regression,Ecdat/Housing,progress60,lotsize,low,274,52,eligible
+regression,Ecdat/Housing,progress70,lotsize,low,274,52,eligible
+regression,Ecdat/Housing,progress80,lotsize,low,274,52,eligible
+regression,Ecdat/Housing,progress90,lotsize,low,274,52,eligible
+regression,Ecdat/Labour,progress50,capital,high,285,57,eligible
+regression,Ecdat/Labour,progress60,capital,high,285,57,eligible
+regression,Ecdat/Labour,progress70,capital,high,285,57,eligible
+regression,Ecdat/Labour,progress80,capital,high,285,57,eligible
+regression,Ecdat/Labour,progress90,capital,high,285,57,eligible
+regression,Ecdat/Labour,progress50,capital,low,285,57,eligible
+regression,Ecdat/Labour,progress60,capital,low,285,57,eligible
+regression,Ecdat/Labour,progress70,capital,low,285,57,eligible
+regression,Ecdat/Labour,progress80,capital,low,285,57,eligible
+regression,Ecdat/Labour,progress90,capital,low,285,57,eligible
+regression,Ecdat/Labour,conditional,capital & labour,high,299,98,eligible
+regression,Ecdat/Labour,conditional,capital & labour,low,299,128,eligible
+regression,Ecdat/Labour,radial,capital & labour,outer,299,128,eligible
+regression,Ecdat/Labour,explicit,capital & labour,outer,299,128,eligible

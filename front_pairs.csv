@@ -1,0 +1,1376 @@
+problem,track,dataset,model,baseline,alternative,change,start,end
+classification,matched,MASS/birthwt,Forest,0.6892537363941073,0.8318489372348092,0.14259520084070207,progress50,progress60
+classification,matched,MASS/birthwt,Kumo Tabular Small,0.57464522,0.570509265,-0.004135954999999969,progress50,progress60
+classification,matched,MASS/birthwt,Logistic,0.5706433258313214,0.47783757078743505,-0.09280575504388633,progress50,progress60
+classification,matched,MASS/birthwt,TabPFN-3,0.5707014233333334,0.5955645216666667,0.024863098333333333,progress50,progress60
+classification,matched,MASS/birthwt,TabPFN-3 OOD,0.5605307500000001,0.5903182433333333,0.029787493333333248,progress50,progress60
+classification,matched,MASS/cats,Forest,1.44591700136653,4.320719339124163,2.8748023377576333,progress50,progress60
+classification,matched,MASS/cats,Kumo Tabular Small,0.9489532666666666,1.5137359999999997,0.5647827333333332,progress50,progress60
+classification,matched,MASS/cats,Logistic,0.3849029712995422,0.9043683782631212,0.519465406963579,progress50,progress60
+classification,matched,MASS/cats,TabPFN-3,0.96790422,1.649408,0.68150378,progress50,progress60
+classification,matched,MASS/cats,TabPFN-3 OOD,0.8246543433333334,1.5361800333333333,0.7115256899999999,progress50,progress60
+classification,matched,datasets/infert,Forest,0.6801751195080817,0.5836719013331525,-0.09650321817492921,progress50,progress60
+classification,matched,datasets/infert,Kumo Tabular Small,0.56284541,0.5498626400000001,-0.012982769999999949,progress50,progress60
+classification,matched,datasets/infert,Logistic,0.5424960774596002,0.5509354576954826,0.008439380235882393,progress50,progress60
+classification,matched,datasets/infert,TabPFN-3,0.6025172266666666,0.559944645,-0.04257258166666664,progress50,progress60
+classification,matched,datasets/infert,TabPFN-3 OOD,0.6020388566666666,0.5515393233333333,-0.05049953333333326,progress50,progress60
+classification,natural,MASS/Pima.tr,Forest,0.9164274454878688,0.5868704608976545,-0.3295569845902143,progress50,progress60
+classification,natural,MASS/Pima.tr,Kumo Tabular Small,0.7623598633333333,0.5748566766666666,-0.18750318666666665,progress50,progress60
+classification,natural,MASS/Pima.tr,Logistic,2.330139435767248,0.5228561236114623,-1.8072833121557856,progress50,progress60
+classification,natural,MASS/Pima.tr,TabPFN-3,0.94049368,0.6346992166666667,-0.30579446333333327,progress50,progress60
+classification,natural,MASS/Pima.tr,TabPFN-3 OOD,0.9014573,0.5803532333333333,-0.3211040666666667,progress50,progress60
+classification,natural,MASS/birthwt,Forest,0.6892537363941073,0.8318489372348092,0.14259520084070207,progress50,progress60
+classification,natural,MASS/birthwt,Kumo Tabular Small,0.57464522,0.570509265,-0.004135954999999969,progress50,progress60
+classification,natural,MASS/birthwt,Logistic,0.5706433258313214,0.47783757078743505,-0.09280575504388633,progress50,progress60
+classification,natural,MASS/birthwt,TabPFN-3,0.5707014233333334,0.5955645216666667,0.024863098333333333,progress50,progress60
+classification,natural,MASS/birthwt,TabPFN-3 OOD,0.5605307500000001,0.5903182433333333,0.029787493333333248,progress50,progress60
+classification,natural,MASS/cats,Forest,0.667662399865743,1.8750318356634363,1.2073694357976934,progress50,progress60
+classification,natural,MASS/cats,Kumo Tabular Small,0.6784484416666667,0.8127568033333334,0.13430836166666665,progress50,progress60
+classification,natural,MASS/cats,Logistic,0.2945287831189699,0.4406405877591028,0.14611180464013288,progress50,progress60
+classification,natural,MASS/cats,TabPFN-3,0.6052026500000001,0.747630424,0.14242777399999998,progress50,progress60
+classification,natural,MASS/cats,TabPFN-3 OOD,0.6237623116666667,0.7530242333333333,0.12926192166666667,progress50,progress60
+classification,natural,MASS/crabs,Forest,10.462902723406177,2.308535870169666,-8.154366853236512,progress50,progress60
+classification,natural,MASS/crabs,Kumo Tabular Small,1.0513823716666666,0.8721855816666667,-0.17919679,progress50,progress60
+classification,natural,MASS/crabs,Logistic,0.1588756133628422,0.1460165444241696,-0.012859068938672592,progress50,progress60
+classification,natural,MASS/crabs,TabPFN-3,0.8564991366666668,0.6448764433333334,-0.2116226933333334,progress50,progress60
+classification,natural,MASS/crabs,TabPFN-3 OOD,0.29988562,0.14068543249999999,-0.15920018750000003,progress50,progress60
+classification,natural,MASS/fgl,Forest,1.2363410596649753,2.0993566214345596,0.8630155617695843,progress50,progress60
+classification,natural,MASS/fgl,Kumo Tabular Small,1.2913312,1.5350745333333335,0.24374333333333364,progress50,progress60
+classification,natural,MASS/fgl,Logistic,2.816349058728975,3.8908568101937138,1.074507751464739,progress50,progress60
+classification,natural,MASS/fgl,TabPFN-3,1.6039714333333333,2.053047,0.4490755666666666,progress50,progress60
+classification,natural,MASS/fgl,TabPFN-3 OOD,1.5043592333333333,1.9657393,0.46138006666666675,progress50,progress60
+classification,natural,datasets/infert,Forest,0.643848857607837,0.5696286687949081,-0.07422018881292886,progress50,progress60
+classification,natural,datasets/infert,Kumo Tabular Small,0.5724904166666667,0.5566524016666666,-0.01583801500000004,progress50,progress60
+classification,natural,datasets/infert,Logistic,0.567941335163427,0.5962927336128385,0.028351398449411425,progress50,progress60
+classification,natural,datasets/infert,TabPFN-3,0.6016293733333333,0.5555202116666667,-0.046109161666666676,progress50,progress60
+classification,natural,datasets/infert,TabPFN-3 OOD,0.601320285,0.5521463566666667,-0.04917392833333334,progress50,progress60
+classification,natural,datasets/iris,Forest,0.19468898930607467,0.25380832060488184,0.05911933129880717,progress50,progress60
+classification,natural,datasets/iris,Kumo Tabular Small,0.133737302,0.16839235666666666,0.03465505466666666,progress50,progress60
+classification,natural,datasets/iris,Logistic,0.6543677305572124,0.184303053755989,-0.47006467680122344,progress50,progress60
+classification,natural,datasets/iris,TabPFN-3,0.054877083666666666,0.09373098866666667,0.038853905,progress50,progress60
+classification,natural,datasets/iris,TabPFN-3 OOD,0.023051986,0.040793057,0.017741071,progress50,progress60
+classification,natural,sklearn/breast_cancer,Forest,0.2837436939505467,0.16234407541878387,-0.12139961853176284,progress50,progress60
+classification,natural,sklearn/breast_cancer,Kumo Tabular Small,0.15647853166666667,0.07978124,-0.07669729166666667,progress50,progress60
+classification,natural,sklearn/breast_cancer,Logistic,0.024084332456841506,0.020276251264921514,-0.003808081191919994,progress50,progress60
+classification,natural,sklearn/breast_cancer,TabPFN-3,0.05155576933333333,0.013447554,-0.03810821533333333,progress50,progress60
+classification,natural,sklearn/breast_cancer,TabPFN-3 OOD,0.037684469,0.02395139883333333,-0.01373307016666667,progress50,progress60
+classification,natural,sklearn/wine,Forest,0.49215390369391976,0.3854497884839911,-0.1067041152099287,progress50,progress60
+classification,natural,sklearn/wine,Kumo Tabular Small,0.10209268500000002,0.115996244,0.013903558999999994,progress50,progress60
+classification,natural,sklearn/wine,Logistic,0.22836887043581489,0.15154168185235745,-0.07682718858345745,progress50,progress60
+classification,natural,sklearn/wine,TabPFN-3,0.13159689216666667,0.14892757486666666,0.017330682699999995,progress50,progress60
+classification,natural,sklearn/wine,TabPFN-3 OOD,0.23910795366666668,0.35237678161666663,0.11326882794999994,progress50,progress60
+regression,matched,Ecdat/Diamond,Forest,4.4951685926080875,3.805271732093237,-0.6898968605148506,progress50,progress60
+regression,matched,Ecdat/Diamond,Kumo Tabular Small,3.4467279658145826,2.4590675091564456,-0.9876604566581371,progress50,progress60
+regression,matched,Ecdat/Diamond,Ridge,1.9208219948552454,1.323208997963441,-0.5976129968918045,progress50,progress60
+regression,matched,Ecdat/Diamond,TabPFN-3,2.0778554905742963,1.2004224246499717,-0.8774330659243246,progress50,progress60
+regression,matched,Ecdat/Diamond,TabPFN-3 OOD,0.7485279946591867,0.5546319491911075,-0.19389604546807926,progress50,progress60
+regression,matched,Ecdat/Gasoline,Forest,0.37442010897210815,0.32767502071297644,-0.046745088259131706,progress50,progress60
+regression,matched,Ecdat/Gasoline,Kumo Tabular Small,0.2445066909042107,0.20412840397818155,-0.040378286926029155,progress50,progress60
+regression,matched,Ecdat/Gasoline,Ridge,0.1536099606015562,0.11402469840414406,-0.03958526219741215,progress50,progress60
+regression,matched,Ecdat/Gasoline,TabPFN-3,0.2833027739543217,0.18438600738471816,-0.09891676656960352,progress50,progress60
+regression,matched,Ecdat/Gasoline,TabPFN-3 OOD,0.2844231127661239,0.12811721310565458,-0.15630589966046934,progress50,progress60
+regression,matched,Ecdat/Housing,Forest,1.170490394187573,1.2241837194021483,0.053693325214575316,progress50,progress60
+regression,matched,Ecdat/Housing,Kumo Tabular Small,0.993287222692428,1.0305429510077393,0.037255728315311376,progress50,progress60
+regression,matched,Ecdat/Housing,Ridge,1.2805470953299136,1.0220820506897716,-0.258465044640142,progress50,progress60
+regression,matched,Ecdat/Housing,TabPFN-3,0.942260799128174,0.9733399542648576,0.031079155136683745,progress50,progress60
+regression,matched,Ecdat/Housing,TabPFN-3 OOD,1.0316023604560287,0.9186582811774371,-0.11294407927859162,progress50,progress60
+regression,matched,Ecdat/Journals,Forest,0.8098533826256831,0.582656144241014,-0.2271972383846691,progress50,progress60
+regression,matched,Ecdat/Journals,Kumo Tabular Small,0.6089714367342506,0.6395880386212999,0.03061660188704929,progress50,progress60
+regression,matched,Ecdat/Journals,Ridge,0.4302415257063113,0.38074899298577164,-0.04949253272053966,progress50,progress60
+regression,matched,Ecdat/Journals,TabPFN-3,0.4364236100658815,0.5661895725874307,0.12976596252154926,progress50,progress60
+regression,matched,Ecdat/Journals,TabPFN-3 OOD,0.44023207198256004,0.5873252240745652,0.14709315209200519,progress50,progress60
+regression,matched,Ecdat/Labour,Forest,0.6265255732323297,0.6206542796233934,-0.005871293608936352,progress50,progress60
+regression,matched,Ecdat/Labour,Kumo Tabular Small,0.8940603528593188,0.7480337051448052,-0.14602664771451376,progress50,progress60
+regression,matched,Ecdat/Labour,Ridge,0.4170353942981037,0.4372690919301996,0.020233697632095857,progress50,progress60
+regression,matched,Ecdat/Labour,TabPFN-3,0.592549093315553,0.4751930905400855,-0.11735600277546754,progress50,progress60
+regression,matched,Ecdat/Labour,TabPFN-3 OOD,0.8552819611801626,0.8658516738226948,0.010569712642532154,progress50,progress60
+regression,matched,Ecdat/Nerlove,Forest,13.40488833320411,13.144546312927817,-0.26034202027629166,progress50,progress60
+regression,matched,Ecdat/Nerlove,Kumo Tabular Small,13.097650653717837,13.064766154866048,-0.03288449885178957,progress50,progress60
+regression,matched,Ecdat/Nerlove,Ridge,2.6061717738687182,2.740178959981498,0.13400718611278004,progress50,progress60
+regression,matched,Ecdat/Nerlove,TabPFN-3,11.652222340437223,9.756636553895493,-1.8955857865417307,progress50,progress60
+regression,matched,Ecdat/Nerlove,TabPFN-3 OOD,7.734222410002483,5.922365692625598,-1.8118567173768845,progress50,progress60
+regression,matched,MASS/birthwt,Forest,1.140278965211978,1.2555943561329723,0.1153153909209943,progress50,progress60
+regression,matched,MASS/birthwt,Kumo Tabular Small,1.150593402902114,1.136149276193106,-0.014444126709008243,progress50,progress60
+regression,matched,MASS/birthwt,Ridge,1.2250508927392145,1.1205570972541716,-0.1044937954850429,progress50,progress60
+regression,matched,MASS/birthwt,TabPFN-3,1.1730484495243165,1.1489835989131207,-0.024064850611195843,progress50,progress60
+regression,matched,MASS/birthwt,TabPFN-3 OOD,1.1814510548467894,1.1450872273970014,-0.036363827449788055,progress50,progress60
+regression,matched,MASS/cats,Forest,2.302310571363272,2.0455566670157403,-0.25675390434753176,progress50,progress60
+regression,matched,MASS/cats,Kumo Tabular Small,2.2335674685628555,1.9713680511928704,-0.26219941736998537,progress50,progress60
+regression,matched,MASS/cats,Ridge,1.3763477982751218,1.187370445507066,-0.18897735276805572,progress50,progress60
+regression,matched,MASS/cats,TabPFN-3,1.9568446489746334,1.639775142290433,-0.31706950668420025,progress50,progress60
+regression,matched,MASS/cats,TabPFN-3 OOD,1.7653582758031816,1.4398721232433318,-0.3254861525598497,progress50,progress60
+regression,matched,MASS/cpus,Forest,0.040038288649517605,0.11466537471998395,0.07462708607046634,progress50,progress60
+regression,matched,MASS/cpus,Kumo Tabular Small,0.027421411781425032,0.1164578453053119,0.08903643352388688,progress50,progress60
+regression,matched,MASS/cpus,Ridge,1.463206739536015,0.7420302821312438,-0.7211764574047713,progress50,progress60
+regression,matched,MASS/cpus,TabPFN-3,0.0346215123867683,0.07766888875868157,0.04304737637191327,progress50,progress60
+regression,matched,MASS/cpus,TabPFN-3 OOD,0.04130548691639396,0.07917108272252668,0.03786559580613272,progress50,progress60
+regression,matched,MASS/gilgais,Forest,1.2448867590753712,1.0969696543395204,-0.14791710473585062,progress50,progress60
+regression,matched,MASS/gilgais,Kumo Tabular Small,1.219575107750798,1.1189803825269102,-0.1005947252238878,progress50,progress60
+regression,matched,MASS/gilgais,Ridge,1.1170431957551077,1.1711554626285239,0.05411226687341625,progress50,progress60
+regression,matched,MASS/gilgais,TabPFN-3,1.0517254498470638,1.0468780719708375,-0.004847377876226411,progress50,progress60
+regression,matched,MASS/gilgais,TabPFN-3 OOD,1.068325514072293,1.0608472750534141,-0.007478239018878785,progress50,progress60
+regression,matched,UCI/auto_mpg,Forest,1.80377033483015,1.9231514241482148,0.1193810893180649,progress50,progress60
+regression,matched,UCI/auto_mpg,Kumo Tabular Small,0.715345508230483,1.2465047045268671,0.5311591962963841,progress50,progress60
+regression,matched,UCI/auto_mpg,Ridge,1.5842660328810816,1.4177193575255578,-0.1665466753555238,progress50,progress60
+regression,matched,UCI/auto_mpg,TabPFN-3,1.2022761581075272,1.077581713488049,-0.1246944446194782,progress50,progress60
+regression,matched,UCI/auto_mpg,TabPFN-3 OOD,0.9901586077213612,0.9593342578905907,-0.030824349830770537,progress50,progress60
+regression,matched,UCI/real_estate_valuation_data_set,Forest,0.8474657218113764,0.892477471142689,0.045011749331312745,progress50,progress60
+regression,matched,UCI/real_estate_valuation_data_set,Kumo Tabular Small,0.9205885451560958,0.8554143825023323,-0.06517416265376347,progress50,progress60
+regression,matched,UCI/real_estate_valuation_data_set,Ridge,1.3708471827494009,1.1951379715658081,-0.17570921118359262,progress50,progress60
+regression,matched,UCI/real_estate_valuation_data_set,TabPFN-3,0.8953407982262627,0.9163074748266087,0.020966676600346013,progress50,progress60
+regression,matched,UCI/real_estate_valuation_data_set,TabPFN-3 OOD,0.9698971509278465,0.9882236931472639,0.018326542219417485,progress50,progress60
+regression,matched,UCI/yacht_hydrodynamics,Forest,28.352136665949402,26.779765570288518,-1.5723710956608834,progress50,progress60
+regression,matched,UCI/yacht_hydrodynamics,Kumo Tabular Small,27.71948249793462,25.442766692216658,-2.276715805717963,progress50,progress60
+regression,matched,UCI/yacht_hydrodynamics,Ridge,28.53515687487335,26.47899105179736,-2.0561658230759883,progress50,progress60
+regression,matched,UCI/yacht_hydrodynamics,TabPFN-3,24.525486145739162,21.91508111365937,-2.6104050320797922,progress50,progress60
+regression,matched,UCI/yacht_hydrodynamics,TabPFN-3 OOD,21.490062711817146,17.03131863141005,-4.458744080407098,progress50,progress60
+regression,matched,car/Salaries,Forest,1.419782165536822,1.893312959594178,0.4735307940573561,progress50,progress60
+regression,matched,car/Salaries,Kumo Tabular Small,1.4825904022118088,1.9791486810095547,0.49655827879774583,progress50,progress60
+regression,matched,car/Salaries,Ridge,1.483437229704845,1.7565655576299324,0.27312832792508734,progress50,progress60
+regression,matched,car/Salaries,TabPFN-3,1.7365809263390715,1.7620949703904913,0.025514044051419882,progress50,progress60
+regression,matched,car/Salaries,TabPFN-3 OOD,1.7624044600649302,1.7645832769646295,0.002178816899699232,progress50,progress60
+regression,matched,datasets/attenu,Forest,2.8903932290942587,2.8814556325788123,-0.008937596515445956,progress50,progress60
+regression,matched,datasets/attenu,Kumo Tabular Small,2.5791179820067454,2.6244343120446176,0.0453163300378725,progress50,progress60
+regression,matched,datasets/attenu,Ridge,8.664977564108622,6.880713910089208,-1.7842636540194143,progress50,progress60
+regression,matched,datasets/attenu,TabPFN-3,2.185300211065162,2.5829109742230187,0.3976107631578567,progress50,progress60
+regression,matched,datasets/attenu,TabPFN-3 OOD,2.0397855799893856,2.4313381602552835,0.39155258026589823,progress50,progress60
+regression,matched,datasets/iris,Forest,0.9794034121051608,0.925477016921753,-0.053926395183407805,progress50,progress60
+regression,matched,datasets/iris,Kumo Tabular Small,0.949350738743503,0.6105044248416938,-0.3388463139018092,progress50,progress60
+regression,matched,datasets/iris,Ridge,0.6193767089624983,0.2813547628080572,-0.3380219461544411,progress50,progress60
+regression,matched,datasets/iris,TabPFN-3,0.6969824804088409,0.3703934453278442,-0.32658903508099674,progress50,progress60
+regression,matched,datasets/iris,TabPFN-3 OOD,0.6661780639821152,0.2669289862239505,-0.3992490777581647,progress50,progress60
+regression,matched,lme4/sleepstudy,Forest,1.6660738659889045,1.1881185295205245,-0.4779553364683799,progress50,progress60
+regression,matched,lme4/sleepstudy,Kumo Tabular Small,1.5480950630385077,0.9837642793411477,-0.56433078369736,progress50,progress60
+regression,matched,lme4/sleepstudy,Ridge,1.1494641723404997,1.0411492933420559,-0.108314878998444,progress50,progress60
+regression,matched,lme4/sleepstudy,TabPFN-3,1.4652711922545598,0.9117587511203549,-0.553512441134205,progress50,progress60
+regression,matched,lme4/sleepstudy,TabPFN-3 OOD,1.388159776576344,0.8432184220023567,-0.5449413545739872,progress50,progress60
+regression,natural,Ecdat/Diamond,Forest,3.0297442328686297,2.4594996540020593,-0.5702445788665704,progress50,progress60
+regression,natural,Ecdat/Diamond,Kumo Tabular Small,2.334627182330491,1.632649752736227,-0.701977429594264,progress50,progress60
+regression,natural,Ecdat/Diamond,Ridge,1.478441917964303,1.1100741499425135,-0.3683677680217893,progress50,progress60
+regression,natural,Ecdat/Diamond,TabPFN-3,1.6950353071453508,1.0696862576049282,-0.6253490495404226,progress50,progress60
+regression,natural,Ecdat/Diamond,TabPFN-3 OOD,0.9804890853222441,0.7026610786373944,-0.27782800668484975,progress50,progress60
+regression,natural,Ecdat/Gasoline,Forest,2.127464446045674,1.9284413273333512,-0.19902311871232264,progress50,progress60
+regression,natural,Ecdat/Gasoline,Kumo Tabular Small,1.8579022640312215,1.19761642592505,-0.6602858381061718,progress50,progress60
+regression,natural,Ecdat/Gasoline,Ridge,1.0899109059315848,0.8667735367733878,-0.22313736915819699,progress50,progress60
+regression,natural,Ecdat/Gasoline,TabPFN-3,1.375328346748677,0.8873212746655241,-0.48800707208315286,progress50,progress60
+regression,natural,Ecdat/Gasoline,TabPFN-3 OOD,1.0318671716350043,0.8225105258987969,-0.20935664573620744,progress50,progress60
+regression,natural,Ecdat/Housing,Forest,1.2625720875488449,1.3822539252883108,0.11968183773946589,progress50,progress60
+regression,natural,Ecdat/Housing,Kumo Tabular Small,1.0941608008974346,1.1294490021442136,0.03528820124677906,progress50,progress60
+regression,natural,Ecdat/Housing,Ridge,1.2761022664709682,1.0454869925257166,-0.23061527394525178,progress50,progress60
+regression,natural,Ecdat/Housing,TabPFN-3,1.054574741678131,1.1160852095500515,0.06151046787192049,progress50,progress60
+regression,natural,Ecdat/Housing,TabPFN-3 OOD,1.1055509498745033,1.0412891577494887,-0.06426179212501465,progress50,progress60
+regression,natural,Ecdat/Journals,Forest,2.3992010198201674,2.7243241653811237,0.3251231455609563,progress50,progress60
+regression,natural,Ecdat/Journals,Kumo Tabular Small,2.764532926599266,2.7850223287455695,0.02048940214630357,progress50,progress60
+regression,natural,Ecdat/Journals,Ridge,2.153842999783502,2.1601253777133427,0.006282377929840821,progress50,progress60
+regression,natural,Ecdat/Journals,TabPFN-3,2.5425132698932367,2.6908207567369824,0.14830748684374606,progress50,progress60
+regression,natural,Ecdat/Journals,TabPFN-3 OOD,2.494606203956448,2.63423777464187,0.13963157068542234,progress50,progress60
+regression,natural,Ecdat/Labour,Forest,13.869288561427933,13.940417329384143,0.07112876795621093,progress50,progress60
+regression,natural,Ecdat/Labour,Kumo Tabular Small,11.823817797913415,12.39696839648065,0.573150598567235,progress50,progress60
+regression,natural,Ecdat/Labour,Ridge,6.358262916880666,6.296477293941498,-0.06178562293916902,progress50,progress60
+regression,natural,Ecdat/Labour,TabPFN-3,12.794218603142067,12.672835754964142,-0.12138284817792394,progress50,progress60
+regression,natural,Ecdat/Labour,TabPFN-3 OOD,12.64305702371218,13.279129254160797,0.6360722304486166,progress50,progress60
+regression,natural,Ecdat/Nerlove,Forest,14.75691899541903,14.469227726250667,-0.2876912691683633,progress50,progress60
+regression,natural,Ecdat/Nerlove,Kumo Tabular Small,14.4383459163849,14.37629440286017,-0.06205151352473105,progress50,progress60
+regression,natural,Ecdat/Nerlove,Ridge,3.947859778945354,4.183920596984447,0.23606081803909382,progress50,progress60
+regression,natural,Ecdat/Nerlove,TabPFN-3,12.946751063101534,10.86026017194134,-2.086490891160194,progress50,progress60
+regression,natural,Ecdat/Nerlove,TabPFN-3 OOD,9.020948727909262,6.873860232571657,-2.147088495337606,progress50,progress60
+regression,natural,MASS/Cars93,Forest,3.0214095322969197,3.488389978748091,0.46698044645117137,progress50,progress60
+regression,natural,MASS/Cars93,Kumo Tabular Small,2.8766614885369615,3.448355503522961,0.5716940149859993,progress50,progress60
+regression,natural,MASS/Cars93,Ridge,2.924744761775056,2.523041955851,-0.4017028059240553,progress50,progress60
+regression,natural,MASS/Cars93,TabPFN-3,2.215302107197532,2.6006100034969313,0.38530789629939943,progress50,progress60
+regression,natural,MASS/Cars93,TabPFN-3 OOD,1.5113029902019204,2.491711739089843,0.9804087488879226,progress50,progress60
+regression,natural,MASS/birthwt,Forest,1.140278965211978,1.2555943561329723,0.1153153909209943,progress50,progress60
+regression,natural,MASS/birthwt,Kumo Tabular Small,1.150593402902114,1.136149276193106,-0.014444126709008243,progress50,progress60
+regression,natural,MASS/birthwt,Ridge,1.2250508927392145,1.1205570972541716,-0.1044937954850429,progress50,progress60
+regression,natural,MASS/birthwt,TabPFN-3,1.1730484495243165,1.1489835989131207,-0.024064850611195843,progress50,progress60
+regression,natural,MASS/birthwt,TabPFN-3 OOD,1.1814510548467894,1.1450872273970014,-0.036363827449788055,progress50,progress60
+regression,natural,MASS/cats,Forest,2.302310571363272,2.0455566670157403,-0.25675390434753176,progress50,progress60
+regression,natural,MASS/cats,Kumo Tabular Small,2.2335674685628555,1.9713680511928704,-0.26219941736998537,progress50,progress60
+regression,natural,MASS/cats,Ridge,1.3763477982751218,1.187370445507066,-0.18897735276805572,progress50,progress60
+regression,natural,MASS/cats,TabPFN-3,1.9568446489746334,1.639775142290433,-0.31706950668420025,progress50,progress60
+regression,natural,MASS/cats,TabPFN-3 OOD,1.7653582758031816,1.4398721232433318,-0.3254861525598497,progress50,progress60
+regression,natural,MASS/cpus,Forest,4.815580651231236,4.460552519487846,-0.3550281317433892,progress50,progress60
+regression,natural,MASS/cpus,Kumo Tabular Small,4.098881117294892,2.6398951085106748,-1.4589860087842166,progress50,progress60
+regression,natural,MASS/cpus,Ridge,4.206610772146345,4.07927491647226,-0.12733585567408517,progress50,progress60
+regression,natural,MASS/cpus,TabPFN-3,2.544804809049567,2.3959611154183698,-0.14884369363119743,progress50,progress60
+regression,natural,MASS/cpus,TabPFN-3 OOD,1.8465395460032945,2.1039566698105006,0.25741712380720616,progress50,progress60
+regression,natural,MASS/crabs,Forest,2.7694316858772043,2.495335873690479,-0.2740958121867252,progress50,progress60
+regression,natural,MASS/crabs,Kumo Tabular Small,1.0642866651576717,0.6165590953283004,-0.4477275698293712,progress50,progress60
+regression,natural,MASS/crabs,Ridge,0.2905406038190148,0.2726133776793282,-0.01792722613968664,progress50,progress60
+regression,natural,MASS/crabs,TabPFN-3,0.8360620349266679,0.6868512607889405,-0.14921077413772726,progress50,progress60
+regression,natural,MASS/crabs,TabPFN-3 OOD,0.7335484311437203,0.24760839957429276,-0.4859400315694275,progress50,progress60
+regression,natural,MASS/fgl,Forest,0.9286848153187062,0.9772343325347481,0.04854951721604206,progress50,progress60
+regression,natural,MASS/fgl,Kumo Tabular Small,0.553339672607654,0.4854942649458054,-0.0678454076618486,progress50,progress60
+regression,natural,MASS/fgl,Ridge,0.3459993639978618,0.34871530478446255,0.0027159407866007845,progress50,progress60
+regression,natural,MASS/fgl,TabPFN-3,0.4521787927847344,0.43323187159859894,-0.018946921186135474,progress50,progress60
+regression,natural,MASS/fgl,TabPFN-3 OOD,0.38091334480748834,0.37475166288612854,-0.006161681921359796,progress50,progress60
+regression,natural,MASS/gilgais,Forest,1.2448867590753712,1.0969696543395204,-0.14791710473585062,progress50,progress60
+regression,natural,MASS/gilgais,Kumo Tabular Small,1.219575107750798,1.1189803825269102,-0.1005947252238878,progress50,progress60
+regression,natural,MASS/gilgais,Ridge,1.1170431957551077,1.1711554626285239,0.05411226687341625,progress50,progress60
+regression,natural,MASS/gilgais,TabPFN-3,1.0517254498470638,1.0468780719708375,-0.004847377876226411,progress50,progress60
+regression,natural,MASS/gilgais,TabPFN-3 OOD,1.068325514072293,1.0608472750534141,-0.007478239018878785,progress50,progress60
+regression,natural,UCI/auto_mpg,Forest,1.399769435160286,1.3114640767314258,-0.08830535842886028,progress50,progress60
+regression,natural,UCI/auto_mpg,Kumo Tabular Small,0.7494891909642594,0.7122081911652933,-0.037280999798966014,progress50,progress60
+regression,natural,UCI/auto_mpg,Ridge,1.6470419966610221,1.540756015997072,-0.10628598066395023,progress50,progress60
+regression,natural,UCI/auto_mpg,TabPFN-3,0.7083725526126655,0.6404499991294865,-0.06792255348317891,progress50,progress60
+regression,natural,UCI/auto_mpg,TabPFN-3 OOD,0.6641256567258884,0.5398853798637235,-0.1242402768621649,progress50,progress60
+regression,natural,UCI/real_estate_valuation_data_set,Forest,0.8474657218113764,0.892477471142689,0.045011749331312745,progress50,progress60
+regression,natural,UCI/real_estate_valuation_data_set,Kumo Tabular Small,0.9205885451560958,0.8554143825023323,-0.06517416265376347,progress50,progress60
+regression,natural,UCI/real_estate_valuation_data_set,Ridge,1.3708471827494009,1.1951379715658081,-0.17570921118359262,progress50,progress60
+regression,natural,UCI/real_estate_valuation_data_set,TabPFN-3,0.8953407982262627,0.9163074748266087,0.020966676600346013,progress50,progress60
+regression,natural,UCI/real_estate_valuation_data_set,TabPFN-3 OOD,0.9698971509278465,0.9882236931472639,0.018326542219417485,progress50,progress60
+regression,natural,UCI/yacht_hydrodynamics,Forest,28.352136665949402,26.779765570288518,-1.5723710956608834,progress50,progress60
+regression,natural,UCI/yacht_hydrodynamics,Kumo Tabular Small,27.71948249793462,25.442766692216658,-2.276715805717963,progress50,progress60
+regression,natural,UCI/yacht_hydrodynamics,Ridge,28.53515687487335,26.47899105179736,-2.0561658230759883,progress50,progress60
+regression,natural,UCI/yacht_hydrodynamics,TabPFN-3,24.525486145739162,21.91508111365937,-2.6104050320797922,progress50,progress60
+regression,natural,UCI/yacht_hydrodynamics,TabPFN-3 OOD,21.490062711817146,17.03131863141005,-4.458744080407098,progress50,progress60
+regression,natural,car/Prestige,Forest,1.1577215171700228,1.1553168964244493,-0.0024046207455734603,progress50,progress60
+regression,natural,car/Prestige,Kumo Tabular Small,0.9219762167819032,1.1040543123804625,0.18207809559855942,progress50,progress60
+regression,natural,car/Prestige,Ridge,2.327696162998758,2.2542553343343807,-0.07344082866437762,progress50,progress60
+regression,natural,car/Prestige,TabPFN-3,1.216132024631727,0.9351058427102624,-0.2810261819214647,progress50,progress60
+regression,natural,car/Prestige,TabPFN-3 OOD,2.4248223909321567,1.9426794502399942,-0.4821429406921626,progress50,progress60
+regression,natural,car/Salaries,Forest,1.4084227974269679,1.596534762573392,0.18811196514642436,progress50,progress60
+regression,natural,car/Salaries,Kumo Tabular Small,1.4781091968453393,1.64171839404117,0.16360919719583078,progress50,progress60
+regression,natural,car/Salaries,Ridge,1.4529764067363384,1.5701296319292806,0.11715322519294202,progress50,progress60
+regression,natural,car/Salaries,TabPFN-3,1.4987171950183613,1.492016718869968,-0.006700476148393364,progress50,progress60
+regression,natural,car/Salaries,TabPFN-3 OOD,1.5688623185893276,1.4982589804960749,-0.07060333809325248,progress50,progress60
+regression,natural,datasets/airquality,Forest,1.0767565352381663,1.2981974695234362,0.22144093428527004,progress50,progress60
+regression,natural,datasets/airquality,Kumo Tabular Small,3.1279001549218277,1.9666876118044707,-1.1612125431173572,progress50,progress60
+regression,natural,datasets/airquality,Ridge,1.7872270172971185,1.3881563684624636,-0.3990706488346547,progress50,progress60
+regression,natural,datasets/airquality,TabPFN-3,3.3326647170883796,2.373670770062529,-0.9589939470258506,progress50,progress60
+regression,natural,datasets/airquality,TabPFN-3 OOD,6.711689207371568,4.098021819422623,-2.6136673879489445,progress50,progress60
+regression,natural,datasets/attenu,Forest,2.9047062043345666,2.8891622559681553,-0.015543948366411098,progress50,progress60
+regression,natural,datasets/attenu,Kumo Tabular Small,2.5952925209133304,2.614281903614217,0.01898938270088646,progress50,progress60
+regression,natural,datasets/attenu,Ridge,10.733415179256355,8.411387510080244,-2.3220276691761117,progress50,progress60
+regression,natural,datasets/attenu,TabPFN-3,2.296084254345506,2.666943635375227,0.37085938102972105,progress50,progress60
+regression,natural,datasets/attenu,TabPFN-3 OOD,2.0835365945236526,2.5045305384935865,0.4209939439699343,progress50,progress60
+regression,natural,datasets/iris,Forest,1.4888869151791362,1.2823166094646206,-0.2065703057145155,progress50,progress60
+regression,natural,datasets/iris,Kumo Tabular Small,0.9154671470025775,0.5723097498861003,-0.3431573971164772,progress50,progress60
+regression,natural,datasets/iris,Ridge,0.851206978748285,0.4415892269486962,-0.4096177517995887,progress50,progress60
+regression,natural,datasets/iris,TabPFN-3,0.8038038378186643,0.35872147950068956,-0.44508235831797466,progress50,progress60
+regression,natural,datasets/iris,TabPFN-3 OOD,0.9048388887788065,0.3307170845700551,-0.5741218042087515,progress50,progress60
+regression,natural,ggplot2/mpg,Forest,1.821226743481856,1.5848753577547705,-0.23635138572708553,progress50,progress60
+regression,natural,ggplot2/mpg,Kumo Tabular Small,1.7272140318908105,1.6816056297663846,-0.04560840212442585,progress50,progress60
+regression,natural,ggplot2/mpg,Ridge,2.5271100138401623,1.637206307816482,-0.8899037060236804,progress50,progress60
+regression,natural,ggplot2/mpg,TabPFN-3,1.7542988905692092,1.9325227296032907,0.1782238390340815,progress50,progress60
+regression,natural,ggplot2/mpg,TabPFN-3 OOD,1.7287396537358577,1.9170410460844383,0.18830139234858057,progress50,progress60
+regression,natural,lme4/sleepstudy,Forest,1.6660738659889045,1.1881185295205245,-0.4779553364683799,progress50,progress60
+regression,natural,lme4/sleepstudy,Kumo Tabular Small,1.5480950630385077,0.9837642793411477,-0.56433078369736,progress50,progress60
+regression,natural,lme4/sleepstudy,Ridge,1.1494641723404997,1.0411492933420559,-0.108314878998444,progress50,progress60
+regression,natural,lme4/sleepstudy,TabPFN-3,1.4652711922545598,0.9117587511203549,-0.553512441134205,progress50,progress60
+regression,natural,lme4/sleepstudy,TabPFN-3 OOD,1.388159776576344,0.8432184220023567,-0.5449413545739872,progress50,progress60
+regression,natural,plm/Grunfeld,Forest,12.881561433362272,12.621245442581666,-0.260315990780607,progress50,progress60
+regression,natural,plm/Grunfeld,Kumo Tabular Small,12.607550444065037,12.585851969261522,-0.02169847480351539,progress50,progress60
+regression,natural,plm/Grunfeld,Ridge,7.141851895620986,6.062877590522282,-1.0789743050987042,progress50,progress60
+regression,natural,plm/Grunfeld,TabPFN-3,12.601980791351535,11.632703680050225,-0.969277111301308,progress50,progress60
+regression,natural,plm/Grunfeld,TabPFN-3 OOD,11.970962262339555,9.497598144417724,-2.473364117921831,progress50,progress60
+classification,matched,MASS/birthwt,Forest,0.6892537363941073,0.6106057180978809,-0.07864801829622636,progress50,progress70
+classification,matched,MASS/birthwt,Kumo Tabular Small,0.57464522,0.5639282050000001,-0.010717014999999941,progress50,progress70
+classification,matched,MASS/birthwt,Logistic,0.5706433258313214,0.47829963716423685,-0.09234368866708456,progress50,progress70
+classification,matched,MASS/birthwt,TabPFN-3,0.5707014233333334,0.5522045266666666,-0.018496896666666762,progress50,progress70
+classification,matched,MASS/birthwt,TabPFN-3 OOD,0.5605307500000001,0.5447951916666667,-0.0157355583333334,progress50,progress70
+classification,matched,MASS/cats,Forest,1.44591700136653,1.852674605912287,0.40675760454575705,progress50,progress70
+classification,matched,MASS/cats,Kumo Tabular Small,0.9489532666666666,1.0872993,0.1383460333333334,progress50,progress70
+classification,matched,MASS/cats,Logistic,0.3849029712995422,0.8067204168426289,0.42181744554308664,progress50,progress70
+classification,matched,MASS/cats,TabPFN-3,0.96790422,1.4170003666666666,0.44909614666666664,progress50,progress70
+classification,matched,MASS/cats,TabPFN-3 OOD,0.8246543433333334,1.3687178333333332,0.5440634899999998,progress50,progress70
+classification,matched,datasets/infert,Forest,0.6801751195080817,1.2479167862846994,0.5677416667766177,progress50,progress70
+classification,matched,datasets/infert,Kumo Tabular Small,0.56284541,0.5268424066666667,-0.03600300333333331,progress50,progress70
+classification,matched,datasets/infert,Logistic,0.5424960774596002,0.5275800938188593,-0.014915983640740899,progress50,progress70
+classification,matched,datasets/infert,TabPFN-3,0.6025172266666666,0.5074184083333333,-0.09509881833333331,progress50,progress70
+classification,matched,datasets/infert,TabPFN-3 OOD,0.6020388566666666,0.5196357283333334,-0.08240312833333327,progress50,progress70
+classification,natural,MASS/Pima.tr,Forest,0.9164274454878688,0.6270366701080278,-0.28939077537984104,progress50,progress70
+classification,natural,MASS/Pima.tr,Kumo Tabular Small,0.7623598633333333,0.6001629233333334,-0.16219693999999985,progress50,progress70
+classification,natural,MASS/Pima.tr,Logistic,2.330139435767248,1.2426316369132495,-1.0875077988539985,progress50,progress70
+classification,natural,MASS/Pima.tr,TabPFN-3,0.94049368,0.6645658666666667,-0.27592781333333327,progress50,progress70
+classification,natural,MASS/Pima.tr,TabPFN-3 OOD,0.9014573,0.6293000766666667,-0.27215722333333336,progress50,progress70
+classification,natural,MASS/birthwt,Forest,0.6892537363941073,0.6106057180978809,-0.07864801829622636,progress50,progress70
+classification,natural,MASS/birthwt,Kumo Tabular Small,0.57464522,0.5639282050000001,-0.010717014999999941,progress50,progress70
+classification,natural,MASS/birthwt,Logistic,0.5706433258313214,0.47829963716423685,-0.09234368866708456,progress50,progress70
+classification,natural,MASS/birthwt,TabPFN-3,0.5707014233333334,0.5522045266666666,-0.018496896666666762,progress50,progress70
+classification,natural,MASS/birthwt,TabPFN-3 OOD,0.5605307500000001,0.5447951916666667,-0.0157355583333334,progress50,progress70
+classification,natural,MASS/cats,Forest,0.667662399865743,0.8990864664953915,0.23142406662964843,progress50,progress70
+classification,natural,MASS/cats,Kumo Tabular Small,0.6784484416666667,0.6892878083333334,0.010839366666666628,progress50,progress70
+classification,natural,MASS/cats,Logistic,0.2945287831189699,0.4067169347497985,0.11218815163082857,progress50,progress70
+classification,natural,MASS/cats,TabPFN-3,0.6052026500000001,0.7432243283333334,0.13802167833333334,progress50,progress70
+classification,natural,MASS/cats,TabPFN-3 OOD,0.6237623116666667,0.8025461749999999,0.1787838633333332,progress50,progress70
+classification,natural,MASS/crabs,Forest,10.462902723406177,1.6824943680160023,-8.780408355390176,progress50,progress70
+classification,natural,MASS/crabs,Kumo Tabular Small,1.0513823716666666,0.956480454,-0.09490191766666667,progress50,progress70
+classification,natural,MASS/crabs,Logistic,0.1588756133628422,0.19859312176909527,0.039717508406253085,progress50,progress70
+classification,natural,MASS/crabs,TabPFN-3,0.8564991366666668,0.8465905433333334,-0.009908593333333382,progress50,progress70
+classification,natural,MASS/crabs,TabPFN-3 OOD,0.29988562,0.39632151816666666,0.09643589816666662,progress50,progress70
+classification,natural,MASS/fgl,Forest,1.2363410596649753,1.4682919637825835,0.23195090411760821,progress50,progress70
+classification,natural,MASS/fgl,Kumo Tabular Small,1.2913312,1.2419440000000002,-0.04938719999999974,progress50,progress70
+classification,natural,MASS/fgl,Logistic,2.816349058728975,2.6853194621901353,-0.1310295965388395,progress50,progress70
+classification,natural,MASS/fgl,TabPFN-3,1.6039714333333333,1.5012956333333334,-0.10267579999999987,progress50,progress70
+classification,natural,MASS/fgl,TabPFN-3 OOD,1.5043592333333333,1.4795667000000001,-0.0247925333333332,progress50,progress70
+classification,natural,datasets/infert,Forest,0.643848857607837,1.093360537407841,0.44951167980000406,progress50,progress70
+classification,natural,datasets/infert,Kumo Tabular Small,0.5724904166666667,0.530893445,-0.041596971666666704,progress50,progress70
+classification,natural,datasets/infert,Logistic,0.567941335163427,0.5415440735416894,-0.026397261621737667,progress50,progress70
+classification,natural,datasets/infert,TabPFN-3,0.6016293733333333,0.503778755,-0.09785061833333333,progress50,progress70
+classification,natural,datasets/infert,TabPFN-3 OOD,0.601320285,0.5202064216666666,-0.08111386333333337,progress50,progress70
+classification,natural,datasets/iris,Forest,0.19468898930607467,0.06529971195071033,-0.12938927735536435,progress50,progress70
+classification,natural,datasets/iris,Kumo Tabular Small,0.133737302,0.056732591,-0.077004711,progress50,progress70
+classification,natural,datasets/iris,Logistic,0.6543677305572124,0.1332195257248813,-0.5211482048323312,progress50,progress70
+classification,natural,datasets/iris,TabPFN-3,0.054877083666666666,0.05351261333333334,-0.0013644703333333258,progress50,progress70
+classification,natural,datasets/iris,TabPFN-3 OOD,0.023051986,0.053324633333333336,0.030272647333333336,progress50,progress70
+classification,natural,sklearn/breast_cancer,Forest,0.2837436939505467,0.16667173869805568,-0.11707195525249103,progress50,progress70
+classification,natural,sklearn/breast_cancer,Kumo Tabular Small,0.15647853166666667,0.040337287,-0.11614124466666667,progress50,progress70
+classification,natural,sklearn/breast_cancer,Logistic,0.024084332456841506,0.009659185489220701,-0.014425146967620804,progress50,progress70
+classification,natural,sklearn/breast_cancer,TabPFN-3,0.05155576933333333,0.013590092583333333,-0.037965676749999996,progress50,progress70
+classification,natural,sklearn/breast_cancer,TabPFN-3 OOD,0.037684469,0.019129689,-0.018554780000000003,progress50,progress70
+classification,natural,sklearn/wine,Forest,0.49215390369391976,0.23590814396933985,-0.2562457597245799,progress50,progress70
+classification,natural,sklearn/wine,Kumo Tabular Small,0.10209268500000002,0.05298618075,-0.049106504250000016,progress50,progress70
+classification,natural,sklearn/wine,Logistic,0.22836887043581489,0.0726469991565367,-0.1557218712792782,progress50,progress70
+classification,natural,sklearn/wine,TabPFN-3,0.13159689216666667,0.11747486459999999,-0.014122027566666674,progress50,progress70
+classification,natural,sklearn/wine,TabPFN-3 OOD,0.23910795366666668,0.14862309653333333,-0.09048485713333335,progress50,progress70
+regression,matched,Ecdat/Diamond,Forest,4.4951685926080875,3.0527440306178115,-1.442424561990276,progress50,progress70
+regression,matched,Ecdat/Diamond,Kumo Tabular Small,3.4467279658145826,1.1348438303724828,-2.3118841354421,progress50,progress70
+regression,matched,Ecdat/Diamond,Ridge,1.9208219948552454,1.217703448396811,-0.7031185464584344,progress50,progress70
+regression,matched,Ecdat/Diamond,TabPFN-3,2.0778554905742963,0.6237805406232289,-1.4540749499510675,progress50,progress70
+regression,matched,Ecdat/Diamond,TabPFN-3 OOD,0.7485279946591867,0.3492675502445094,-0.39926044441467734,progress50,progress70
+regression,matched,Ecdat/Gasoline,Forest,0.37442010897210815,0.33883454320977213,-0.03558556576233601,progress50,progress70
+regression,matched,Ecdat/Gasoline,Kumo Tabular Small,0.2445066909042107,0.2461583584989152,0.0016516675947045034,progress50,progress70
+regression,matched,Ecdat/Gasoline,Ridge,0.1536099606015562,0.18000833041076883,0.02639836980921262,progress50,progress70
+regression,matched,Ecdat/Gasoline,TabPFN-3,0.2833027739543217,0.1901926509569398,-0.09311012299738189,progress50,progress70
+regression,matched,Ecdat/Gasoline,TabPFN-3 OOD,0.2844231127661239,0.11754176376489088,-0.16688134900123303,progress50,progress70
+regression,matched,Ecdat/Housing,Forest,1.170490394187573,1.1709976051553141,0.0005072109677410896,progress50,progress70
+regression,matched,Ecdat/Housing,Kumo Tabular Small,0.993287222692428,0.9474697200618596,-0.04581750263056844,progress50,progress70
+regression,matched,Ecdat/Housing,Ridge,1.2805470953299136,1.1386049004831749,-0.1419421948467388,progress50,progress70
+regression,matched,Ecdat/Housing,TabPFN-3,0.942260799128174,0.919599961247029,-0.02266083788114487,progress50,progress70
+regression,matched,Ecdat/Housing,TabPFN-3 OOD,1.0316023604560287,1.2667817995587223,0.23517943910269362,progress50,progress70
+regression,matched,Ecdat/Journals,Forest,0.8098533826256831,0.46933849919517834,-0.34051488343050473,progress50,progress70
+regression,matched,Ecdat/Journals,Kumo Tabular Small,0.6089714367342506,0.4848908560349317,-0.12408058069931888,progress50,progress70
+regression,matched,Ecdat/Journals,Ridge,0.4302415257063113,0.37916364419020376,-0.05107788151610754,progress50,progress70
+regression,matched,Ecdat/Journals,TabPFN-3,0.4364236100658815,0.458173500101922,0.021749890036040498,progress50,progress70
+regression,matched,Ecdat/Journals,TabPFN-3 OOD,0.44023207198256004,0.4464899135468661,0.006257841564306088,progress50,progress70
+regression,matched,Ecdat/Labour,Forest,0.6265255732323297,0.58459963059171,-0.041925942640619634,progress50,progress70
+regression,matched,Ecdat/Labour,Kumo Tabular Small,0.8940603528593188,0.5895730465721744,-0.3044873062871446,progress50,progress70
+regression,matched,Ecdat/Labour,Ridge,0.4170353942981037,0.3791316880786013,-0.037903706219502425,progress50,progress70
+regression,matched,Ecdat/Labour,TabPFN-3,0.592549093315553,0.42485452771892884,-0.1676945655966242,progress50,progress70
+regression,matched,Ecdat/Labour,TabPFN-3 OOD,0.8552819611801626,0.571331659776582,-0.28395030140358063,progress50,progress70
+regression,matched,Ecdat/Nerlove,Forest,13.40488833320411,12.24005048197921,-1.164837851224899,progress50,progress70
+regression,matched,Ecdat/Nerlove,Kumo Tabular Small,13.097650653717837,11.48906148235006,-1.6085891713677771,progress50,progress70
+regression,matched,Ecdat/Nerlove,Ridge,2.6061717738687182,2.5754691057671746,-0.030702668101543297,progress50,progress70
+regression,matched,Ecdat/Nerlove,TabPFN-3,11.652222340437223,6.762147912349401,-4.890074428087823,progress50,progress70
+regression,matched,Ecdat/Nerlove,TabPFN-3 OOD,7.734222410002483,6.626413938219535,-1.1078084717829468,progress50,progress70
+regression,matched,MASS/birthwt,Forest,1.140278965211978,1.129278701524329,-0.011000263687648948,progress50,progress70
+regression,matched,MASS/birthwt,Kumo Tabular Small,1.150593402902114,1.14091696663308,-0.009676436269034028,progress50,progress70
+regression,matched,MASS/birthwt,Ridge,1.2250508927392145,1.1233838732241497,-0.10166701951506468,progress50,progress70
+regression,matched,MASS/birthwt,TabPFN-3,1.1730484495243165,1.1272466141151483,-0.04580183540916832,progress50,progress70
+regression,matched,MASS/birthwt,TabPFN-3 OOD,1.1814510548467894,1.128130290810643,-0.05332076403614644,progress50,progress70
+regression,matched,MASS/cats,Forest,2.302310571363272,1.575657304443271,-0.7266532669200012,progress50,progress70
+regression,matched,MASS/cats,Kumo Tabular Small,2.2335674685628555,1.497742151205796,-0.7358253173570595,progress50,progress70
+regression,matched,MASS/cats,Ridge,1.3763477982751218,1.134766453709422,-0.24158134456569968,progress50,progress70
+regression,matched,MASS/cats,TabPFN-3,1.9568446489746334,1.3778551151060494,-0.578989533868584,progress50,progress70
+regression,matched,MASS/cats,TabPFN-3 OOD,1.7653582758031816,1.210143029252228,-0.5552152465509537,progress50,progress70
+regression,matched,MASS/cpus,Forest,0.040038288649517605,0.11016818637390335,0.07012989772438574,progress50,progress70
+regression,matched,MASS/cpus,Kumo Tabular Small,0.027421411781425032,0.03776552794279625,0.010344116161371219,progress50,progress70
+regression,matched,MASS/cpus,Ridge,1.463206739536015,0.2908164841126558,-1.1723902554233594,progress50,progress70
+regression,matched,MASS/cpus,TabPFN-3,0.0346215123867683,0.0423781977985933,0.007756685411825004,progress50,progress70
+regression,matched,MASS/cpus,TabPFN-3 OOD,0.04130548691639396,0.04293658322376699,0.0016310963073730284,progress50,progress70
+regression,matched,MASS/gilgais,Forest,1.2448867590753712,0.9078228148198014,-0.3370639442555696,progress50,progress70
+regression,matched,MASS/gilgais,Kumo Tabular Small,1.219575107750798,0.9964710422339884,-0.2231040655168095,progress50,progress70
+regression,matched,MASS/gilgais,Ridge,1.1170431957551077,1.025994320687363,-0.09104887506774473,progress50,progress70
+regression,matched,MASS/gilgais,TabPFN-3,1.0517254498470638,0.9771169164293048,-0.07460853341775914,progress50,progress70
+regression,matched,MASS/gilgais,TabPFN-3 OOD,1.068325514072293,0.9856362699659618,-0.08268924410633116,progress50,progress70
+regression,matched,UCI/auto_mpg,Forest,1.80377033483015,1.5983163540037584,-0.20545398082639155,progress50,progress70
+regression,matched,UCI/auto_mpg,Kumo Tabular Small,0.715345508230483,0.910717786196046,0.195372277965563,progress50,progress70
+regression,matched,UCI/auto_mpg,Ridge,1.5842660328810816,1.1620552087216993,-0.42221082415938227,progress50,progress70
+regression,matched,UCI/auto_mpg,TabPFN-3,1.2022761581075272,0.7957988708761682,-0.406477287231359,progress50,progress70
+regression,matched,UCI/auto_mpg,TabPFN-3 OOD,0.9901586077213612,0.7396267307741714,-0.2505318769471898,progress50,progress70
+regression,matched,UCI/real_estate_valuation_data_set,Forest,0.8474657218113764,0.9427560275231068,0.09529030571173053,progress50,progress70
+regression,matched,UCI/real_estate_valuation_data_set,Kumo Tabular Small,0.9205885451560958,0.8779512291741587,-0.04263731598193704,progress50,progress70
+regression,matched,UCI/real_estate_valuation_data_set,Ridge,1.3708471827494009,1.1955396846583954,-0.17530749809100532,progress50,progress70
+regression,matched,UCI/real_estate_valuation_data_set,TabPFN-3,0.8953407982262627,0.8598852168904171,-0.03545558133584553,progress50,progress70
+regression,matched,UCI/real_estate_valuation_data_set,TabPFN-3 OOD,0.9698971509278465,0.8934898345531763,-0.07640731637467013,progress50,progress70
+regression,matched,UCI/yacht_hydrodynamics,Forest,28.352136665949402,25.188187571100695,-3.1639490948487055,progress50,progress70
+regression,matched,UCI/yacht_hydrodynamics,Kumo Tabular Small,27.71948249793462,23.296417686164673,-4.423064811769945,progress50,progress70
+regression,matched,UCI/yacht_hydrodynamics,Ridge,28.53515687487335,25.305898115594434,-3.2292587592789177,progress50,progress70
+regression,matched,UCI/yacht_hydrodynamics,TabPFN-3,24.525486145739162,16.92586683774662,-7.5996193079925405,progress50,progress70
+regression,matched,UCI/yacht_hydrodynamics,TabPFN-3 OOD,21.490062711817146,9.26632452102947,-12.223738190787676,progress50,progress70
+regression,matched,car/Salaries,Forest,1.419782165536822,1.5556953864752325,0.13591322093841063,progress50,progress70
+regression,matched,car/Salaries,Kumo Tabular Small,1.4825904022118088,1.4846179172967944,0.002027515084985554,progress50,progress70
+regression,matched,car/Salaries,Ridge,1.483437229704845,1.4788756613151939,-0.0045615683896511605,progress50,progress70
+regression,matched,car/Salaries,TabPFN-3,1.7365809263390715,1.4091408167679054,-0.3274401095711661,progress50,progress70
+regression,matched,car/Salaries,TabPFN-3 OOD,1.7624044600649302,1.362307437698232,-0.4000970223666982,progress50,progress70
+regression,matched,datasets/attenu,Forest,2.8903932290942587,2.3171057948820524,-0.573287434212206,progress50,progress70
+regression,matched,datasets/attenu,Kumo Tabular Small,2.5791179820067454,2.117166295531437,-0.46195168647530793,progress50,progress70
+regression,matched,datasets/attenu,Ridge,8.664977564108622,5.522858390030831,-3.1421191740777905,progress50,progress70
+regression,matched,datasets/attenu,TabPFN-3,2.185300211065162,2.112098563107072,-0.07320164795808984,progress50,progress70
+regression,matched,datasets/attenu,TabPFN-3 OOD,2.0397855799893856,2.3212084339191152,0.28142285392972965,progress50,progress70
+regression,matched,datasets/iris,Forest,0.9794034121051608,0.7911707056950437,-0.18823270641011713,progress50,progress70
+regression,matched,datasets/iris,Kumo Tabular Small,0.949350738743503,0.4959569946547694,-0.45339374408873356,progress50,progress70
+regression,matched,datasets/iris,Ridge,0.6193767089624983,0.2767142575871145,-0.3426624513753838,progress50,progress70
+regression,matched,datasets/iris,TabPFN-3,0.6969824804088409,0.31318255133624073,-0.3837999290726002,progress50,progress70
+regression,matched,datasets/iris,TabPFN-3 OOD,0.6661780639821152,0.242195600022126,-0.4239824639599892,progress50,progress70
+regression,matched,lme4/sleepstudy,Forest,1.6660738659889045,1.2304198666659163,-0.435653999322988,progress50,progress70
+regression,matched,lme4/sleepstudy,Kumo Tabular Small,1.5480950630385077,1.0038901363880448,-0.5442049266504629,progress50,progress70
+regression,matched,lme4/sleepstudy,Ridge,1.1494641723404997,1.0370185527588045,-0.11244561958169524,progress50,progress70
+regression,matched,lme4/sleepstudy,TabPFN-3,1.4652711922545598,0.9461315888279056,-0.5191396034266542,progress50,progress70
+regression,matched,lme4/sleepstudy,TabPFN-3 OOD,1.388159776576344,0.969227607178669,-0.418932169397675,progress50,progress70
+regression,natural,Ecdat/Diamond,Forest,3.0297442328686297,1.8787003597862746,-1.1510438730823553,progress50,progress70
+regression,natural,Ecdat/Diamond,Kumo Tabular Small,2.334627182330491,0.8195942978681127,-1.5150328844623784,progress50,progress70
+regression,natural,Ecdat/Diamond,Ridge,1.478441917964303,0.9877313523620586,-0.4907105656022443,progress50,progress70
+regression,natural,Ecdat/Diamond,TabPFN-3,1.6950353071453508,0.4896798904407469,-1.205355416704604,progress50,progress70
+regression,natural,Ecdat/Diamond,TabPFN-3 OOD,0.9804890853222441,0.43151681217219306,-0.548972273150051,progress50,progress70
+regression,natural,Ecdat/Gasoline,Forest,2.127464446045674,1.786914241990965,-0.3405502040547089,progress50,progress70
+regression,natural,Ecdat/Gasoline,Kumo Tabular Small,1.8579022640312215,1.3114405002593361,-0.5464617637718856,progress50,progress70
+regression,natural,Ecdat/Gasoline,Ridge,1.0899109059315848,0.8197324615941974,-0.27017844433738725,progress50,progress70
+regression,natural,Ecdat/Gasoline,TabPFN-3,1.375328346748677,1.0553928682004003,-0.3199354785482767,progress50,progress70
+regression,natural,Ecdat/Gasoline,TabPFN-3 OOD,1.0318671716350043,0.983111056698772,-0.048756114936232386,progress50,progress70
+regression,natural,Ecdat/Housing,Forest,1.2625720875488449,1.1875234526264693,-0.07504863492237562,progress50,progress70
+regression,natural,Ecdat/Housing,Kumo Tabular Small,1.0941608008974346,1.0529043931764543,-0.041256407720980215,progress50,progress70
+regression,natural,Ecdat/Housing,Ridge,1.2761022664709682,1.1475785196870492,-0.12852374678391917,progress50,progress70
+regression,natural,Ecdat/Housing,TabPFN-3,1.054574741678131,1.0418624063453557,-0.012712335332775493,progress50,progress70
+regression,natural,Ecdat/Housing,TabPFN-3 OOD,1.1055509498745033,1.3736612690327887,0.2681103191582854,progress50,progress70
+regression,natural,Ecdat/Journals,Forest,2.3992010198201674,2.6259706573091495,0.22676963748898216,progress50,progress70
+regression,natural,Ecdat/Journals,Kumo Tabular Small,2.764532926599266,2.558360813024049,-0.20617211357521717,progress50,progress70
+regression,natural,Ecdat/Journals,Ridge,2.153842999783502,2.033575440727774,-0.12026755905572742,progress50,progress70
+regression,natural,Ecdat/Journals,TabPFN-3,2.5425132698932367,2.441675292910997,-0.1008379769822397,progress50,progress70
+regression,natural,Ecdat/Journals,TabPFN-3 OOD,2.494606203956448,2.330298810083242,-0.16430739387320598,progress50,progress70
+regression,natural,Ecdat/Labour,Forest,13.869288561427933,14.459014804176732,0.5897262427488006,progress50,progress70
+regression,natural,Ecdat/Labour,Kumo Tabular Small,11.823817797913415,11.991898998642284,0.16808120072886834,progress50,progress70
+regression,natural,Ecdat/Labour,Ridge,6.358262916880666,5.768522777875232,-0.589740139005435,progress50,progress70
+regression,natural,Ecdat/Labour,TabPFN-3,12.794218603142067,12.543635174525019,-0.2505834286170475,progress50,progress70
+regression,natural,Ecdat/Labour,TabPFN-3 OOD,12.64305702371218,12.996943641263202,0.3538866175510241,progress50,progress70
+regression,natural,Ecdat/Nerlove,Forest,14.75691899541903,13.568025820303149,-1.188893175115881,progress50,progress70
+regression,natural,Ecdat/Nerlove,Kumo Tabular Small,14.4383459163849,12.815384256521249,-1.6229616598636527,progress50,progress70
+regression,natural,Ecdat/Nerlove,Ridge,3.947859778945354,3.899726145449421,-0.04813363349593249,progress50,progress70
+regression,natural,Ecdat/Nerlove,TabPFN-3,12.946751063101534,7.859877445535401,-5.086873617566133,progress50,progress70
+regression,natural,Ecdat/Nerlove,TabPFN-3 OOD,9.020948727909262,6.417463538146427,-2.6034851897628357,progress50,progress70
+regression,natural,MASS/Cars93,Forest,3.0214095322969197,3.0051669205848683,-0.016242611712051325,progress50,progress70
+regression,natural,MASS/Cars93,Kumo Tabular Small,2.8766614885369615,3.197230195528828,0.32056870699186635,progress50,progress70
+regression,natural,MASS/Cars93,Ridge,2.924744761775056,2.526905598627892,-0.39783916314716405,progress50,progress70
+regression,natural,MASS/Cars93,TabPFN-3,2.215302107197532,2.796950914012741,0.5816488068152089,progress50,progress70
+regression,natural,MASS/Cars93,TabPFN-3 OOD,1.5113029902019204,2.782731911089679,1.2714289208877583,progress50,progress70
+regression,natural,MASS/birthwt,Forest,1.140278965211978,1.129278701524329,-0.011000263687648948,progress50,progress70
+regression,natural,MASS/birthwt,Kumo Tabular Small,1.150593402902114,1.14091696663308,-0.009676436269034028,progress50,progress70
+regression,natural,MASS/birthwt,Ridge,1.2250508927392145,1.1233838732241497,-0.10166701951506468,progress50,progress70
+regression,natural,MASS/birthwt,TabPFN-3,1.1730484495243165,1.1272466141151483,-0.04580183540916832,progress50,progress70
+regression,natural,MASS/birthwt,TabPFN-3 OOD,1.1814510548467894,1.128130290810643,-0.05332076403614644,progress50,progress70
+regression,natural,MASS/cats,Forest,2.302310571363272,1.575657304443271,-0.7266532669200012,progress50,progress70
+regression,natural,MASS/cats,Kumo Tabular Small,2.2335674685628555,1.497742151205796,-0.7358253173570595,progress50,progress70
+regression,natural,MASS/cats,Ridge,1.3763477982751218,1.134766453709422,-0.24158134456569968,progress50,progress70
+regression,natural,MASS/cats,TabPFN-3,1.9568446489746334,1.3778551151060494,-0.578989533868584,progress50,progress70
+regression,natural,MASS/cats,TabPFN-3 OOD,1.7653582758031816,1.210143029252228,-0.5552152465509537,progress50,progress70
+regression,natural,MASS/cpus,Forest,4.815580651231236,4.151552870773253,-0.6640277804579823,progress50,progress70
+regression,natural,MASS/cpus,Kumo Tabular Small,4.098881117294892,2.8297311897195065,-1.269149927575385,progress50,progress70
+regression,natural,MASS/cpus,Ridge,4.206610772146345,3.034720109127899,-1.171890663018446,progress50,progress70
+regression,natural,MASS/cpus,TabPFN-3,2.544804809049567,1.8429550945362736,-0.7018497145132935,progress50,progress70
+regression,natural,MASS/cpus,TabPFN-3 OOD,1.8465395460032945,2.2222457348736104,0.37570618887031576,progress50,progress70
+regression,natural,MASS/crabs,Forest,2.7694316858772043,1.972071489708672,-0.7973601961685325,progress50,progress70
+regression,natural,MASS/crabs,Kumo Tabular Small,1.0642866651576717,0.29807233693665436,-0.7662143282210173,progress50,progress70
+regression,natural,MASS/crabs,Ridge,0.2905406038190148,0.2415014174148228,-0.049039186404192026,progress50,progress70
+regression,natural,MASS/crabs,TabPFN-3,0.8360620349266679,0.3926449159951604,-0.4434171189315075,progress50,progress70
+regression,natural,MASS/crabs,TabPFN-3 OOD,0.7335484311437203,0.23553034450635474,-0.4980180866373655,progress50,progress70
+regression,natural,MASS/fgl,Forest,0.9286848153187062,0.8054849575993694,-0.12319985771933661,progress50,progress70
+regression,natural,MASS/fgl,Kumo Tabular Small,0.553339672607654,0.6696742799385853,0.11633460733093129,progress50,progress70
+regression,natural,MASS/fgl,Ridge,0.3459993639978618,0.42609800707980744,0.08009864308194564,progress50,progress70
+regression,natural,MASS/fgl,TabPFN-3,0.4521787927847344,0.4849598556956246,0.03278106291089017,progress50,progress70
+regression,natural,MASS/fgl,TabPFN-3 OOD,0.38091334480748834,0.3999931966148954,0.019079851807407067,progress50,progress70
+regression,natural,MASS/gilgais,Forest,1.2448867590753712,0.9078228148198014,-0.3370639442555696,progress50,progress70
+regression,natural,MASS/gilgais,Kumo Tabular Small,1.219575107750798,0.9964710422339884,-0.2231040655168095,progress50,progress70
+regression,natural,MASS/gilgais,Ridge,1.1170431957551077,1.025994320687363,-0.09104887506774473,progress50,progress70
+regression,natural,MASS/gilgais,TabPFN-3,1.0517254498470638,0.9771169164293048,-0.07460853341775914,progress50,progress70
+regression,natural,MASS/gilgais,TabPFN-3 OOD,1.068325514072293,0.9856362699659618,-0.08268924410633116,progress50,progress70
+regression,natural,UCI/auto_mpg,Forest,1.399769435160286,1.0681203927949527,-0.33164904236533344,progress50,progress70
+regression,natural,UCI/auto_mpg,Kumo Tabular Small,0.7494891909642594,0.8859604968838175,0.13647130591955825,progress50,progress70
+regression,natural,UCI/auto_mpg,Ridge,1.6470419966610221,1.6652493943490745,0.01820739768805235,progress50,progress70
+regression,natural,UCI/auto_mpg,TabPFN-3,0.7083725526126655,0.6959369737709593,-0.012435578841706124,progress50,progress70
+regression,natural,UCI/auto_mpg,TabPFN-3 OOD,0.6641256567258884,0.8554941852198823,0.1913685284939939,progress50,progress70
+regression,natural,UCI/real_estate_valuation_data_set,Forest,0.8474657218113764,0.9427560275231068,0.09529030571173053,progress50,progress70
+regression,natural,UCI/real_estate_valuation_data_set,Kumo Tabular Small,0.9205885451560958,0.8779512291741587,-0.04263731598193704,progress50,progress70
+regression,natural,UCI/real_estate_valuation_data_set,Ridge,1.3708471827494009,1.1955396846583954,-0.17530749809100532,progress50,progress70
+regression,natural,UCI/real_estate_valuation_data_set,TabPFN-3,0.8953407982262627,0.8598852168904171,-0.03545558133584553,progress50,progress70
+regression,natural,UCI/real_estate_valuation_data_set,TabPFN-3 OOD,0.9698971509278465,0.8934898345531763,-0.07640731637467013,progress50,progress70
+regression,natural,UCI/yacht_hydrodynamics,Forest,28.352136665949402,25.188187571100695,-3.1639490948487055,progress50,progress70
+regression,natural,UCI/yacht_hydrodynamics,Kumo Tabular Small,27.71948249793462,23.296417686164673,-4.423064811769945,progress50,progress70
+regression,natural,UCI/yacht_hydrodynamics,Ridge,28.53515687487335,25.305898115594434,-3.2292587592789177,progress50,progress70
+regression,natural,UCI/yacht_hydrodynamics,TabPFN-3,24.525486145739162,16.92586683774662,-7.5996193079925405,progress50,progress70
+regression,natural,UCI/yacht_hydrodynamics,TabPFN-3 OOD,21.490062711817146,9.26632452102947,-12.223738190787676,progress50,progress70
+regression,natural,car/Prestige,Forest,1.1577215171700228,1.2060937403446605,0.04837222317463774,progress50,progress70
+regression,natural,car/Prestige,Kumo Tabular Small,0.9219762167819032,0.658670728284441,-0.26330548849746216,progress50,progress70
+regression,natural,car/Prestige,Ridge,2.327696162998758,2.0438438331424886,-0.2838523298562695,progress50,progress70
+regression,natural,car/Prestige,TabPFN-3,1.216132024631727,0.612771110788464,-0.6033609138432632,progress50,progress70
+regression,natural,car/Prestige,TabPFN-3 OOD,2.4248223909321567,1.1731122759960533,-1.2517101149361036,progress50,progress70
+regression,natural,car/Salaries,Forest,1.4084227974269679,1.3031794621190218,-0.105243335307946,progress50,progress70
+regression,natural,car/Salaries,Kumo Tabular Small,1.4781091968453393,1.2195066862297361,-0.25860251061560313,progress50,progress70
+regression,natural,car/Salaries,Ridge,1.4529764067363384,1.3343910561363577,-0.11858535059998088,progress50,progress70
+regression,natural,car/Salaries,TabPFN-3,1.4987171950183613,1.2277116217761384,-0.27100557324222285,progress50,progress70
+regression,natural,car/Salaries,TabPFN-3 OOD,1.5688623185893276,1.1814809915553397,-0.3873813270339878,progress50,progress70
+regression,natural,datasets/airquality,Forest,1.0767565352381663,1.3197308659055234,0.24297433066735713,progress50,progress70
+regression,natural,datasets/airquality,Kumo Tabular Small,3.1279001549218277,1.1822295280874349,-1.9456706268343928,progress50,progress70
+regression,natural,datasets/airquality,Ridge,1.7872270172971185,1.7040703315751808,-0.08315668572193768,progress50,progress70
+regression,natural,datasets/airquality,TabPFN-3,3.3326647170883796,1.462990189553334,-1.869674527535046,progress50,progress70
+regression,natural,datasets/airquality,TabPFN-3 OOD,6.711689207371568,2.1999901388457594,-4.511699068525808,progress50,progress70
+regression,natural,datasets/attenu,Forest,2.9047062043345666,2.306931405914941,-0.5977747984196258,progress50,progress70
+regression,natural,datasets/attenu,Kumo Tabular Small,2.5952925209133304,2.0941493420598927,-0.5011431788534375,progress50,progress70
+regression,natural,datasets/attenu,Ridge,10.733415179256355,6.692027873133543,-4.041387306122813,progress50,progress70
+regression,natural,datasets/attenu,TabPFN-3,2.296084254345506,2.173173037334061,-0.12291121701144475,progress50,progress70
+regression,natural,datasets/attenu,TabPFN-3 OOD,2.0835365945236526,2.40699598116041,0.3234593866367578,progress50,progress70
+regression,natural,datasets/iris,Forest,1.4888869151791362,0.6439928926590905,-0.8448940225200455,progress50,progress70
+regression,natural,datasets/iris,Kumo Tabular Small,0.9154671470025775,0.36709232170447803,-0.5483748252980996,progress50,progress70
+regression,natural,datasets/iris,Ridge,0.851206978748285,0.2976346353450692,-0.5535723434032158,progress50,progress70
+regression,natural,datasets/iris,TabPFN-3,0.8038038378186643,0.281894572741982,-0.5219092650766822,progress50,progress70
+regression,natural,datasets/iris,TabPFN-3 OOD,0.9048388887788065,0.19871385265944108,-0.7061250361193654,progress50,progress70
+regression,natural,ggplot2/mpg,Forest,1.821226743481856,1.0729898826706488,-0.7482368608112072,progress50,progress70
+regression,natural,ggplot2/mpg,Kumo Tabular Small,1.7272140318908105,1.1367757499893634,-0.590438281901447,progress50,progress70
+regression,natural,ggplot2/mpg,Ridge,2.5271100138401623,1.4415470466966487,-1.0855629671435136,progress50,progress70
+regression,natural,ggplot2/mpg,TabPFN-3,1.7542988905692092,1.1477586767439476,-0.6065402138252616,progress50,progress70
+regression,natural,ggplot2/mpg,TabPFN-3 OOD,1.7287396537358577,1.1332467545029044,-0.5954928992329533,progress50,progress70
+regression,natural,lme4/sleepstudy,Forest,1.6660738659889045,1.2304198666659163,-0.435653999322988,progress50,progress70
+regression,natural,lme4/sleepstudy,Kumo Tabular Small,1.5480950630385077,1.0038901363880448,-0.5442049266504629,progress50,progress70
+regression,natural,lme4/sleepstudy,Ridge,1.1494641723404997,1.0370185527588045,-0.11244561958169524,progress50,progress70
+regression,natural,lme4/sleepstudy,TabPFN-3,1.4652711922545598,0.9461315888279056,-0.5191396034266542,progress50,progress70
+regression,natural,lme4/sleepstudy,TabPFN-3 OOD,1.388159776576344,0.969227607178669,-0.418932169397675,progress50,progress70
+regression,natural,plm/Grunfeld,Forest,12.881561433362272,11.765752079023,-1.1158093543392713,progress50,progress70
+regression,natural,plm/Grunfeld,Kumo Tabular Small,12.607550444065037,12.143898338362556,-0.46365210570248094,progress50,progress70
+regression,natural,plm/Grunfeld,Ridge,7.141851895620986,5.666770892034712,-1.4750810035862738,progress50,progress70
+regression,natural,plm/Grunfeld,TabPFN-3,12.601980791351535,8.729258981272823,-3.872721810078712,progress50,progress70
+regression,natural,plm/Grunfeld,TabPFN-3 OOD,11.970962262339555,3.364267841443754,-8.606694420895801,progress50,progress70
+classification,matched,MASS/birthwt,Forest,0.6892537363941073,0.6392692553322985,-0.04998448106180867,progress50,progress80
+classification,matched,MASS/birthwt,Kumo Tabular Small,0.57464522,0.578397945,0.003752724999999957,progress50,progress80
+classification,matched,MASS/birthwt,Logistic,0.5706433258313214,0.57740027209239,0.006756946261068625,progress50,progress80
+classification,matched,MASS/birthwt,TabPFN-3,0.5707014233333334,0.5817956283333334,0.011094204999999996,progress50,progress80
+classification,matched,MASS/birthwt,TabPFN-3 OOD,0.5605307500000001,0.5794061266666667,0.01887537666666661,progress50,progress80
+classification,matched,MASS/cats,Forest,1.44591700136653,2.7033122843179895,1.2573952829514596,progress50,progress80
+classification,matched,MASS/cats,Kumo Tabular Small,0.9489532666666666,0.4595937666666667,-0.4893594999999999,progress50,progress80
+classification,matched,MASS/cats,Logistic,0.3849029712995422,0.313689562960142,-0.07121340833940021,progress50,progress80
+classification,matched,MASS/cats,TabPFN-3,0.96790422,0.2850703133333333,-0.6828339066666667,progress50,progress80
+classification,matched,MASS/cats,TabPFN-3 OOD,0.8246543433333334,0.28258542333333336,-0.5420689200000001,progress50,progress80
+classification,matched,datasets/infert,Forest,0.6801751195080817,1.6994220155370643,1.0192468960289827,progress50,progress80
+classification,matched,datasets/infert,Kumo Tabular Small,0.56284541,0.5350529183333333,-0.02779249166666667,progress50,progress80
+classification,matched,datasets/infert,Logistic,0.5424960774596002,0.5279168687450908,-0.014579208714509434,progress50,progress80
+classification,matched,datasets/infert,TabPFN-3,0.6025172266666666,0.552604395,-0.04991283166666663,progress50,progress80
+classification,matched,datasets/infert,TabPFN-3 OOD,0.6020388566666666,0.5496977666666667,-0.052341089999999924,progress50,progress80
+classification,natural,MASS/Pima.tr,Forest,0.9164274454878688,0.616107872896911,-0.30031957259095776,progress50,progress80
+classification,natural,MASS/Pima.tr,Kumo Tabular Small,0.7623598633333333,0.5693916866666666,-0.19296817666666666,progress50,progress80
+classification,natural,MASS/Pima.tr,Logistic,2.330139435767248,0.5004032555282182,-1.82973618023903,progress50,progress80
+classification,natural,MASS/Pima.tr,TabPFN-3,0.94049368,0.6352817666666667,-0.3052119133333333,progress50,progress80
+classification,natural,MASS/Pima.tr,TabPFN-3 OOD,0.9014573,0.5885938666666667,-0.31286343333333333,progress50,progress80
+classification,natural,MASS/birthwt,Forest,0.6892537363941073,0.6392692553322985,-0.04998448106180867,progress50,progress80
+classification,natural,MASS/birthwt,Kumo Tabular Small,0.57464522,0.578397945,0.003752724999999957,progress50,progress80
+classification,natural,MASS/birthwt,Logistic,0.5706433258313214,0.57740027209239,0.006756946261068625,progress50,progress80
+classification,natural,MASS/birthwt,TabPFN-3,0.5707014233333334,0.5817956283333334,0.011094204999999996,progress50,progress80
+classification,natural,MASS/birthwt,TabPFN-3 OOD,0.5605307500000001,0.5794061266666667,0.01887537666666661,progress50,progress80
+classification,natural,MASS/cats,Forest,0.667662399865743,1.3974492812533077,0.7297868813875646,progress50,progress80
+classification,natural,MASS/cats,Kumo Tabular Small,0.6784484416666667,0.35655561166666666,-0.32189283000000013,progress50,progress80
+classification,natural,MASS/cats,Logistic,0.2945287831189699,0.2717174612967264,-0.022811321822243505,progress50,progress80
+classification,natural,MASS/cats,TabPFN-3,0.6052026500000001,0.32889598083333327,-0.27630666916666674,progress50,progress80
+classification,natural,MASS/cats,TabPFN-3 OOD,0.6237623116666667,0.31990703499999995,-0.30385527666666673,progress50,progress80
+classification,natural,MASS/crabs,Forest,10.462902723406177,1.0069172695197572,-9.45598545388642,progress50,progress80
+classification,natural,MASS/crabs,Kumo Tabular Small,1.0513823716666666,0.19726122633333332,-0.8541211453333334,progress50,progress80
+classification,natural,MASS/crabs,Logistic,0.1588756133628422,0.1717324014460259,0.0128567880831837,progress50,progress80
+classification,natural,MASS/crabs,TabPFN-3,0.8564991366666668,0.31850990333333334,-0.5379892333333334,progress50,progress80
+classification,natural,MASS/crabs,TabPFN-3 OOD,0.29988562,0.03715918847333334,-0.26272643152666664,progress50,progress80
+classification,natural,MASS/fgl,Forest,1.2363410596649753,1.1516487429041566,-0.08469231676081868,progress50,progress80
+classification,natural,MASS/fgl,Kumo Tabular Small,1.2913312,1.4014848000000002,0.1101536000000003,progress50,progress80
+classification,natural,MASS/fgl,Logistic,2.816349058728975,2.304413857524276,-0.5119352012046989,progress50,progress80
+classification,natural,MASS/fgl,TabPFN-3,1.6039714333333333,1.6108218333333333,0.006850400000000034,progress50,progress80
+classification,natural,MASS/fgl,TabPFN-3 OOD,1.5043592333333333,1.5519502,0.047590966666666734,progress50,progress80
+classification,natural,datasets/infert,Forest,0.643848857607837,1.4764967112492517,0.8326478536414147,progress50,progress80
+classification,natural,datasets/infert,Kumo Tabular Small,0.5724904166666667,0.5369265716666667,-0.03556384500000004,progress50,progress80
+classification,natural,datasets/infert,Logistic,0.567941335163427,0.5314254752460499,-0.03651585991737724,progress50,progress80
+classification,natural,datasets/infert,TabPFN-3,0.6016293733333333,0.5425273033333333,-0.05910206999999998,progress50,progress80
+classification,natural,datasets/infert,TabPFN-3 OOD,0.601320285,0.5438102366666667,-0.05751004833333326,progress50,progress80
+classification,natural,datasets/iris,Forest,0.19468898930607467,0.030323779343900098,-0.16436520996217457,progress50,progress80
+classification,natural,datasets/iris,Kumo Tabular Small,0.133737302,0.015090810666666668,-0.11864649133333334,progress50,progress80
+classification,natural,datasets/iris,Logistic,0.6543677305572124,0.1050982120756677,-0.5492695184815447,progress50,progress80
+classification,natural,datasets/iris,TabPFN-3,0.054877083666666666,0.028506502333333333,-0.026370581333333334,progress50,progress80
+classification,natural,datasets/iris,TabPFN-3 OOD,0.023051986,0.039517389333333326,0.016465403333333326,progress50,progress80
+classification,natural,sklearn/breast_cancer,Forest,0.2837436939505467,0.09002973834209374,-0.19371395560845295,progress50,progress80
+classification,natural,sklearn/breast_cancer,Kumo Tabular Small,0.15647853166666667,0.021908740000000003,-0.13456979166666666,progress50,progress80
+classification,natural,sklearn/breast_cancer,Logistic,0.024084332456841506,0.03616211663206672,0.01207778417522521,progress50,progress80
+classification,natural,sklearn/breast_cancer,TabPFN-3,0.05155576933333333,0.018491468883333334,-0.03306430044999999,progress50,progress80
+classification,natural,sklearn/breast_cancer,TabPFN-3 OOD,0.037684469,0.017493173016666665,-0.020191295983333336,progress50,progress80
+classification,natural,sklearn/wine,Forest,0.49215390369391976,0.17727243631623885,-0.31488146737768097,progress50,progress80
+classification,natural,sklearn/wine,Kumo Tabular Small,0.10209268500000002,0.0450651091,-0.057027575900000016,progress50,progress80
+classification,natural,sklearn/wine,Logistic,0.22836887043581489,0.0350177958447041,-0.19335107459111078,progress50,progress80
+classification,natural,sklearn/wine,TabPFN-3,0.13159689216666667,0.032966960883333334,-0.09862993128333335,progress50,progress80
+classification,natural,sklearn/wine,TabPFN-3 OOD,0.23910795366666668,0.054503334566666665,-0.1846046191,progress50,progress80
+regression,matched,Ecdat/Diamond,Forest,4.4951685926080875,0.27216459369691803,-4.223003998911169,progress50,progress80
+regression,matched,Ecdat/Diamond,Kumo Tabular Small,3.4467279658145826,0.8688818524268688,-2.577846113387714,progress50,progress80
+regression,matched,Ecdat/Diamond,Ridge,1.9208219948552454,0.41061057880070717,-1.5102114160545383,progress50,progress80
+regression,matched,Ecdat/Diamond,TabPFN-3,2.0778554905742963,0.9880156487904325,-1.089839841783864,progress50,progress80
+regression,matched,Ecdat/Diamond,TabPFN-3 OOD,0.7485279946591867,1.1333568316492677,0.38482883699008097,progress50,progress80
+regression,matched,Ecdat/Gasoline,Forest,0.37442010897210815,0.29893604883969904,-0.0754840601324091,progress50,progress80
+regression,matched,Ecdat/Gasoline,Kumo Tabular Small,0.2445066909042107,0.23098193800494693,-0.013524752899263776,progress50,progress80
+regression,matched,Ecdat/Gasoline,Ridge,0.1536099606015562,0.16178458291492281,0.008174622313366603,progress50,progress80
+regression,matched,Ecdat/Gasoline,TabPFN-3,0.2833027739543217,0.10417330766890942,-0.17912946628541226,progress50,progress80
+regression,matched,Ecdat/Gasoline,TabPFN-3 OOD,0.2844231127661239,0.09538788580512186,-0.18903522696100206,progress50,progress80
+regression,matched,Ecdat/Housing,Forest,1.170490394187573,0.9206595171706791,-0.24983087701689394,progress50,progress80
+regression,matched,Ecdat/Housing,Kumo Tabular Small,0.993287222692428,0.8833900978963554,-0.10989712479607261,progress50,progress80
+regression,matched,Ecdat/Housing,Ridge,1.2805470953299136,1.0133703926583189,-0.267176702671595,progress50,progress80
+regression,matched,Ecdat/Housing,TabPFN-3,0.942260799128174,0.8382310591719582,-0.1040297399562157,progress50,progress80
+regression,matched,Ecdat/Housing,TabPFN-3 OOD,1.0316023604560287,0.969485041395824,-0.06211731906020476,progress50,progress80
+regression,matched,Ecdat/Journals,Forest,0.8098533826256831,0.4106264278324483,-0.3992269547932348,progress50,progress80
+regression,matched,Ecdat/Journals,Kumo Tabular Small,0.6089714367342506,0.41596628775496325,-0.19300514897928733,progress50,progress80
+regression,matched,Ecdat/Journals,Ridge,0.4302415257063113,0.38889784079990064,-0.04134368490641066,progress50,progress80
+regression,matched,Ecdat/Journals,TabPFN-3,0.4364236100658815,0.4101828500355585,-0.026240760030322996,progress50,progress80
+regression,matched,Ecdat/Journals,TabPFN-3 OOD,0.44023207198256004,0.40953697026211455,-0.030695101720445483,progress50,progress80
+regression,matched,Ecdat/Labour,Forest,0.6265255732323297,0.6326409807145538,0.006115407482223993,progress50,progress80
+regression,matched,Ecdat/Labour,Kumo Tabular Small,0.8940603528593188,1.1065742852480327,0.2125139323887139,progress50,progress80
+regression,matched,Ecdat/Labour,Ridge,0.4170353942981037,0.5763649856500577,0.1593295913519539,progress50,progress80
+regression,matched,Ecdat/Labour,TabPFN-3,0.592549093315553,0.3780959248110851,-0.21445316850446794,progress50,progress80
+regression,matched,Ecdat/Labour,TabPFN-3 OOD,0.8552819611801626,0.35671150513556255,-0.4985704560446001,progress50,progress80
+regression,matched,Ecdat/Nerlove,Forest,13.40488833320411,10.052651814704076,-3.352236518500033,progress50,progress80
+regression,matched,Ecdat/Nerlove,Kumo Tabular Small,13.097650653717837,10.35223765336652,-2.745413000351316,progress50,progress80
+regression,matched,Ecdat/Nerlove,Ridge,2.6061717738687182,2.494976750127056,-0.11119502374166242,progress50,progress80
+regression,matched,Ecdat/Nerlove,TabPFN-3,11.652222340437223,5.329822751272338,-6.3223995891648865,progress50,progress80
+regression,matched,Ecdat/Nerlove,TabPFN-3 OOD,7.734222410002483,10.471466743569925,2.7372443335674426,progress50,progress80
+regression,matched,MASS/birthwt,Forest,1.140278965211978,1.201473138816693,0.061194173604715074,progress50,progress80
+regression,matched,MASS/birthwt,Kumo Tabular Small,1.150593402902114,1.1006601072697701,-0.049933295632344,progress50,progress80
+regression,matched,MASS/birthwt,Ridge,1.2250508927392145,1.189493295592251,-0.03555759714696333,progress50,progress80
+regression,matched,MASS/birthwt,TabPFN-3,1.1730484495243165,1.1126831798808579,-0.060365269643458785,progress50,progress80
+regression,matched,MASS/birthwt,TabPFN-3 OOD,1.1814510548467894,1.132236287054602,-0.04921476779218725,progress50,progress80
+regression,matched,MASS/cats,Forest,2.302310571363272,1.4944560330779564,-0.8078545382853157,progress50,progress80
+regression,matched,MASS/cats,Kumo Tabular Small,2.2335674685628555,1.3733587523348505,-0.8602087162280052,progress50,progress80
+regression,matched,MASS/cats,Ridge,1.3763477982751218,1.0865237642195251,-0.28982403405559676,progress50,progress80
+regression,matched,MASS/cats,TabPFN-3,1.9568446489746334,1.3613194385506864,-0.5955252104239469,progress50,progress80
+regression,matched,MASS/cats,TabPFN-3 OOD,1.7653582758031816,1.2790486564197234,-0.48630961938345807,progress50,progress80
+regression,matched,MASS/cpus,Forest,0.040038288649517605,0.08215012073050788,0.04211183208099028,progress50,progress80
+regression,matched,MASS/cpus,Kumo Tabular Small,0.027421411781425032,0.040336702382506466,0.012915290601081434,progress50,progress80
+regression,matched,MASS/cpus,Ridge,1.463206739536015,0.23976750757842916,-1.223439231957586,progress50,progress80
+regression,matched,MASS/cpus,TabPFN-3,0.0346215123867683,0.05527996734133553,0.02065845495456723,progress50,progress80
+regression,matched,MASS/cpus,TabPFN-3 OOD,0.04130548691639396,0.06651325352254203,0.02520776660614807,progress50,progress80
+regression,matched,MASS/gilgais,Forest,1.2448867590753712,0.9477759648215858,-0.2971107942537853,progress50,progress80
+regression,matched,MASS/gilgais,Kumo Tabular Small,1.219575107750798,0.9572840892698733,-0.2622910184809246,progress50,progress80
+regression,matched,MASS/gilgais,Ridge,1.1170431957551077,0.9924158152375273,-0.12462738051758038,progress50,progress80
+regression,matched,MASS/gilgais,TabPFN-3,1.0517254498470638,0.9719480981192649,-0.0797773517277991,progress50,progress80
+regression,matched,MASS/gilgais,TabPFN-3 OOD,1.068325514072293,0.9690343931297111,-0.09929112094258186,progress50,progress80
+regression,matched,UCI/auto_mpg,Forest,1.80377033483015,1.0372885676325185,-0.7664817671976314,progress50,progress80
+regression,matched,UCI/auto_mpg,Kumo Tabular Small,0.715345508230483,0.7143723145278857,-0.000973193702597297,progress50,progress80
+regression,matched,UCI/auto_mpg,Ridge,1.5842660328810816,1.054804818236276,-0.5294612146448057,progress50,progress80
+regression,matched,UCI/auto_mpg,TabPFN-3,1.2022761581075272,0.9227375828135718,-0.2795385752939554,progress50,progress80
+regression,matched,UCI/auto_mpg,TabPFN-3 OOD,0.9901586077213612,0.8928569782520998,-0.09730162946926146,progress50,progress80
+regression,matched,UCI/real_estate_valuation_data_set,Forest,0.8474657218113764,0.7857196702746748,-0.06174605153670154,progress50,progress80
+regression,matched,UCI/real_estate_valuation_data_set,Kumo Tabular Small,0.9205885451560958,0.7835922787646297,-0.13699626639146606,progress50,progress80
+regression,matched,UCI/real_estate_valuation_data_set,Ridge,1.3708471827494009,1.0338817782748606,-0.33696540447454026,progress50,progress80
+regression,matched,UCI/real_estate_valuation_data_set,TabPFN-3,0.8953407982262627,0.730598683553145,-0.16474211467311767,progress50,progress80
+regression,matched,UCI/real_estate_valuation_data_set,TabPFN-3 OOD,0.9698971509278465,0.7392483690113769,-0.23064878191646948,progress50,progress80
+regression,matched,UCI/yacht_hydrodynamics,Forest,28.352136665949402,17.297859570128665,-11.054277095820737,progress50,progress80
+regression,matched,UCI/yacht_hydrodynamics,Kumo Tabular Small,27.71948249793462,12.386957160292313,-15.332525337642306,progress50,progress80
+regression,matched,UCI/yacht_hydrodynamics,Ridge,28.53515687487335,20.611763133571255,-7.923393741302096,progress50,progress80
+regression,matched,UCI/yacht_hydrodynamics,TabPFN-3,24.525486145739162,6.7865065568681,-17.73897958887106,progress50,progress80
+regression,matched,UCI/yacht_hydrodynamics,TabPFN-3 OOD,21.490062711817146,4.75248340543825,-16.737579306378898,progress50,progress80
+regression,matched,car/Salaries,Forest,1.419782165536822,1.4507205011002584,0.030938335563436503,progress50,progress80
+regression,matched,car/Salaries,Kumo Tabular Small,1.4825904022118088,1.3677892824025677,-0.11480111980924113,progress50,progress80
+regression,matched,car/Salaries,Ridge,1.483437229704845,1.3660470835587373,-0.11739014614610777,progress50,progress80
+regression,matched,car/Salaries,TabPFN-3,1.7365809263390715,1.3472440323454298,-0.3893368939936417,progress50,progress80
+regression,matched,car/Salaries,TabPFN-3 OOD,1.7624044600649302,1.3451900647478734,-0.41721439531705684,progress50,progress80
+regression,matched,datasets/attenu,Forest,2.8903932290942587,1.680492976505041,-1.2099002525892175,progress50,progress80
+regression,matched,datasets/attenu,Kumo Tabular Small,2.5791179820067454,1.9392819861093817,-0.6398359958973636,progress50,progress80
+regression,matched,datasets/attenu,Ridge,8.664977564108622,4.4700352573618245,-4.194942306746797,progress50,progress80
+regression,matched,datasets/attenu,TabPFN-3,2.185300211065162,1.8114472312811565,-0.37385297978400545,progress50,progress80
+regression,matched,datasets/attenu,TabPFN-3 OOD,2.0397855799893856,2.012617302101704,-0.027168277887680947,progress50,progress80
+regression,matched,datasets/iris,Forest,0.9794034121051608,0.580889174877505,-0.3985142372276558,progress50,progress80
+regression,matched,datasets/iris,Kumo Tabular Small,0.949350738743503,0.38860300826739014,-0.5607477304761128,progress50,progress80
+regression,matched,datasets/iris,Ridge,0.6193767089624983,0.3084844091123375,-0.3108922998501608,progress50,progress80
+regression,matched,datasets/iris,TabPFN-3,0.6969824804088409,0.3048817611015044,-0.39210071930733653,progress50,progress80
+regression,matched,datasets/iris,TabPFN-3 OOD,0.6661780639821152,0.2810731172773911,-0.3851049467047241,progress50,progress80
+regression,matched,lme4/sleepstudy,Forest,1.6660738659889045,1.2006565079071763,-0.46541735808172807,progress50,progress80
+regression,matched,lme4/sleepstudy,Kumo Tabular Small,1.5480950630385077,1.2204239886276849,-0.3276710744108228,progress50,progress80
+regression,matched,lme4/sleepstudy,Ridge,1.1494641723404997,1.015918200689196,-0.13354597165130383,progress50,progress80
+regression,matched,lme4/sleepstudy,TabPFN-3,1.4652711922545598,0.8676750598767937,-0.5975961323777661,progress50,progress80
+regression,matched,lme4/sleepstudy,TabPFN-3 OOD,1.388159776576344,0.8463091518614981,-0.5418506247148458,progress50,progress80
+regression,natural,Ecdat/Diamond,Forest,3.0297442328686297,0.3224084967653176,-2.707335736103312,progress50,progress80
+regression,natural,Ecdat/Diamond,Kumo Tabular Small,2.334627182330491,0.510398616340492,-1.824228565989999,progress50,progress80
+regression,natural,Ecdat/Diamond,Ridge,1.478441917964303,0.4857580744358109,-0.9926838435284918,progress50,progress80
+regression,natural,Ecdat/Diamond,TabPFN-3,1.6950353071453508,0.515572870035692,-1.179462437109659,progress50,progress80
+regression,natural,Ecdat/Diamond,TabPFN-3 OOD,0.9804890853222441,0.5778302914441191,-0.40265879387812503,progress50,progress80
+regression,natural,Ecdat/Gasoline,Forest,2.127464446045674,1.4308650291247045,-0.6965994169209695,progress50,progress80
+regression,natural,Ecdat/Gasoline,Kumo Tabular Small,1.8579022640312215,0.9738974068527464,-0.8840048571784752,progress50,progress80
+regression,natural,Ecdat/Gasoline,Ridge,1.0899109059315848,0.43362661520140494,-0.6562842907301798,progress50,progress80
+regression,natural,Ecdat/Gasoline,TabPFN-3,1.375328346748677,0.954062935345035,-0.4212654114036421,progress50,progress80
+regression,natural,Ecdat/Gasoline,TabPFN-3 OOD,1.0318671716350043,0.6413418000785751,-0.3905253715564293,progress50,progress80
+regression,natural,Ecdat/Housing,Forest,1.2625720875488449,0.9956801879217847,-0.2668918996270603,progress50,progress80
+regression,natural,Ecdat/Housing,Kumo Tabular Small,1.0941608008974346,0.9883292735254898,-0.10583152737194468,progress50,progress80
+regression,natural,Ecdat/Housing,Ridge,1.2761022664709682,1.0262010765051433,-0.24990118996582497,progress50,progress80
+regression,natural,Ecdat/Housing,TabPFN-3,1.054574741678131,0.9479611670728182,-0.1066135746053129,progress50,progress80
+regression,natural,Ecdat/Housing,TabPFN-3 OOD,1.1055509498745033,1.0413525183887744,-0.06419843148572904,progress50,progress80
+regression,natural,Ecdat/Journals,Forest,2.3992010198201674,2.663131765202342,0.2639307453821744,progress50,progress80
+regression,natural,Ecdat/Journals,Kumo Tabular Small,2.764532926599266,2.6329062967943297,-0.13162662980493617,progress50,progress80
+regression,natural,Ecdat/Journals,Ridge,2.153842999783502,2.2836868901471803,0.12984389036367847,progress50,progress80
+regression,natural,Ecdat/Journals,TabPFN-3,2.5425132698932367,2.493583415845169,-0.048929854048067295,progress50,progress80
+regression,natural,Ecdat/Journals,TabPFN-3 OOD,2.494606203956448,2.4577120566096324,-0.03689414734681515,progress50,progress80
+regression,natural,Ecdat/Labour,Forest,13.869288561427933,14.307686207173264,0.4383976457453321,progress50,progress80
+regression,natural,Ecdat/Labour,Kumo Tabular Small,11.823817797913415,12.008845143369458,0.18502734545604277,progress50,progress80
+regression,natural,Ecdat/Labour,Ridge,6.358262916880666,2.0518918198250216,-4.306371097055646,progress50,progress80
+regression,natural,Ecdat/Labour,TabPFN-3,12.794218603142067,14.028813081344332,1.234594478202265,progress50,progress80
+regression,natural,Ecdat/Labour,TabPFN-3 OOD,12.64305702371218,13.667130542028604,1.0240735183164238,progress50,progress80
+regression,natural,Ecdat/Nerlove,Forest,14.75691899541903,11.442556481660445,-3.314362513758586,progress50,progress80
+regression,natural,Ecdat/Nerlove,Kumo Tabular Small,14.4383459163849,11.72064804045508,-2.717697875929822,progress50,progress80
+regression,natural,Ecdat/Nerlove,Ridge,3.947859778945354,3.7149829161774037,-0.23287686276795008,progress50,progress80
+regression,natural,Ecdat/Nerlove,TabPFN-3,12.946751063101534,6.286021593211905,-6.660729469889628,progress50,progress80
+regression,natural,Ecdat/Nerlove,TabPFN-3 OOD,9.020948727909262,10.213049602166938,1.192100874257676,progress50,progress80
+regression,natural,MASS/Cars93,Forest,3.0214095322969197,1.9888835583225677,-1.032525973974352,progress50,progress80
+regression,natural,MASS/Cars93,Kumo Tabular Small,2.8766614885369615,2.0549198130630613,-0.8217416754739002,progress50,progress80
+regression,natural,MASS/Cars93,Ridge,2.924744761775056,2.276301840097366,-0.6484429216776897,progress50,progress80
+regression,natural,MASS/Cars93,TabPFN-3,2.215302107197532,1.8146655920887382,-0.4006365151087937,progress50,progress80
+regression,natural,MASS/Cars93,TabPFN-3 OOD,1.5113029902019204,1.6127406340546184,0.1014376438526981,progress50,progress80
+regression,natural,MASS/birthwt,Forest,1.140278965211978,1.201473138816693,0.061194173604715074,progress50,progress80
+regression,natural,MASS/birthwt,Kumo Tabular Small,1.150593402902114,1.1006601072697701,-0.049933295632344,progress50,progress80
+regression,natural,MASS/birthwt,Ridge,1.2250508927392145,1.189493295592251,-0.03555759714696333,progress50,progress80
+regression,natural,MASS/birthwt,TabPFN-3,1.1730484495243165,1.1126831798808579,-0.060365269643458785,progress50,progress80
+regression,natural,MASS/birthwt,TabPFN-3 OOD,1.1814510548467894,1.132236287054602,-0.04921476779218725,progress50,progress80
+regression,natural,MASS/cats,Forest,2.302310571363272,1.4944560330779564,-0.8078545382853157,progress50,progress80
+regression,natural,MASS/cats,Kumo Tabular Small,2.2335674685628555,1.3733587523348505,-0.8602087162280052,progress50,progress80
+regression,natural,MASS/cats,Ridge,1.3763477982751218,1.0865237642195251,-0.28982403405559676,progress50,progress80
+regression,natural,MASS/cats,TabPFN-3,1.9568446489746334,1.3613194385506864,-0.5955252104239469,progress50,progress80
+regression,natural,MASS/cats,TabPFN-3 OOD,1.7653582758031816,1.2790486564197234,-0.48630961938345807,progress50,progress80
+regression,natural,MASS/cpus,Forest,4.815580651231236,3.9797466740457015,-0.8358339771855342,progress50,progress80
+regression,natural,MASS/cpus,Kumo Tabular Small,4.098881117294892,2.3871475883901203,-1.7117335289047713,progress50,progress80
+regression,natural,MASS/cpus,Ridge,4.206610772146345,2.9580123874767326,-1.2485983846696123,progress50,progress80
+regression,natural,MASS/cpus,TabPFN-3,2.544804809049567,2.049697041145169,-0.4951077679043979,progress50,progress80
+regression,natural,MASS/cpus,TabPFN-3 OOD,1.8465395460032945,1.6428847852733264,-0.20365476072996824,progress50,progress80
+regression,natural,MASS/crabs,Forest,2.7694316858772043,1.4934720833158597,-1.2759596025613447,progress50,progress80
+regression,natural,MASS/crabs,Kumo Tabular Small,1.0642866651576717,0.22483375546467171,-0.8394529096929999,progress50,progress80
+regression,natural,MASS/crabs,Ridge,0.2905406038190148,0.21560081184462265,-0.07493979197439217,progress50,progress80
+regression,natural,MASS/crabs,TabPFN-3,0.8360620349266679,0.37698755581867516,-0.4590744791079927,progress50,progress80
+regression,natural,MASS/crabs,TabPFN-3 OOD,0.7335484311437203,0.2278973007034154,-0.5056511304403049,progress50,progress80
+regression,natural,MASS/fgl,Forest,0.9286848153187062,0.8683035080967394,-0.06038130722196672,progress50,progress80
+regression,natural,MASS/fgl,Kumo Tabular Small,0.553339672607654,0.7342381255163573,0.18089845290870332,progress50,progress80
+regression,natural,MASS/fgl,Ridge,0.3459993639978618,0.5299387579149759,0.18393939391711406,progress50,progress80
+regression,natural,MASS/fgl,TabPFN-3,0.4521787927847344,0.514745492142818,0.06256669935808351,progress50,progress80
+regression,natural,MASS/fgl,TabPFN-3 OOD,0.38091334480748834,0.44094632541527967,0.0600329806077913,progress50,progress80
+regression,natural,MASS/gilgais,Forest,1.2448867590753712,0.9477759648215858,-0.2971107942537853,progress50,progress80
+regression,natural,MASS/gilgais,Kumo Tabular Small,1.219575107750798,0.9572840892698733,-0.2622910184809246,progress50,progress80
+regression,natural,MASS/gilgais,Ridge,1.1170431957551077,0.9924158152375273,-0.12462738051758038,progress50,progress80
+regression,natural,MASS/gilgais,TabPFN-3,1.0517254498470638,0.9719480981192649,-0.0797773517277991,progress50,progress80
+regression,natural,MASS/gilgais,TabPFN-3 OOD,1.068325514072293,0.9690343931297111,-0.09929112094258186,progress50,progress80
+regression,natural,UCI/auto_mpg,Forest,1.399769435160286,0.7235053526862188,-0.6762640824740673,progress50,progress80
+regression,natural,UCI/auto_mpg,Kumo Tabular Small,0.7494891909642594,0.615375036663651,-0.13411415430060833,progress50,progress80
+regression,natural,UCI/auto_mpg,Ridge,1.6470419966610221,1.273380259474517,-0.3736617371865051,progress50,progress80
+regression,natural,UCI/auto_mpg,TabPFN-3,0.7083725526126655,0.5645319356009286,-0.1438406170117369,progress50,progress80
+regression,natural,UCI/auto_mpg,TabPFN-3 OOD,0.6641256567258884,0.5664763082565138,-0.09764934846937456,progress50,progress80
+regression,natural,UCI/real_estate_valuation_data_set,Forest,0.8474657218113764,0.7857196702746748,-0.06174605153670154,progress50,progress80
+regression,natural,UCI/real_estate_valuation_data_set,Kumo Tabular Small,0.9205885451560958,0.7835922787646297,-0.13699626639146606,progress50,progress80
+regression,natural,UCI/real_estate_valuation_data_set,Ridge,1.3708471827494009,1.0338817782748606,-0.33696540447454026,progress50,progress80
+regression,natural,UCI/real_estate_valuation_data_set,TabPFN-3,0.8953407982262627,0.730598683553145,-0.16474211467311767,progress50,progress80
+regression,natural,UCI/real_estate_valuation_data_set,TabPFN-3 OOD,0.9698971509278465,0.7392483690113769,-0.23064878191646948,progress50,progress80
+regression,natural,UCI/yacht_hydrodynamics,Forest,28.352136665949402,17.297859570128665,-11.054277095820737,progress50,progress80
+regression,natural,UCI/yacht_hydrodynamics,Kumo Tabular Small,27.71948249793462,12.386957160292313,-15.332525337642306,progress50,progress80
+regression,natural,UCI/yacht_hydrodynamics,Ridge,28.53515687487335,20.611763133571255,-7.923393741302096,progress50,progress80
+regression,natural,UCI/yacht_hydrodynamics,TabPFN-3,24.525486145739162,6.7865065568681,-17.73897958887106,progress50,progress80
+regression,natural,UCI/yacht_hydrodynamics,TabPFN-3 OOD,21.490062711817146,4.75248340543825,-16.737579306378898,progress50,progress80
+regression,natural,car/Prestige,Forest,1.1577215171700228,1.1183731772108463,-0.039348339959176526,progress50,progress80
+regression,natural,car/Prestige,Kumo Tabular Small,0.9219762167819032,0.9021074260711824,-0.01986879071072073,progress50,progress80
+regression,natural,car/Prestige,Ridge,2.327696162998758,1.794506258541348,-0.5331899044574101,progress50,progress80
+regression,natural,car/Prestige,TabPFN-3,1.216132024631727,0.7091462914409905,-0.5069857331907366,progress50,progress80
+regression,natural,car/Prestige,TabPFN-3 OOD,2.4248223909321567,0.9437972112254298,-1.481025179706727,progress50,progress80
+regression,natural,car/Salaries,Forest,1.4084227974269679,1.094790981408688,-0.31363181601827983,progress50,progress80
+regression,natural,car/Salaries,Kumo Tabular Small,1.4781091968453393,1.035961347800225,-0.4421478490451142,progress50,progress80
+regression,natural,car/Salaries,Ridge,1.4529764067363384,0.9306208353578685,-0.52235557137847,progress50,progress80
+regression,natural,car/Salaries,TabPFN-3,1.4987171950183613,0.9968758487686871,-0.5018413462496742,progress50,progress80
+regression,natural,car/Salaries,TabPFN-3 OOD,1.5688623185893276,0.9781613909954703,-0.5907009275938573,progress50,progress80
+regression,natural,datasets/airquality,Forest,1.0767565352381663,1.1569222806626376,0.08016574542447125,progress50,progress80
+regression,natural,datasets/airquality,Kumo Tabular Small,3.1279001549218277,1.0440057699982241,-2.0838943849236036,progress50,progress80
+regression,natural,datasets/airquality,Ridge,1.7872270172971185,1.1802228451202208,-0.6070041721768976,progress50,progress80
+regression,natural,datasets/airquality,TabPFN-3,3.3326647170883796,3.6157350350073374,0.28307031791895776,progress50,progress80
+regression,natural,datasets/airquality,TabPFN-3 OOD,6.711689207371568,4.682258409297449,-2.0294307980741184,progress50,progress80
+regression,natural,datasets/attenu,Forest,2.9047062043345666,1.7033319406650265,-1.20137426366954,progress50,progress80
+regression,natural,datasets/attenu,Kumo Tabular Small,2.5952925209133304,1.941163570462465,-0.6541289504508654,progress50,progress80
+regression,natural,datasets/attenu,Ridge,10.733415179256355,5.334000665133079,-5.3994145141232766,progress50,progress80
+regression,natural,datasets/attenu,TabPFN-3,2.296084254345506,1.878010932919329,-0.41807332142617687,progress50,progress80
+regression,natural,datasets/attenu,TabPFN-3 OOD,2.0835365945236526,2.0752208870767186,-0.008315707446933884,progress50,progress80
+regression,natural,datasets/iris,Forest,1.4888869151791362,0.4648275916125437,-1.0240593235665925,progress50,progress80
+regression,natural,datasets/iris,Kumo Tabular Small,0.9154671470025775,0.29214720808013583,-0.6233199389224418,progress50,progress80
+regression,natural,datasets/iris,Ridge,0.851206978748285,0.29295647857896756,-0.5582505001693173,progress50,progress80
+regression,natural,datasets/iris,TabPFN-3,0.8038038378186643,0.23622760907138596,-0.5675762287472783,progress50,progress80
+regression,natural,datasets/iris,TabPFN-3 OOD,0.9048388887788065,0.22263899919077093,-0.6821998895880356,progress50,progress80
+regression,natural,ggplot2/mpg,Forest,1.821226743481856,1.166618534797016,-0.6546082086848402,progress50,progress80
+regression,natural,ggplot2/mpg,Kumo Tabular Small,1.7272140318908105,1.1391476053899408,-0.5880664265008697,progress50,progress80
+regression,natural,ggplot2/mpg,Ridge,2.5271100138401623,1.4542638908379761,-1.0728461230021864,progress50,progress80
+regression,natural,ggplot2/mpg,TabPFN-3,1.7542988905692092,1.163606654632677,-0.5906922359365321,progress50,progress80
+regression,natural,ggplot2/mpg,TabPFN-3 OOD,1.7287396537358577,1.2395137857584828,-0.4892258679773749,progress50,progress80
+regression,natural,lme4/sleepstudy,Forest,1.6660738659889045,1.2006565079071763,-0.46541735808172807,progress50,progress80
+regression,natural,lme4/sleepstudy,Kumo Tabular Small,1.5480950630385077,1.2204239886276849,-0.3276710744108228,progress50,progress80
+regression,natural,lme4/sleepstudy,Ridge,1.1494641723404997,1.015918200689196,-0.13354597165130383,progress50,progress80
+regression,natural,lme4/sleepstudy,TabPFN-3,1.4652711922545598,0.8676750598767937,-0.5975961323777661,progress50,progress80
+regression,natural,lme4/sleepstudy,TabPFN-3 OOD,1.388159776576344,0.8463091518614981,-0.5418506247148458,progress50,progress80
+regression,natural,plm/Grunfeld,Forest,12.881561433362272,12.032163902247879,-0.8493975311143939,progress50,progress80
+regression,natural,plm/Grunfeld,Kumo Tabular Small,12.607550444065037,8.661318407156088,-3.9462320369089494,progress50,progress80
+regression,natural,plm/Grunfeld,Ridge,7.141851895620986,6.1552547933884565,-0.9865971022325296,progress50,progress80
+regression,natural,plm/Grunfeld,TabPFN-3,12.601980791351535,7.390497805039612,-5.211482986311922,progress50,progress80
+regression,natural,plm/Grunfeld,TabPFN-3 OOD,11.970962262339555,3.7847574000049766,-8.186204862334579,progress50,progress80
+classification,matched,MASS/birthwt,Forest,0.6892537363941073,0.4579062447441142,-0.23134749164999302,progress50,progress90
+classification,matched,MASS/birthwt,Kumo Tabular Small,0.57464522,0.5093654933333334,-0.06527972666666665,progress50,progress90
+classification,matched,MASS/birthwt,Logistic,0.5706433258313214,0.5035120237610585,-0.06713130207026283,progress50,progress90
+classification,matched,MASS/birthwt,TabPFN-3,0.5707014233333334,0.49822170166666674,-0.07247972166666664,progress50,progress90
+classification,matched,MASS/birthwt,TabPFN-3 OOD,0.5605307500000001,0.5007347283333333,-0.059796021666666754,progress50,progress90
+classification,matched,MASS/cats,Forest,1.44591700136653,1.1877821568992346,-0.2581348444672953,progress50,progress90
+classification,matched,MASS/cats,Kumo Tabular Small,0.9489532666666666,0.9151309466666667,-0.03382231999999985,progress50,progress90
+classification,matched,MASS/cats,Logistic,0.3849029712995422,0.5033062075756272,0.11840323627608496,progress50,progress90
+classification,matched,MASS/cats,TabPFN-3,0.96790422,0.7985043433333333,-0.16939987666666667,progress50,progress90
+classification,matched,MASS/cats,TabPFN-3 OOD,0.8246543433333334,0.58187926,-0.24277508333333342,progress50,progress90
+classification,matched,datasets/infert,Forest,0.6801751195080817,1.2413831761794523,0.5612080566713704,progress50,progress90
+classification,matched,datasets/infert,Kumo Tabular Small,0.56284541,0.5196608683333332,-0.04318454166666669,progress50,progress90
+classification,matched,datasets/infert,Logistic,0.5424960774596002,0.5518825140411465,0.009386436581546337,progress50,progress90
+classification,matched,datasets/infert,TabPFN-3,0.6025172266666666,0.5421111399999999,-0.060406086666666664,progress50,progress90
+classification,matched,datasets/infert,TabPFN-3 OOD,0.6020388566666666,0.536887195,-0.06515166166666661,progress50,progress90
+classification,natural,MASS/Pima.tr,Forest,0.9164274454878688,0.6006552346522878,-0.31577221083558105,progress50,progress90
+classification,natural,MASS/Pima.tr,Kumo Tabular Small,0.7623598633333333,0.66225072,-0.10010914333333332,progress50,progress90
+classification,natural,MASS/Pima.tr,Logistic,2.330139435767248,0.9550076920613392,-1.375131743705909,progress50,progress90
+classification,natural,MASS/Pima.tr,TabPFN-3,0.94049368,0.6873316966666666,-0.2531619833333334,progress50,progress90
+classification,natural,MASS/Pima.tr,TabPFN-3 OOD,0.9014573,0.7830413100000001,-0.11841598999999992,progress50,progress90
+classification,natural,MASS/birthwt,Forest,0.6892537363941073,0.4579062447441142,-0.23134749164999302,progress50,progress90
+classification,natural,MASS/birthwt,Kumo Tabular Small,0.57464522,0.5093654933333334,-0.06527972666666665,progress50,progress90
+classification,natural,MASS/birthwt,Logistic,0.5706433258313214,0.5035120237610585,-0.06713130207026283,progress50,progress90
+classification,natural,MASS/birthwt,TabPFN-3,0.5707014233333334,0.49822170166666674,-0.07247972166666664,progress50,progress90
+classification,natural,MASS/birthwt,TabPFN-3 OOD,0.5605307500000001,0.5007347283333333,-0.059796021666666754,progress50,progress90
+classification,natural,MASS/cats,Forest,0.667662399865743,0.5879794694321109,-0.07968293043363213,progress50,progress90
+classification,natural,MASS/cats,Kumo Tabular Small,0.6784484416666667,0.4654288398333334,-0.2130196018333334,progress50,progress90
+classification,natural,MASS/cats,Logistic,0.2945287831189699,0.2963034427273396,0.0017746596083697023,progress50,progress90
+classification,natural,MASS/cats,TabPFN-3,0.6052026500000001,0.40341775183333334,-0.2017848981666667,progress50,progress90
+classification,natural,MASS/cats,TabPFN-3 OOD,0.6237623116666667,0.33340641616666666,-0.29035589550000007,progress50,progress90
+classification,natural,MASS/crabs,Forest,10.462902723406177,0.8894242973872148,-9.573478426018964,progress50,progress90
+classification,natural,MASS/crabs,Kumo Tabular Small,1.0513823716666666,0.04816914801666666,-1.00321322365,progress50,progress90
+classification,natural,MASS/crabs,Logistic,0.1588756133628422,0.1814555901418967,0.022579976779054507,progress50,progress90
+classification,natural,MASS/crabs,TabPFN-3,0.8564991366666668,0.12401307833333333,-0.7324860583333334,progress50,progress90
+classification,natural,MASS/crabs,TabPFN-3 OOD,0.29988562,0.011902880681666667,-0.2879827393183334,progress50,progress90
+classification,natural,MASS/fgl,Forest,1.2363410596649753,0.9722187658285399,-0.2641222938364354,progress50,progress90
+classification,natural,MASS/fgl,Kumo Tabular Small,1.2913312,1.0976075666666667,-0.1937236333333332,progress50,progress90
+classification,natural,MASS/fgl,Logistic,2.816349058728975,3.0420821718425546,0.2257331131135798,progress50,progress90
+classification,natural,MASS/fgl,TabPFN-3,1.6039714333333333,1.1616150333333335,-0.44235639999999976,progress50,progress90
+classification,natural,MASS/fgl,TabPFN-3 OOD,1.5043592333333333,1.1695897333333334,-0.33476949999999994,progress50,progress90
+classification,natural,datasets/infert,Forest,0.643848857607837,1.1294042509755957,0.4855553933677586,progress50,progress90
+classification,natural,datasets/infert,Kumo Tabular Small,0.5724904166666667,0.5254531416666666,-0.047037275000000045,progress50,progress90
+classification,natural,datasets/infert,Logistic,0.567941335163427,0.5570647589891289,-0.010876576174298186,progress50,progress90
+classification,natural,datasets/infert,TabPFN-3,0.6016293733333333,0.5344792166666666,-0.06715015666666665,progress50,progress90
+classification,natural,datasets/infert,TabPFN-3 OOD,0.601320285,0.53384822,-0.067472065,progress50,progress90
+classification,natural,datasets/iris,Forest,0.19468898930607467,0.034728492627448766,-0.1599604966786259,progress50,progress90
+classification,natural,datasets/iris,Kumo Tabular Small,0.133737302,0.009776947666666667,-0.12396035433333333,progress50,progress90
+classification,natural,datasets/iris,Logistic,0.6543677305572124,0.1323607801155376,-0.5220069504416749,progress50,progress90
+classification,natural,datasets/iris,TabPFN-3,0.054877083666666666,0.011913300333333333,-0.04296378333333333,progress50,progress90
+classification,natural,datasets/iris,TabPFN-3 OOD,0.023051986,0.018234326999999998,-0.004817659000000002,progress50,progress90
+classification,natural,sklearn/breast_cancer,Forest,0.2837436939505467,0.03296809535688772,-0.25077559859365894,progress50,progress90
+classification,natural,sklearn/breast_cancer,Kumo Tabular Small,0.15647853166666667,0.007855983866666666,-0.1486225478,progress50,progress90
+classification,natural,sklearn/breast_cancer,Logistic,0.024084332456841506,0.008528178067703127,-0.015556154389138379,progress50,progress90
+classification,natural,sklearn/breast_cancer,TabPFN-3,0.05155576933333333,0.007817445753333332,-0.04373832357999999,progress50,progress90
+classification,natural,sklearn/breast_cancer,TabPFN-3 OOD,0.037684469,0.009212883341666667,-0.028471585658333333,progress50,progress90
+classification,natural,sklearn/wine,Forest,0.49215390369391976,0.14091579727179893,-0.35123810642212083,progress50,progress90
+classification,natural,sklearn/wine,Kumo Tabular Small,0.10209268500000002,0.043060821783333335,-0.059031863216666675,progress50,progress90
+classification,natural,sklearn/wine,Logistic,0.22836887043581489,0.050547811664035595,-0.1778210587717793,progress50,progress90
+classification,natural,sklearn/wine,TabPFN-3,0.13159689216666667,0.058422694829999997,-0.07317419733666666,progress50,progress90
+classification,natural,sklearn/wine,TabPFN-3 OOD,0.23910795366666668,0.12630465376,-0.11280329990666668,progress50,progress90
+regression,matched,Ecdat/Diamond,Forest,4.4951685926080875,0.356095148758813,-4.1390734438492744,progress50,progress90
+regression,matched,Ecdat/Diamond,Kumo Tabular Small,3.4467279658145826,0.5226919935603589,-2.9240359722542237,progress50,progress90
+regression,matched,Ecdat/Diamond,Ridge,1.9208219948552454,0.37114125534538217,-1.5496807395098633,progress50,progress90
+regression,matched,Ecdat/Diamond,TabPFN-3,2.0778554905742963,1.2660598568144932,-0.8117956337598031,progress50,progress90
+regression,matched,Ecdat/Diamond,TabPFN-3 OOD,0.7485279946591867,1.3045280975877052,0.5560001029285184,progress50,progress90
+regression,matched,Ecdat/Gasoline,Forest,0.37442010897210815,0.26651834397942487,-0.10790176499268328,progress50,progress90
+regression,matched,Ecdat/Gasoline,Kumo Tabular Small,0.2445066909042107,0.15880110292211164,-0.08570558798209907,progress50,progress90
+regression,matched,Ecdat/Gasoline,Ridge,0.1536099606015562,0.1292415405225759,-0.024368420078980324,progress50,progress90
+regression,matched,Ecdat/Gasoline,TabPFN-3,0.2833027739543217,0.13981063082981168,-0.14349214312451,progress50,progress90
+regression,matched,Ecdat/Gasoline,TabPFN-3 OOD,0.2844231127661239,0.14435540314211237,-0.14006770962401155,progress50,progress90
+regression,matched,Ecdat/Housing,Forest,1.170490394187573,1.022764912424892,-0.14772548176268097,progress50,progress90
+regression,matched,Ecdat/Housing,Kumo Tabular Small,0.993287222692428,1.0032413299077874,0.009954107215359331,progress50,progress90
+regression,matched,Ecdat/Housing,Ridge,1.2805470953299136,1.0752567766955583,-0.20529031863435548,progress50,progress90
+regression,matched,Ecdat/Housing,TabPFN-3,0.942260799128174,1.03070346686518,0.0884426677370061,progress50,progress90
+regression,matched,Ecdat/Housing,TabPFN-3 OOD,1.0316023604560287,1.1162958260850668,0.0846934656290381,progress50,progress90
+regression,matched,Ecdat/Journals,Forest,0.8098533826256831,0.49842947703116197,-0.3114239055945211,progress50,progress90
+regression,matched,Ecdat/Journals,Kumo Tabular Small,0.6089714367342506,0.4650847850828632,-0.14388665165138737,progress50,progress90
+regression,matched,Ecdat/Journals,Ridge,0.4302415257063113,0.40660448822407697,-0.023637037482234335,progress50,progress90
+regression,matched,Ecdat/Journals,TabPFN-3,0.4364236100658815,0.4697240680984774,0.0333004580325959,progress50,progress90
+regression,matched,Ecdat/Journals,TabPFN-3 OOD,0.44023207198256004,0.4665923965792229,0.026360324596662876,progress50,progress90
+regression,matched,Ecdat/Labour,Forest,0.6265255732323297,0.511992555701953,-0.1145330175303767,progress50,progress90
+regression,matched,Ecdat/Labour,Kumo Tabular Small,0.8940603528593188,1.3541223400162015,0.46006198715688257,progress50,progress90
+regression,matched,Ecdat/Labour,Ridge,0.4170353942981037,0.4334467601279753,0.016411365829871592,progress50,progress90
+regression,matched,Ecdat/Labour,TabPFN-3,0.592549093315553,0.43215558955289146,-0.1603935037626616,progress50,progress90
+regression,matched,Ecdat/Labour,TabPFN-3 OOD,0.8552819611801626,0.6730091313148937,-0.18227282986526896,progress50,progress90
+regression,matched,Ecdat/Nerlove,Forest,13.40488833320411,9.184511004094116,-4.220377329109994,progress50,progress90
+regression,matched,Ecdat/Nerlove,Kumo Tabular Small,13.097650653717837,7.682300598499761,-5.4153500552180756,progress50,progress90
+regression,matched,Ecdat/Nerlove,Ridge,2.6061717738687182,3.029036353469678,0.42286457960096013,progress50,progress90
+regression,matched,Ecdat/Nerlove,TabPFN-3,11.652222340437223,6.012458551604529,-5.6397637888326955,progress50,progress90
+regression,matched,Ecdat/Nerlove,TabPFN-3 OOD,7.734222410002483,12.028023616801304,4.293801206798822,progress50,progress90
+regression,matched,MASS/birthwt,Forest,1.140278965211978,1.1842565785210541,0.043977613309076014,progress50,progress90
+regression,matched,MASS/birthwt,Kumo Tabular Small,1.150593402902114,1.094038772313638,-0.05655463058847626,progress50,progress90
+regression,matched,MASS/birthwt,Ridge,1.2250508927392145,1.1240956878039237,-0.1009552049352907,progress50,progress90
+regression,matched,MASS/birthwt,TabPFN-3,1.1730484495243165,1.108387794883353,-0.06466065464096349,progress50,progress90
+regression,matched,MASS/birthwt,TabPFN-3 OOD,1.1814510548467894,1.1256913311923247,-0.05575972365446469,progress50,progress90
+regression,matched,MASS/cats,Forest,2.302310571363272,1.4355652968477448,-0.8667452745155272,progress50,progress90
+regression,matched,MASS/cats,Kumo Tabular Small,2.2335674685628555,1.1976548229099162,-1.0359126456529393,progress50,progress90
+regression,matched,MASS/cats,Ridge,1.3763477982751218,1.0976602326446396,-0.27868756563048214,progress50,progress90
+regression,matched,MASS/cats,TabPFN-3,1.9568446489746334,1.1952769713605298,-0.7615676776141035,progress50,progress90
+regression,matched,MASS/cats,TabPFN-3 OOD,1.7653582758031816,1.1382111439264233,-0.6271471318767582,progress50,progress90
+regression,matched,MASS/cpus,Forest,0.040038288649517605,0.08704356912850171,0.047005280478984106,progress50,progress90
+regression,matched,MASS/cpus,Kumo Tabular Small,0.027421411781425032,0.07848448085129484,0.05106306906986981,progress50,progress90
+regression,matched,MASS/cpus,Ridge,1.463206739536015,0.3065710548577921,-1.156635684678223,progress50,progress90
+regression,matched,MASS/cpus,TabPFN-3,0.0346215123867683,0.07184129212866389,0.03721977974189559,progress50,progress90
+regression,matched,MASS/cpus,TabPFN-3 OOD,0.04130548691639396,0.0799145624765442,0.03860907556015024,progress50,progress90
+regression,matched,MASS/gilgais,Forest,1.2448867590753712,0.9385833955427101,-0.3063033635326609,progress50,progress90
+regression,matched,MASS/gilgais,Kumo Tabular Small,1.219575107750798,0.9190027446601962,-0.30057236309060176,progress50,progress90
+regression,matched,MASS/gilgais,Ridge,1.1170431957551077,0.9820883400680452,-0.1349548556870624,progress50,progress90
+regression,matched,MASS/gilgais,TabPFN-3,1.0517254498470638,0.9329352569462399,-0.11879019290082404,progress50,progress90
+regression,matched,MASS/gilgais,TabPFN-3 OOD,1.068325514072293,0.9320756153643278,-0.1362498987079651,progress50,progress90
+regression,matched,UCI/auto_mpg,Forest,1.80377033483015,0.9543215820309863,-0.8494487527991637,progress50,progress90
+regression,matched,UCI/auto_mpg,Kumo Tabular Small,0.715345508230483,0.8616766005709118,0.14633109234042874,progress50,progress90
+regression,matched,UCI/auto_mpg,Ridge,1.5842660328810816,0.9142315384918953,-0.6700344943891863,progress50,progress90
+regression,matched,UCI/auto_mpg,TabPFN-3,1.2022761581075272,0.8562099101419395,-0.3460662479655877,progress50,progress90
+regression,matched,UCI/auto_mpg,TabPFN-3 OOD,0.9901586077213612,0.8535954630609683,-0.13656314466039288,progress50,progress90
+regression,matched,UCI/real_estate_valuation_data_set,Forest,0.8474657218113764,0.7053574605355986,-0.14210826127577786,progress50,progress90
+regression,matched,UCI/real_estate_valuation_data_set,Kumo Tabular Small,0.9205885451560958,0.7498027826266012,-0.17078576252949462,progress50,progress90
+regression,matched,UCI/real_estate_valuation_data_set,Ridge,1.3708471827494009,0.9445301661138871,-0.4263170166355138,progress50,progress90
+regression,matched,UCI/real_estate_valuation_data_set,TabPFN-3,0.8953407982262627,0.7175460732549368,-0.1777947249713258,progress50,progress90
+regression,matched,UCI/real_estate_valuation_data_set,TabPFN-3 OOD,0.9698971509278465,0.7166767198956857,-0.25322043103216074,progress50,progress90
+regression,matched,UCI/yacht_hydrodynamics,Forest,28.352136665949402,9.695686006157436,-18.656450659791965,progress50,progress90
+regression,matched,UCI/yacht_hydrodynamics,Kumo Tabular Small,27.71948249793462,2.185735708627995,-25.533746789306626,progress50,progress90
+regression,matched,UCI/yacht_hydrodynamics,Ridge,28.53515687487335,16.007433734221944,-12.527723140651407,progress50,progress90
+regression,matched,UCI/yacht_hydrodynamics,TabPFN-3,24.525486145739162,3.4012582291451294,-21.124227916594034,progress50,progress90
+regression,matched,UCI/yacht_hydrodynamics,TabPFN-3 OOD,21.490062711817146,1.4979622766686251,-19.992100435148522,progress50,progress90
+regression,matched,car/Salaries,Forest,1.419782165536822,1.3660119462208666,-0.05377021931595527,progress50,progress90
+regression,matched,car/Salaries,Kumo Tabular Small,1.4825904022118088,1.3504659602089968,-0.13212444200281204,progress50,progress90
+regression,matched,car/Salaries,Ridge,1.483437229704845,1.3608570446790622,-0.12258018502578283,progress50,progress90
+regression,matched,car/Salaries,TabPFN-3,1.7365809263390715,1.3489909960355637,-0.38758993030350775,progress50,progress90
+regression,matched,car/Salaries,TabPFN-3 OOD,1.7624044600649302,1.3506563658071495,-0.4117480942577807,progress50,progress90
+regression,matched,datasets/attenu,Forest,2.8903932290942587,1.101899385769784,-1.7884938433244744,progress50,progress90
+regression,matched,datasets/attenu,Kumo Tabular Small,2.5791179820067454,1.145068599517831,-1.4340493824889142,progress50,progress90
+regression,matched,datasets/attenu,Ridge,8.664977564108622,3.2820828395099135,-5.3828947245987075,progress50,progress90
+regression,matched,datasets/attenu,TabPFN-3,2.185300211065162,1.2124904654883744,-0.9728097455767877,progress50,progress90
+regression,matched,datasets/attenu,TabPFN-3 OOD,2.0397855799893856,1.2014303970616642,-0.838355182927721,progress50,progress90
+regression,matched,datasets/iris,Forest,0.9794034121051608,0.5715153156297688,-0.40788809647539204,progress50,progress90
+regression,matched,datasets/iris,Kumo Tabular Small,0.949350738743503,0.3976147223571734,-0.5517360163863296,progress50,progress90
+regression,matched,datasets/iris,Ridge,0.6193767089624983,0.32594202070387923,-0.29343468825861907,progress50,progress90
+regression,matched,datasets/iris,TabPFN-3,0.6969824804088409,0.3571603521138108,-0.3398221282950301,progress50,progress90
+regression,matched,datasets/iris,TabPFN-3 OOD,0.6661780639821152,0.32889954608511485,-0.33727851789700036,progress50,progress90
+regression,matched,lme4/sleepstudy,Forest,1.6660738659889045,0.9401278891595175,-0.7259459768293869,progress50,progress90
+regression,matched,lme4/sleepstudy,Kumo Tabular Small,1.5480950630385077,0.9619602156394125,-0.5861348473990953,progress50,progress90
+regression,matched,lme4/sleepstudy,Ridge,1.1494641723404997,0.9815332415332374,-0.1679309308072624,progress50,progress90
+regression,matched,lme4/sleepstudy,TabPFN-3,1.4652711922545598,0.8420308334202226,-0.6232403588343371,progress50,progress90
+regression,matched,lme4/sleepstudy,TabPFN-3 OOD,1.388159776576344,0.8753394758239946,-0.5128203007523493,progress50,progress90
+regression,natural,Ecdat/Diamond,Forest,3.0297442328686297,0.2952902009193705,-2.7344540319492596,progress50,progress90
+regression,natural,Ecdat/Diamond,Kumo Tabular Small,2.334627182330491,0.32680274162651674,-2.0078244407039745,progress50,progress90
+regression,natural,Ecdat/Diamond,Ridge,1.478441917964303,0.39937605398566683,-1.079065863978636,progress50,progress90
+regression,natural,Ecdat/Diamond,TabPFN-3,1.6950353071453508,0.6689408569813154,-1.0260944501640354,progress50,progress90
+regression,natural,Ecdat/Diamond,TabPFN-3 OOD,0.9804890853222441,0.6828719629333998,-0.29761712238884436,progress50,progress90
+regression,natural,Ecdat/Gasoline,Forest,2.127464446045674,1.1276341201359958,-0.9998303259096781,progress50,progress90
+regression,natural,Ecdat/Gasoline,Kumo Tabular Small,1.8579022640312215,0.42263870182068347,-1.435263562210538,progress50,progress90
+regression,natural,Ecdat/Gasoline,Ridge,1.0899109059315848,0.26037658545050785,-0.8295343204810769,progress50,progress90
+regression,natural,Ecdat/Gasoline,TabPFN-3,1.375328346748677,0.6172853211696503,-0.7580430255790267,progress50,progress90
+regression,natural,Ecdat/Gasoline,TabPFN-3 OOD,1.0318671716350043,0.5808652992150869,-0.4510018724199174,progress50,progress90
+regression,natural,Ecdat/Housing,Forest,1.2625720875488449,1.0357135209737742,-0.2268585665750706,progress50,progress90
+regression,natural,Ecdat/Housing,Kumo Tabular Small,1.0941608008974346,1.2880936084329813,0.19393280753554665,progress50,progress90
+regression,natural,Ecdat/Housing,Ridge,1.2761022664709682,1.0861124235517883,-0.1899898429191801,progress50,progress90
+regression,natural,Ecdat/Housing,TabPFN-3,1.054574741678131,1.1420620017426646,0.08748726006453356,progress50,progress90
+regression,natural,Ecdat/Housing,TabPFN-3 OOD,1.1055509498745033,1.2353607786313359,0.1298098287568325,progress50,progress90
+regression,natural,Ecdat/Journals,Forest,2.3992010198201674,2.2891340392424384,-0.11006698057772898,progress50,progress90
+regression,natural,Ecdat/Journals,Kumo Tabular Small,2.764532926599266,2.2967973851445693,-0.4677355414546965,progress50,progress90
+regression,natural,Ecdat/Journals,Ridge,2.153842999783502,2.069084180220907,-0.08475881956259512,progress50,progress90
+regression,natural,Ecdat/Journals,TabPFN-3,2.5425132698932367,2.313451032695737,-0.22906223719749955,progress50,progress90
+regression,natural,Ecdat/Journals,TabPFN-3 OOD,2.494606203956448,2.2519903055339054,-0.24261589842254236,progress50,progress90
+regression,natural,Ecdat/Labour,Forest,13.869288561427933,14.342221956852823,0.47293339542489116,progress50,progress90
+regression,natural,Ecdat/Labour,Kumo Tabular Small,11.823817797913415,11.029971935335187,-0.7938458625782286,progress50,progress90
+regression,natural,Ecdat/Labour,Ridge,6.358262916880666,3.191016711359046,-3.1672462055216206,progress50,progress90
+regression,natural,Ecdat/Labour,TabPFN-3,12.794218603142067,12.421269586084936,-0.3729490170571313,progress50,progress90
+regression,natural,Ecdat/Labour,TabPFN-3 OOD,12.64305702371218,12.111875939795057,-0.5311810839171214,progress50,progress90
+regression,natural,Ecdat/Nerlove,Forest,14.75691899541903,10.592267127197054,-4.164651868221977,progress50,progress90
+regression,natural,Ecdat/Nerlove,Kumo Tabular Small,14.4383459163849,9.082959395203057,-5.355386521181844,progress50,progress90
+regression,natural,Ecdat/Nerlove,Ridge,3.947859778945354,4.465157329706599,0.5172975507612455,progress50,progress90
+regression,natural,Ecdat/Nerlove,TabPFN-3,12.946751063101534,6.804440685947703,-6.142310377153831,progress50,progress90
+regression,natural,Ecdat/Nerlove,TabPFN-3 OOD,9.020948727909262,11.989045169232426,2.9680964413231625,progress50,progress90
+regression,natural,MASS/Cars93,Forest,3.0214095322969197,1.7038265223168947,-1.317583009980025,progress50,progress90
+regression,natural,MASS/Cars93,Kumo Tabular Small,2.8766614885369615,1.5526741123425447,-1.323987376194417,progress50,progress90
+regression,natural,MASS/Cars93,Ridge,2.924744761775056,1.9378356172622326,-0.9869091445128232,progress50,progress90
+regression,natural,MASS/Cars93,TabPFN-3,2.215302107197532,1.287711573184976,-0.927590534012556,progress50,progress90
+regression,natural,MASS/Cars93,TabPFN-3 OOD,1.5113029902019204,1.1537996152061036,-0.35750337499581675,progress50,progress90
+regression,natural,MASS/birthwt,Forest,1.140278965211978,1.1842565785210541,0.043977613309076014,progress50,progress90
+regression,natural,MASS/birthwt,Kumo Tabular Small,1.150593402902114,1.094038772313638,-0.05655463058847626,progress50,progress90
+regression,natural,MASS/birthwt,Ridge,1.2250508927392145,1.1240956878039237,-0.1009552049352907,progress50,progress90
+regression,natural,MASS/birthwt,TabPFN-3,1.1730484495243165,1.108387794883353,-0.06466065464096349,progress50,progress90
+regression,natural,MASS/birthwt,TabPFN-3 OOD,1.1814510548467894,1.1256913311923247,-0.05575972365446469,progress50,progress90
+regression,natural,MASS/cats,Forest,2.302310571363272,1.4355652968477448,-0.8667452745155272,progress50,progress90
+regression,natural,MASS/cats,Kumo Tabular Small,2.2335674685628555,1.1976548229099162,-1.0359126456529393,progress50,progress90
+regression,natural,MASS/cats,Ridge,1.3763477982751218,1.0976602326446396,-0.27868756563048214,progress50,progress90
+regression,natural,MASS/cats,TabPFN-3,1.9568446489746334,1.1952769713605298,-0.7615676776141035,progress50,progress90
+regression,natural,MASS/cats,TabPFN-3 OOD,1.7653582758031816,1.1382111439264233,-0.6271471318767582,progress50,progress90
+regression,natural,MASS/cpus,Forest,4.815580651231236,1.9699774155187346,-2.8456032357125007,progress50,progress90
+regression,natural,MASS/cpus,Kumo Tabular Small,4.098881117294892,1.9803896928211637,-2.1184914244737274,progress50,progress90
+regression,natural,MASS/cpus,Ridge,4.206610772146345,1.9349973301702128,-2.2716134419761316,progress50,progress90
+regression,natural,MASS/cpus,TabPFN-3,2.544804809049567,1.530460528138886,-1.0143442809106813,progress50,progress90
+regression,natural,MASS/cpus,TabPFN-3 OOD,1.8465395460032945,1.8178122166644244,-0.02872732933887013,progress50,progress90
+regression,natural,MASS/crabs,Forest,2.7694316858772043,0.7628700892086472,-2.0065615966685573,progress50,progress90
+regression,natural,MASS/crabs,Kumo Tabular Small,1.0642866651576717,0.35362693373779885,-0.7106597314198728,progress50,progress90
+regression,natural,MASS/crabs,Ridge,0.2905406038190148,0.22400365250563453,-0.06653695131338032,progress50,progress90
+regression,natural,MASS/crabs,TabPFN-3,0.8360620349266679,0.23923244110002603,-0.5968295938266418,progress50,progress90
+regression,natural,MASS/crabs,TabPFN-3 OOD,0.7335484311437203,0.2020583301735206,-0.5314901009701997,progress50,progress90
+regression,natural,MASS/fgl,Forest,0.9286848153187062,0.8557510021293475,-0.07293381318935865,progress50,progress90
+regression,natural,MASS/fgl,Kumo Tabular Small,0.553339672607654,0.5032008931029974,-0.050138779504656616,progress50,progress90
+regression,natural,MASS/fgl,Ridge,0.3459993639978618,0.33608881248796035,-0.009910551509901444,progress50,progress90
+regression,natural,MASS/fgl,TabPFN-3,0.4521787927847344,0.46848471658757984,0.01630592380284543,progress50,progress90
+regression,natural,MASS/fgl,TabPFN-3 OOD,0.38091334480748834,0.362876665209538,-0.018036679597950328,progress50,progress90
+regression,natural,MASS/gilgais,Forest,1.2448867590753712,0.9385833955427101,-0.3063033635326609,progress50,progress90
+regression,natural,MASS/gilgais,Kumo Tabular Small,1.219575107750798,0.9190027446601962,-0.30057236309060176,progress50,progress90
+regression,natural,MASS/gilgais,Ridge,1.1170431957551077,0.9820883400680452,-0.1349548556870624,progress50,progress90
+regression,natural,MASS/gilgais,TabPFN-3,1.0517254498470638,0.9329352569462399,-0.11879019290082404,progress50,progress90
+regression,natural,MASS/gilgais,TabPFN-3 OOD,1.068325514072293,0.9320756153643278,-0.1362498987079651,progress50,progress90
+regression,natural,UCI/auto_mpg,Forest,1.399769435160286,0.5748483188530092,-0.8249211163072769,progress50,progress90
+regression,natural,UCI/auto_mpg,Kumo Tabular Small,0.7494891909642594,0.5577479371873957,-0.19174125377686363,progress50,progress90
+regression,natural,UCI/auto_mpg,Ridge,1.6470419966610221,0.9682269402205572,-0.6788150564404649,progress50,progress90
+regression,natural,UCI/auto_mpg,TabPFN-3,0.7083725526126655,0.537842314621248,-0.17053023799141753,progress50,progress90
+regression,natural,UCI/auto_mpg,TabPFN-3 OOD,0.6641256567258884,0.5432524941218951,-0.12087316260399328,progress50,progress90
+regression,natural,UCI/real_estate_valuation_data_set,Forest,0.8474657218113764,0.7053574605355986,-0.14210826127577786,progress50,progress90
+regression,natural,UCI/real_estate_valuation_data_set,Kumo Tabular Small,0.9205885451560958,0.7498027826266012,-0.17078576252949462,progress50,progress90
+regression,natural,UCI/real_estate_valuation_data_set,Ridge,1.3708471827494009,0.9445301661138871,-0.4263170166355138,progress50,progress90
+regression,natural,UCI/real_estate_valuation_data_set,TabPFN-3,0.8953407982262627,0.7175460732549368,-0.1777947249713258,progress50,progress90
+regression,natural,UCI/real_estate_valuation_data_set,TabPFN-3 OOD,0.9698971509278465,0.7166767198956857,-0.25322043103216074,progress50,progress90
+regression,natural,UCI/yacht_hydrodynamics,Forest,28.352136665949402,9.695686006157436,-18.656450659791965,progress50,progress90
+regression,natural,UCI/yacht_hydrodynamics,Kumo Tabular Small,27.71948249793462,2.185735708627995,-25.533746789306626,progress50,progress90
+regression,natural,UCI/yacht_hydrodynamics,Ridge,28.53515687487335,16.007433734221944,-12.527723140651407,progress50,progress90
+regression,natural,UCI/yacht_hydrodynamics,TabPFN-3,24.525486145739162,3.4012582291451294,-21.124227916594034,progress50,progress90
+regression,natural,UCI/yacht_hydrodynamics,TabPFN-3 OOD,21.490062711817146,1.4979622766686251,-19.992100435148522,progress50,progress90
+regression,natural,car/Prestige,Forest,1.1577215171700228,0.940551627477778,-0.21716988969224482,progress50,progress90
+regression,natural,car/Prestige,Kumo Tabular Small,0.9219762167819032,0.6738301295179483,-0.24814608726395487,progress50,progress90
+regression,natural,car/Prestige,Ridge,2.327696162998758,1.352489260901991,-0.9752069020967675,progress50,progress90
+regression,natural,car/Prestige,TabPFN-3,1.216132024631727,0.6267127414801815,-0.5894192831515456,progress50,progress90
+regression,natural,car/Prestige,TabPFN-3 OOD,2.4248223909321567,0.5893504304635202,-1.8354719604686367,progress50,progress90
+regression,natural,car/Salaries,Forest,1.4084227974269679,0.898105679653391,-0.5103171177735768,progress50,progress90
+regression,natural,car/Salaries,Kumo Tabular Small,1.4781091968453393,0.9132092822596218,-0.5648999145857174,progress50,progress90
+regression,natural,car/Salaries,Ridge,1.4529764067363384,0.9236721533986433,-0.5293042533376953,progress50,progress90
+regression,natural,car/Salaries,TabPFN-3,1.4987171950183613,0.9120946977064848,-0.5866224973118765,progress50,progress90
+regression,natural,car/Salaries,TabPFN-3 OOD,1.5688623185893276,0.9259471744860635,-0.642915144103264,progress50,progress90
+regression,natural,datasets/airquality,Forest,1.0767565352381663,0.9514086190311011,-0.1253479162070652,progress50,progress90
+regression,natural,datasets/airquality,Kumo Tabular Small,3.1279001549218277,1.002429121982252,-2.125471032939576,progress50,progress90
+regression,natural,datasets/airquality,Ridge,1.7872270172971185,1.004486983834682,-0.7827400334624365,progress50,progress90
+regression,natural,datasets/airquality,TabPFN-3,3.3326647170883796,2.1688412966783632,-1.1638234204100164,progress50,progress90
+regression,natural,datasets/airquality,TabPFN-3 OOD,6.711689207371568,2.8810926986598573,-3.83059650871171,progress50,progress90
+regression,natural,datasets/attenu,Forest,2.9047062043345666,1.1536792265660882,-1.7510269777684782,progress50,progress90
+regression,natural,datasets/attenu,Kumo Tabular Small,2.5952925209133304,1.1660123733249061,-1.4292801475884243,progress50,progress90
+regression,natural,datasets/attenu,Ridge,10.733415179256355,3.7836754793753373,-6.949739699881018,progress50,progress90
+regression,natural,datasets/attenu,TabPFN-3,2.296084254345506,1.2653410746780285,-1.0307431796674773,progress50,progress90
+regression,natural,datasets/attenu,TabPFN-3 OOD,2.0835365945236526,1.262321182281186,-0.8212154122424664,progress50,progress90
+regression,natural,datasets/iris,Forest,1.4888869151791362,0.4722831844211385,-1.0166037307579976,progress50,progress90
+regression,natural,datasets/iris,Kumo Tabular Small,0.9154671470025775,0.3351409035542141,-0.5803262434483634,progress50,progress90
+regression,natural,datasets/iris,Ridge,0.851206978748285,0.27080120679508246,-0.5804057719532024,progress50,progress90
+regression,natural,datasets/iris,TabPFN-3,0.8038038378186643,0.28742726914554423,-0.51637656867312,progress50,progress90
+regression,natural,datasets/iris,TabPFN-3 OOD,0.9048388887788065,0.2797157122384925,-0.6251231765403139,progress50,progress90
+regression,natural,ggplot2/mpg,Forest,1.821226743481856,1.3610546269303125,-0.46017211655154355,progress50,progress90
+regression,natural,ggplot2/mpg,Kumo Tabular Small,1.7272140318908105,1.3024307744725903,-0.4247832574182201,progress50,progress90
+regression,natural,ggplot2/mpg,Ridge,2.5271100138401623,1.3575703825112286,-1.169539631328934,progress50,progress90
+regression,natural,ggplot2/mpg,TabPFN-3,1.7542988905692092,1.2980146989633343,-0.45628419160587497,progress50,progress90
+regression,natural,ggplot2/mpg,TabPFN-3 OOD,1.7287396537358577,1.3550624727484974,-0.37367718098736025,progress50,progress90
+regression,natural,lme4/sleepstudy,Forest,1.6660738659889045,0.9401278891595175,-0.7259459768293869,progress50,progress90
+regression,natural,lme4/sleepstudy,Kumo Tabular Small,1.5480950630385077,0.9619602156394125,-0.5861348473990953,progress50,progress90
+regression,natural,lme4/sleepstudy,Ridge,1.1494641723404997,0.9815332415332374,-0.1679309308072624,progress50,progress90
+regression,natural,lme4/sleepstudy,TabPFN-3,1.4652711922545598,0.8420308334202226,-0.6232403588343371,progress50,progress90
+regression,natural,lme4/sleepstudy,TabPFN-3 OOD,1.388159776576344,0.8753394758239946,-0.5128203007523493,progress50,progress90
+regression,natural,plm/Grunfeld,Forest,12.881561433362272,10.708143538277906,-2.173417895084367,progress50,progress90
+regression,natural,plm/Grunfeld,Kumo Tabular Small,12.607550444065037,7.373555844160243,-5.233994599904795,progress50,progress90
+regression,natural,plm/Grunfeld,Ridge,7.141851895620986,4.257481608417486,-2.8843702872035006,progress50,progress90
+regression,natural,plm/Grunfeld,TabPFN-3,12.601980791351535,4.095212889438342,-8.506767901913193,progress50,progress90
+regression,natural,plm/Grunfeld,TabPFN-3 OOD,11.970962262339555,6.937144368157727,-5.033817894181827,progress50,progress90
+classification,matched,MASS/Pima.tr,Forest,0.5144607822149528,0.5422388858596204,0.027778103644667596,radial,explicit
+classification,matched,MASS/Pima.tr,Kumo Tabular Small,0.4639232866666667,0.4804753033333333,0.016552016666666614,radial,explicit
+classification,matched,MASS/Pima.tr,Logistic,0.41637838360707785,0.6907660380834203,0.27438765447634245,radial,explicit
+classification,matched,MASS/Pima.tr,TabPFN-3,0.46696541333333325,0.46713712,0.00017170666666677104,radial,explicit
+classification,matched,MASS/Pima.tr,TabPFN-3 OOD,0.4710950566666667,0.48703085333333335,0.01593579666666667,radial,explicit
+classification,matched,MASS/birthwt,Forest,0.6969755594905412,0.7080231413256107,0.011047581835069487,radial,explicit
+classification,matched,MASS/birthwt,Kumo Tabular Small,0.5804173466666667,0.58767938,0.0072620333333333065,radial,explicit
+classification,matched,MASS/birthwt,Logistic,0.5969298074008814,0.5968793416329007,-5.04657679807341e-05,radial,explicit
+classification,matched,MASS/birthwt,TabPFN-3,0.5696167533333334,0.5700437800000001,0.00042702666666671885,radial,explicit
+classification,matched,MASS/birthwt,TabPFN-3 OOD,0.5664341766666667,0.6010967566666666,0.03466257999999989,radial,explicit
+classification,matched,MASS/cats,Forest,0.3051418505888582,0.29378894664773986,-0.01135290394111832,radial,explicit
+classification,matched,MASS/cats,Kumo Tabular Small,0.34930285666666666,0.3669673033333334,0.017664446666666722,radial,explicit
+classification,matched,MASS/cats,Logistic,0.3021042394806982,0.2736813809726197,-0.02842285850807852,radial,explicit
+classification,matched,MASS/cats,TabPFN-3,0.30278816999999997,0.2994846533333333,-0.0033035166666666727,radial,explicit
+classification,matched,MASS/cats,TabPFN-3 OOD,0.30845305666666667,0.29000248666666667,-0.01845057,radial,explicit
+classification,matched,MASS/crabs,Forest,0.5703235222668659,0.6278863220227825,0.057562799755916605,radial,explicit
+classification,matched,MASS/crabs,Kumo Tabular Small,0.062670378,0.059931004333333336,-0.0027393736666666627,radial,explicit
+classification,matched,MASS/crabs,Logistic,0.1985188173522374,0.19600100197039402,-0.002517815381843369,radial,explicit
+classification,matched,MASS/crabs,TabPFN-3,0.24240714666666666,0.23603576333333334,-0.006371383333333314,radial,explicit
+classification,matched,MASS/crabs,TabPFN-3 OOD,0.004377175,0.008233554866666668,0.003856379866666668,radial,explicit
+classification,matched,boot/urine,Forest,0.4647114390010541,0.4917219596918694,0.027010520690815276,radial,explicit
+classification,matched,boot/urine,Kumo Tabular Small,0.43590407000000003,0.48549311333333334,0.049589043333333305,radial,explicit
+classification,matched,boot/urine,Logistic,0.6776478724190588,0.7217131520090887,0.04406527959002993,radial,explicit
+classification,matched,boot/urine,TabPFN-3,0.44151103333333336,0.5430329,0.10152186666666668,radial,explicit
+classification,matched,boot/urine,TabPFN-3 OOD,0.50960843,0.5373574900000001,0.027749060000000103,radial,explicit
+classification,matched,datasets/infert,Forest,0.6948014481001232,0.7079181707495629,0.013116722649439638,radial,explicit
+classification,matched,datasets/infert,Kumo Tabular Small,0.6423737,0.6501803066666666,0.007806606666666549,radial,explicit
+classification,matched,datasets/infert,Logistic,0.6807187725118263,0.6636696811224497,-0.017049091389376603,radial,explicit
+classification,matched,datasets/infert,TabPFN-3,0.7693879533333333,0.7563281433333334,-0.013059809999999894,radial,explicit
+classification,matched,datasets/infert,TabPFN-3 OOD,0.7435539333333333,0.7466563,0.003102366666666745,radial,explicit
+classification,matched,datasets/iris,Forest,0.1671512698723798,0.16400517532860684,-0.0031460945437729593,radial,explicit
+classification,matched,datasets/iris,Kumo Tabular Small,0.05572930833333334,0.09206721133333334,0.036337903000000005,radial,explicit
+classification,matched,datasets/iris,Logistic,0.109649594909258,0.1431087895911497,0.033459194681891694,radial,explicit
+classification,matched,datasets/iris,TabPFN-3,0.04257239766666667,0.079288448,0.036716050333333326,radial,explicit
+classification,matched,datasets/iris,TabPFN-3 OOD,0.03646773233333333,0.07808242,0.04161468766666667,radial,explicit
+classification,matched,rpart/kyphosis,Forest,0.39777755495037,0.5401155724571102,0.1423380175067402,radial,explicit
+classification,matched,rpart/kyphosis,Kumo Tabular Small,0.6928341666666666,0.633271,-0.05956316666666661,radial,explicit
+classification,matched,rpart/kyphosis,Logistic,0.5941772126654644,0.354841766688572,-0.23933544597689244,radial,explicit
+classification,matched,rpart/kyphosis,TabPFN-3,0.7533038466666667,0.6053893,-0.1479145466666667,radial,explicit
+classification,matched,rpart/kyphosis,TabPFN-3 OOD,0.6883132999999999,0.5835966666666667,-0.10471663333333325,radial,explicit
+classification,matched,sklearn/breast_cancer,Forest,0.03518388696773293,0.0454054044899839,0.010221517522250964,radial,explicit
+classification,matched,sklearn/breast_cancer,Kumo Tabular Small,0.005225798900000001,0.006374848033333334,0.0011490491333333332,radial,explicit
+classification,matched,sklearn/breast_cancer,Logistic,0.006035133274946101,0.0036128510949876,-0.0024222821799585012,radial,explicit
+classification,matched,sklearn/breast_cancer,TabPFN-3,0.0021543516333333334,0.0024009704666666663,0.000246618833333333,radial,explicit
+classification,matched,sklearn/breast_cancer,TabPFN-3 OOD,0.002321639733333333,0.0023306736666666664,9.033933333333233e-06,radial,explicit
+classification,matched,sklearn/wine,Forest,0.13361212814667656,0.172056692710058,0.03844456456338144,radial,explicit
+classification,matched,sklearn/wine,Kumo Tabular Small,0.007055202466666667,0.022104563666666664,0.015049361199999996,radial,explicit
+classification,matched,sklearn/wine,Logistic,0.0530627495588459,0.2736041826448632,0.22054143308601729,radial,explicit
+classification,matched,sklearn/wine,TabPFN-3,0.0015300461333333333,0.0033979762333333336,0.0018679301000000003,radial,explicit
+classification,matched,sklearn/wine,TabPFN-3 OOD,0.0008234411333333334,0.0021963442,0.0013729030666666665,radial,explicit
+classification,natural,MASS/Pima.tr,Forest,0.5152270716632583,0.5488675328583755,0.03364046119511721,radial,explicit
+classification,natural,MASS/Pima.tr,Kumo Tabular Small,0.47744811666666664,0.51625073,0.03880261333333335,radial,explicit
+classification,natural,MASS/Pima.tr,Logistic,0.4276045883228896,0.5883720562705033,0.16076746794761365,radial,explicit
+classification,natural,MASS/Pima.tr,TabPFN-3,0.49595451666666673,0.5007217233333333,0.004767206666666579,radial,explicit
+classification,natural,MASS/Pima.tr,TabPFN-3 OOD,0.49864510666666667,0.5209023199999999,0.022257213333333248,radial,explicit
+classification,natural,MASS/birthwt,Forest,0.6969755594905412,0.7080231413256107,0.011047581835069487,radial,explicit
+classification,natural,MASS/birthwt,Kumo Tabular Small,0.5804173466666667,0.58767938,0.0072620333333333065,radial,explicit
+classification,natural,MASS/birthwt,Logistic,0.5969298074008814,0.5968793416329007,-5.04657679807341e-05,radial,explicit
+classification,natural,MASS/birthwt,TabPFN-3,0.5696167533333334,0.5700437800000001,0.00042702666666671885,radial,explicit
+classification,natural,MASS/birthwt,TabPFN-3 OOD,0.5664341766666667,0.6010967566666666,0.03466257999999989,radial,explicit
+classification,natural,MASS/cats,Forest,0.3051418505888582,0.29378894664773986,-0.01135290394111832,radial,explicit
+classification,natural,MASS/cats,Kumo Tabular Small,0.34930285666666666,0.3669673033333334,0.017664446666666722,radial,explicit
+classification,natural,MASS/cats,Logistic,0.3021042394806982,0.2736813809726197,-0.02842285850807852,radial,explicit
+classification,natural,MASS/cats,TabPFN-3,0.30278816999999997,0.2994846533333333,-0.0033035166666666727,radial,explicit
+classification,natural,MASS/cats,TabPFN-3 OOD,0.30845305666666667,0.29000248666666667,-0.01845057,radial,explicit
+classification,natural,MASS/crabs,Forest,0.6953898033355334,0.7111382287217239,0.01574842538619059,radial,explicit
+classification,natural,MASS/crabs,Kumo Tabular Small,0.12533118499999998,0.1736686066666667,0.04833742166666671,radial,explicit
+classification,natural,MASS/crabs,Logistic,0.150139635114935,0.1484307010147231,-0.0017089341002118896,radial,explicit
+classification,natural,MASS/crabs,TabPFN-3,0.18569985333333336,0.19406514666666666,0.008365293333333301,radial,explicit
+classification,natural,MASS/crabs,TabPFN-3 OOD,0.022086625666666665,0.03738578533333333,0.015299159666666666,radial,explicit
+classification,natural,boot/urine,Forest,0.4980421463150198,0.5033485659531741,0.005306419638154314,radial,explicit
+classification,natural,boot/urine,Kumo Tabular Small,0.44114699999999996,0.5005014,0.05935440000000003,radial,explicit
+classification,natural,boot/urine,Logistic,0.6470694087890491,0.603557569121515,-0.043511839667534025,radial,explicit
+classification,natural,boot/urine,TabPFN-3,0.47205988,0.5228893666666666,0.050829486666666646,radial,explicit
+classification,natural,boot/urine,TabPFN-3 OOD,0.49952553333333327,0.5010886666666666,0.0015631333333333552,radial,explicit
+classification,natural,datasets/infert,Forest,0.6632149808118809,0.6813591878453317,0.018144207033450765,radial,explicit
+classification,natural,datasets/infert,Kumo Tabular Small,0.6428043866666667,0.6460549133333333,0.0032505266666665866,radial,explicit
+classification,natural,datasets/infert,Logistic,0.686316814535841,0.658643449408735,-0.027673365127106053,radial,explicit
+classification,natural,datasets/infert,TabPFN-3,0.7529333333333333,0.7354764733333333,-0.01745686000000002,radial,explicit
+classification,natural,datasets/infert,TabPFN-3 OOD,0.7199621199999999,0.7236813133333334,0.0037191933333334815,radial,explicit
+classification,natural,datasets/iris,Forest,0.1671512698723798,0.16400517532860684,-0.0031460945437729593,radial,explicit
+classification,natural,datasets/iris,Kumo Tabular Small,0.05572930833333334,0.09206721133333334,0.036337903000000005,radial,explicit
+classification,natural,datasets/iris,Logistic,0.109649594909258,0.1431087895911497,0.033459194681891694,radial,explicit
+classification,natural,datasets/iris,TabPFN-3,0.04257239766666667,0.079288448,0.036716050333333326,radial,explicit
+classification,natural,datasets/iris,TabPFN-3 OOD,0.03646773233333333,0.07808242,0.04161468766666667,radial,explicit
+classification,natural,rpart/kyphosis,Forest,0.5285460042484744,0.6682090758156738,0.13966307156719937,radial,explicit
+classification,natural,rpart/kyphosis,Kumo Tabular Small,0.7972984166666667,0.71155768,-0.0857407366666667,radial,explicit
+classification,natural,rpart/kyphosis,Logistic,0.8005585976555536,0.4994755140332392,-0.3010830836223144,radial,explicit
+classification,natural,rpart/kyphosis,TabPFN-3,0.8776070133333334,0.7343328800000001,-0.14327413333333328,radial,explicit
+classification,natural,rpart/kyphosis,TabPFN-3 OOD,0.8339310200000001,0.7354124733333333,-0.09851854666666682,radial,explicit
+classification,natural,sklearn/breast_cancer,Forest,0.0633585387688141,0.06316619409760807,-0.00019234467120603227,radial,explicit
+classification,natural,sklearn/breast_cancer,Kumo Tabular Small,0.019214841,0.021502387,0.0022875460000000014,radial,explicit
+classification,natural,sklearn/breast_cancer,Logistic,0.024014845523614898,0.015571806383642603,-0.008443039139972295,radial,explicit
+classification,natural,sklearn/breast_cancer,TabPFN-3,0.008960169,0.007812890133333333,-0.001147278866666667,radial,explicit
+classification,natural,sklearn/breast_cancer,TabPFN-3 OOD,0.012109235000000001,0.010187132666666666,-0.001922102333333335,radial,explicit
+classification,natural,sklearn/wine,Forest,0.12848480326051948,0.1525763877729213,0.024091584512401815,radial,explicit
+classification,natural,sklearn/wine,Kumo Tabular Small,0.008213582999999998,0.024002335666666666,0.01578875266666667,radial,explicit
+classification,natural,sklearn/wine,Logistic,0.0389419328830135,0.1537063519917071,0.11476441910869359,radial,explicit
+classification,natural,sklearn/wine,TabPFN-3,0.0018164399333333336,0.0029010460666666666,0.001084606133333333,radial,explicit
+classification,natural,sklearn/wine,TabPFN-3 OOD,0.0025125930333333335,0.003044309066666667,0.0005317160333333333,radial,explicit
+regression,matched,Ecdat/Gasoline,Forest,0.8351689906049445,0.8298028618234674,-0.005366128781477131,radial,explicit
+regression,matched,Ecdat/Gasoline,Kumo Tabular Small,0.4086087784168047,0.43085596424488015,0.022247185828075444,radial,explicit
+regression,matched,Ecdat/Gasoline,Ridge,0.4562593568768325,0.502885401617017,0.0466260447401845,radial,explicit
+regression,matched,Ecdat/Gasoline,TabPFN-3,0.3217979495428112,0.31446063292892207,-0.007337316613889144,radial,explicit
+regression,matched,Ecdat/Gasoline,TabPFN-3 OOD,0.47341297617200456,0.4444032316013412,-0.029009744570663354,radial,explicit
+regression,matched,Ecdat/Labour,Forest,11.55724158281599,11.566224556487747,0.008982973671756156,radial,explicit
+regression,matched,Ecdat/Labour,Kumo Tabular Small,9.38637669361549,9.47813759145209,0.09176089783659869,radial,explicit
+regression,matched,Ecdat/Labour,Ridge,2.7912300896100657,4.174891289501621,1.383661199891555,radial,explicit
+regression,matched,Ecdat/Labour,TabPFN-3,9.028434822480788,9.636713805263069,0.6082789827822808,radial,explicit
+regression,matched,Ecdat/Labour,TabPFN-3 OOD,10.869594101117306,9.160871923086084,-1.7087221780312216,radial,explicit
+regression,matched,MASS/Cars93,Forest,1.417138223842468,1.419267062447948,0.0021288386054800768,radial,explicit
+regression,matched,MASS/Cars93,Kumo Tabular Small,1.373602822022478,1.4784816874271585,0.10487886540468039,radial,explicit
+regression,matched,MASS/Cars93,Ridge,1.5786944690138178,1.7304175420737777,0.1517230730599599,radial,explicit
+regression,matched,MASS/Cars93,TabPFN-3,1.4672609884093624,1.5085185304027773,0.041257541993414915,radial,explicit
+regression,matched,MASS/Cars93,TabPFN-3 OOD,1.4665563681002396,1.493487474203224,0.026931106102984437,radial,explicit
+regression,matched,MASS/UScereal,Forest,1.1251991946156015,1.24320369166546,0.1180044970498586,radial,explicit
+regression,matched,MASS/UScereal,Kumo Tabular Small,0.47631802517051247,0.42699425388706785,-0.04932377128344462,radial,explicit
+regression,matched,MASS/UScereal,Ridge,0.2812510559021097,0.298173946127631,0.016922890225521292,radial,explicit
+regression,matched,MASS/UScereal,TabPFN-3,0.3336348821666881,0.3980020162215874,0.0643671340548993,radial,explicit
+regression,matched,MASS/UScereal,TabPFN-3 OOD,0.3279532658328745,0.3766779923921664,0.04872472655929194,radial,explicit
+regression,matched,MASS/birthwt,Forest,1.069414006948134,1.0333158770625903,-0.03609812988554362,radial,explicit
+regression,matched,MASS/birthwt,Kumo Tabular Small,1.030130995101332,1.011217895095942,-0.018913100005389927,radial,explicit
+regression,matched,MASS/birthwt,Ridge,0.9745252406284132,1.026525553633573,0.052000313005159726,radial,explicit
+regression,matched,MASS/birthwt,TabPFN-3,0.9820938606397281,0.9728621084639374,-0.009231752175790753,radial,explicit
+regression,matched,MASS/birthwt,TabPFN-3 OOD,0.9787886064893447,1.0249009099401853,0.04611230345084061,radial,explicit
+regression,matched,MASS/cpus,Forest,0.911568402887786,0.9736442368431694,0.06207583395538341,radial,explicit
+regression,matched,MASS/cpus,Kumo Tabular Small,0.5913575639209402,0.6319591411498863,0.040601577228946084,radial,explicit
+regression,matched,MASS/cpus,Ridge,0.7735720001820381,0.713680123138951,-0.05989187704308707,radial,explicit
+regression,matched,MASS/cpus,TabPFN-3,0.5626245760697359,0.9073796262798802,0.3447550502101443,radial,explicit
+regression,matched,MASS/cpus,TabPFN-3 OOD,0.8126310245087757,1.3828762863543955,0.5702452618456199,radial,explicit
+regression,matched,MASS/crabs,Forest,0.7409095946392842,0.7440671278164036,0.0031575331771194204,radial,explicit
+regression,matched,MASS/crabs,Kumo Tabular Small,0.29562059233422594,0.3181548655619448,0.022534273227718837,radial,explicit
+regression,matched,MASS/crabs,Ridge,0.2263574831287949,0.2251310517780992,-0.0012264313506956948,radial,explicit
+regression,matched,MASS/crabs,TabPFN-3,0.424096487495713,0.44922677265501737,0.025130285159304377,radial,explicit
+regression,matched,MASS/crabs,TabPFN-3 OOD,0.32208291334252903,0.3444157391680127,0.022332825825483682,radial,explicit
+regression,matched,MASS/fgl,Forest,0.5160379746393486,0.5120259140952138,-0.004012060544134832,radial,explicit
+regression,matched,MASS/fgl,Kumo Tabular Small,0.39899339435637254,0.41817289984857386,0.01917950549220132,radial,explicit
+regression,matched,MASS/fgl,Ridge,0.3757489593195445,0.5639314402744928,0.18818248095494833,radial,explicit
+regression,matched,MASS/fgl,TabPFN-3,0.38076301733766993,0.3929822041422238,0.012219186804553861,radial,explicit
+regression,matched,MASS/fgl,TabPFN-3 OOD,0.3931449014656984,0.38922730362541674,-0.0039175978402816725,radial,explicit
+regression,matched,MASS/gilgais,Forest,1.026341334587052,0.9687118938727814,-0.05762944071427056,radial,explicit
+regression,matched,MASS/gilgais,Kumo Tabular Small,0.9863084686662211,0.9895809605444136,0.0032724918781924517,radial,explicit
+regression,matched,MASS/gilgais,Ridge,0.9703460479951658,1.2165152334339535,0.24616918543878774,radial,explicit
+regression,matched,MASS/gilgais,TabPFN-3,0.9578004842753101,0.9767165245868463,0.018916040311536264,radial,explicit
+regression,matched,MASS/gilgais,TabPFN-3 OOD,0.9563206635061485,0.9801236429086835,0.02380297940253495,radial,explicit
+regression,matched,MASS/topo,Forest,0.9807829788931633,0.9730281258461173,-0.00775485304704604,radial,explicit
+regression,matched,MASS/topo,Kumo Tabular Small,0.8722730002465752,0.9517991382195358,0.0795261379729606,radial,explicit
+regression,matched,MASS/topo,Ridge,1.281079865354488,1.2115671091310116,-0.0695127562234763,radial,explicit
+regression,matched,MASS/topo,TabPFN-3,1.087027996621738,0.8607092400444412,-0.22631875657729683,radial,explicit
+regression,matched,MASS/topo,TabPFN-3 OOD,1.115740719748963,0.9006058770820443,-0.21513484266691874,radial,explicit
+regression,matched,UCI/auto_mpg,Forest,0.44694445998171994,0.45274338813958354,0.005798928157863592,radial,explicit
+regression,matched,UCI/auto_mpg,Kumo Tabular Small,0.40201721127021517,0.3697139582134885,-0.032303253056726655,radial,explicit
+regression,matched,UCI/auto_mpg,Ridge,0.8553063222580151,0.5390695642459956,-0.31623675801201945,radial,explicit
+regression,matched,UCI/auto_mpg,TabPFN-3,0.3430335831426888,0.3458582838891285,0.002824700746439701,radial,explicit
+regression,matched,UCI/auto_mpg,TabPFN-3 OOD,0.353299802796599,0.34325320225190775,-0.010046600544691253,radial,explicit
+regression,matched,UCI/real_estate_valuation_data_set,Forest,0.9233565705382273,0.9376911055258684,0.014334534987641145,radial,explicit
+regression,matched,UCI/real_estate_valuation_data_set,Kumo Tabular Small,0.996986426397407,1.1210576938154413,0.12407126741803431,radial,explicit
+regression,matched,UCI/real_estate_valuation_data_set,Ridge,0.9571561193355556,0.8622563891455437,-0.09489973019001186,radial,explicit
+regression,matched,UCI/real_estate_valuation_data_set,TabPFN-3,0.9133422741864642,0.8831095771609405,-0.03023269702552367,radial,explicit
+regression,matched,UCI/real_estate_valuation_data_set,TabPFN-3 OOD,0.9245744190709758,0.8940705666870682,-0.030503852383907626,radial,explicit
+regression,matched,UCI/yacht_hydrodynamics,Forest,0.21872603833788581,0.21087635122550863,-0.007849687112377185,radial,explicit
+regression,matched,UCI/yacht_hydrodynamics,Kumo Tabular Small,0.12446509515581904,0.17429834126842572,0.049833246112606686,radial,explicit
+regression,matched,UCI/yacht_hydrodynamics,Ridge,1.0520451488140627,0.7257107845235238,-0.32633436429053897,radial,explicit
+regression,matched,UCI/yacht_hydrodynamics,TabPFN-3,0.0924444763855168,0.21029524051518364,0.11785076412966684,radial,explicit
+regression,matched,UCI/yacht_hydrodynamics,TabPFN-3 OOD,0.09470680334130221,0.21589204074179028,0.12118523740048806,radial,explicit
+regression,matched,car/Prestige,Forest,0.7382023518481198,0.6880058220447424,-0.05019652980337741,radial,explicit
+regression,matched,car/Prestige,Kumo Tabular Small,0.5607301684932069,0.6115705591725843,0.0508403906793774,radial,explicit
+regression,matched,car/Prestige,Ridge,0.9241525237433453,0.9655908833496328,0.0414383596062875,radial,explicit
+regression,matched,car/Prestige,TabPFN-3,0.48415076841182253,0.534394451889595,0.05024368347777247,radial,explicit
+regression,matched,car/Prestige,TabPFN-3 OOD,0.47654042357349885,0.49073571504904806,0.01419529147554921,radial,explicit
+regression,matched,car/Salaries,Forest,1.161467284976572,1.167047213687295,0.005579928710722992,radial,explicit
+regression,matched,car/Salaries,Kumo Tabular Small,1.0038158139599895,0.992395093249337,-0.011420720710652588,radial,explicit
+regression,matched,car/Salaries,Ridge,0.987358054659975,0.9680879152404916,-0.0192701394194833,radial,explicit
+regression,matched,car/Salaries,TabPFN-3,1.0093101189941984,0.9830052650260533,-0.02630485396814508,radial,explicit
+regression,matched,car/Salaries,TabPFN-3 OOD,0.9898112758690472,0.9807891114557163,-0.009022164413330813,radial,explicit
+regression,matched,datasets/airquality,Forest,0.45655371364550107,0.4582373147307046,0.0016836010852035455,radial,explicit
+regression,matched,datasets/airquality,Kumo Tabular Small,0.4080035277396445,0.43712539744279577,0.029121869703151282,radial,explicit
+regression,matched,datasets/airquality,Ridge,1.202054305846702,0.6976068541794604,-0.5044474516672415,radial,explicit
+regression,matched,datasets/airquality,TabPFN-3,0.4526732941515776,0.4042638233472715,-0.048409470804306076,radial,explicit
+regression,matched,datasets/airquality,TabPFN-3 OOD,0.48598186101133106,0.40982913629590373,-0.07615272471542733,radial,explicit
+regression,matched,datasets/attenu,Forest,0.33137579455105687,0.35015127417790065,0.018775479626843783,radial,explicit
+regression,matched,datasets/attenu,Kumo Tabular Small,0.3420613285500617,0.399184554687995,0.0571232261379333,radial,explicit
+regression,matched,datasets/attenu,Ridge,1.786904203133373,0.952872257207602,-0.834031945925771,radial,explicit
+regression,matched,datasets/attenu,TabPFN-3,0.3290320522616447,0.4384767361256366,0.10944468386399187,radial,explicit
+regression,matched,datasets/attenu,TabPFN-3 OOD,0.33137888780151054,0.4883234219744699,0.15694453417295934,radial,explicit
+regression,matched,datasets/iris,Forest,0.24373414830877194,0.2359066311639649,-0.007827517144807034,radial,explicit
+regression,matched,datasets/iris,Kumo Tabular Small,0.1909450901335522,0.20527574242247146,0.014330652288919249,radial,explicit
+regression,matched,datasets/iris,Ridge,0.2333176258891834,0.2328106434670554,-0.0005069824221279884,radial,explicit
+regression,matched,datasets/iris,TabPFN-3,0.16485493236760193,0.1584709672868804,-0.006383965080721532,radial,explicit
+regression,matched,datasets/iris,TabPFN-3 OOD,0.17912382839155283,0.15753432785419888,-0.02158950053735395,radial,explicit
+regression,matched,datasets/rock,Forest,0.6185901642826989,0.6622265355782586,0.04363637129555975,radial,explicit
+regression,matched,datasets/rock,Kumo Tabular Small,0.5005406591730717,0.6752393730072473,0.17469871383417568,radial,explicit
+regression,matched,datasets/rock,Ridge,0.5768226495378717,0.716803388561616,0.1399807390237443,radial,explicit
+regression,matched,datasets/rock,TabPFN-3,0.400235104503599,0.5225513730518067,0.12231626854820765,radial,explicit
+regression,matched,datasets/rock,TabPFN-3 OOD,0.48630667046242254,0.5174172703162577,0.031110599853835186,radial,explicit
+regression,matched,lattice/ethanol,Forest,0.5731264359336734,0.7183831673675852,0.14525673143391182,radial,explicit
+regression,matched,lattice/ethanol,Kumo Tabular Small,0.3915421287764464,0.5831904658547641,0.1916483370783177,radial,explicit
+regression,matched,lattice/ethanol,Ridge,1.6365632312646528,0.8572520065275976,-0.7793112247370552,radial,explicit
+regression,matched,lattice/ethanol,TabPFN-3,0.2565735353556003,0.22807389727888547,-0.028499638076714823,radial,explicit
+regression,matched,lattice/ethanol,TabPFN-3 OOD,0.19104843979130473,0.19541136513668858,0.00436292534538385,radial,explicit
+regression,natural,Ecdat/Gasoline,Forest,1.2982776377556737,1.3183433887833311,0.020065751027657397,radial,explicit
+regression,natural,Ecdat/Gasoline,Kumo Tabular Small,0.9633579472350586,1.0405406336067387,0.07718268637168002,radial,explicit
+regression,natural,Ecdat/Gasoline,Ridge,0.7846803713499478,0.8070855641739189,0.02240519282397102,radial,explicit
+regression,natural,Ecdat/Gasoline,TabPFN-3,1.212769247992,0.9177512943514955,-0.29501795364050454,radial,explicit
+regression,natural,Ecdat/Gasoline,TabPFN-3 OOD,1.2454935250219699,1.1844651343209924,-0.06102839070097743,radial,explicit
+regression,natural,Ecdat/Labour,Forest,24.912568343527585,24.924824255150053,0.012255911622467863,radial,explicit
+regression,natural,Ecdat/Labour,Kumo Tabular Small,22.292187433649175,22.549885846505507,0.25769841285633177,radial,explicit
+regression,natural,Ecdat/Labour,Ridge,3.3939001472648105,5.988783077973705,2.594882930708894,radial,explicit
+regression,natural,Ecdat/Labour,TabPFN-3,22.574960818463314,23.22218949030386,0.6472286718405478,radial,explicit
+regression,natural,Ecdat/Labour,TabPFN-3 OOD,23.20268430488889,22.72171370497404,-0.48097059991485125,radial,explicit
+regression,natural,MASS/Cars93,Forest,1.4931244997699349,1.4994462366665917,0.006321736896656827,radial,explicit
+regression,natural,MASS/Cars93,Kumo Tabular Small,1.4253385684023963,1.6208014293403585,0.19546286093796228,radial,explicit
+regression,natural,MASS/Cars93,Ridge,1.6211272789845188,1.8682560666788028,0.24712878769428404,radial,explicit
+regression,natural,MASS/Cars93,TabPFN-3,1.459123505651197,1.5315641405407394,0.07244063488954233,radial,explicit
+regression,natural,MASS/Cars93,TabPFN-3 OOD,1.4380108528845377,1.4793198656893718,0.04130901280483412,radial,explicit
+regression,natural,MASS/UScereal,Forest,2.738368125552667,2.911025930651748,0.17265780509908124,radial,explicit
+regression,natural,MASS/UScereal,Kumo Tabular Small,1.8919168825667765,1.974789732746063,0.08287285017928658,radial,explicit
+regression,natural,MASS/UScereal,Ridge,0.8123648518019123,0.909694966599874,0.09733011479796172,radial,explicit
+regression,natural,MASS/UScereal,TabPFN-3,1.5037428144504081,1.8339207287146213,0.33017791426421317,radial,explicit
+regression,natural,MASS/UScereal,TabPFN-3 OOD,0.9244198481558743,1.422062028080396,0.49764217992452164,radial,explicit
+regression,natural,MASS/birthwt,Forest,1.069414006948134,1.0333158770625903,-0.03609812988554362,radial,explicit
+regression,natural,MASS/birthwt,Kumo Tabular Small,1.030130995101332,1.011217895095942,-0.018913100005389927,radial,explicit
+regression,natural,MASS/birthwt,Ridge,0.9745252406284132,1.026525553633573,0.052000313005159726,radial,explicit
+regression,natural,MASS/birthwt,TabPFN-3,0.9820938606397281,0.9728621084639374,-0.009231752175790753,radial,explicit
+regression,natural,MASS/birthwt,TabPFN-3 OOD,0.9787886064893447,1.0249009099401853,0.04611230345084061,radial,explicit
+regression,natural,MASS/cpus,Forest,4.075358025772458,4.120103913123376,0.04474588735091789,radial,explicit
+regression,natural,MASS/cpus,Kumo Tabular Small,3.782227486087721,3.8230820931320655,0.040854607044344515,radial,explicit
+regression,natural,MASS/cpus,Ridge,3.1715014944865025,3.253328479107333,0.0818269846208306,radial,explicit
+regression,natural,MASS/cpus,TabPFN-3,2.024210091888109,2.1815730191180007,0.15736292722989154,radial,explicit
+regression,natural,MASS/cpus,TabPFN-3 OOD,2.075998689301239,2.436353224955375,0.3603545356541362,radial,explicit
+regression,natural,MASS/crabs,Forest,1.1165608906566449,1.1236440411528135,0.007083150496168589,radial,explicit
+regression,natural,MASS/crabs,Kumo Tabular Small,0.34420479282780375,0.4241286583470203,0.07992386551921654,radial,explicit
+regression,natural,MASS/crabs,Ridge,0.2082299888568743,0.2019769456771078,-0.006253043179766493,radial,explicit
+regression,natural,MASS/crabs,TabPFN-3,0.5903212680280708,0.6244387736831799,0.03411750565510907,radial,explicit
+regression,natural,MASS/crabs,TabPFN-3 OOD,0.3425791934544213,0.38454619813870555,0.04196700468428427,radial,explicit
+regression,natural,MASS/fgl,Forest,1.5322340917644002,1.5145410969668138,-0.017692994797586348,radial,explicit
+regression,natural,MASS/fgl,Kumo Tabular Small,1.414096385304686,1.4129770310761465,-0.001119354228539482,radial,explicit
+regression,natural,MASS/fgl,Ridge,0.9578032270619596,1.0758418720042917,0.11803864494233207,radial,explicit
+regression,natural,MASS/fgl,TabPFN-3,1.093662808830077,1.0740147415152135,-0.01964806731486357,radial,explicit
+regression,natural,MASS/fgl,TabPFN-3 OOD,0.9508505116968021,0.9616295807245455,0.010779069027743393,radial,explicit
+regression,natural,MASS/gilgais,Forest,1.14945601032753,1.0805478305655596,-0.06890817976197039,radial,explicit
+regression,natural,MASS/gilgais,Kumo Tabular Small,1.0774170855190626,1.0418869313062966,-0.03553015421276595,radial,explicit
+regression,natural,MASS/gilgais,Ridge,1.333531808639003,1.2468385232637482,-0.08669328537525467,radial,explicit
+regression,natural,MASS/gilgais,TabPFN-3,1.0785273214835807,1.1063254451129017,0.027798123629320992,radial,explicit
+regression,natural,MASS/gilgais,TabPFN-3 OOD,1.0683758296175396,1.1018271719277999,0.03345134231026026,radial,explicit
+regression,natural,MASS/topo,Forest,0.9807829788931633,0.9730281258461173,-0.00775485304704604,radial,explicit
+regression,natural,MASS/topo,Kumo Tabular Small,0.8722730002465752,0.9517991382195358,0.0795261379729606,radial,explicit
+regression,natural,MASS/topo,Ridge,1.281079865354488,1.2115671091310116,-0.0695127562234763,radial,explicit
+regression,natural,MASS/topo,TabPFN-3,1.087027996621738,0.8607092400444412,-0.22631875657729683,radial,explicit
+regression,natural,MASS/topo,TabPFN-3 OOD,1.115740719748963,0.9006058770820443,-0.21513484266691874,radial,explicit
+regression,natural,UCI/auto_mpg,Forest,0.5018467144628082,0.5151249705979757,0.013278256135167532,radial,explicit
+regression,natural,UCI/auto_mpg,Kumo Tabular Small,0.535756263151886,0.3698164340091024,-0.16593982914278355,radial,explicit
+regression,natural,UCI/auto_mpg,Ridge,1.3156086616785283,0.7980340730064955,-0.5175745886720328,radial,explicit
+regression,natural,UCI/auto_mpg,TabPFN-3,0.30443815914334243,0.3113135069530667,0.006875347809724264,radial,explicit
+regression,natural,UCI/auto_mpg,TabPFN-3 OOD,0.3255289565588839,0.3057346610910092,-0.0197942954678747,radial,explicit
+regression,natural,UCI/real_estate_valuation_data_set,Forest,0.8351802738785111,0.8440501651129599,0.008869891234448812,radial,explicit
+regression,natural,UCI/real_estate_valuation_data_set,Kumo Tabular Small,0.901273075897771,1.0035056964000562,0.10223262050228521,radial,explicit
+regression,natural,UCI/real_estate_valuation_data_set,Ridge,1.3706872916809345,1.0592068884643435,-0.311480403216591,radial,explicit
+regression,natural,UCI/real_estate_valuation_data_set,TabPFN-3,0.8415590445751708,0.8239306111536212,-0.017628433421549627,radial,explicit
+regression,natural,UCI/real_estate_valuation_data_set,TabPFN-3 OOD,0.8460330700730049,0.8243077250592478,-0.021725345013757114,radial,explicit
+regression,natural,UCI/yacht_hydrodynamics,Forest,0.21872603833788581,0.21087635122550863,-0.007849687112377185,radial,explicit
+regression,natural,UCI/yacht_hydrodynamics,Kumo Tabular Small,0.12446509515581904,0.17429834126842572,0.049833246112606686,radial,explicit
+regression,natural,UCI/yacht_hydrodynamics,Ridge,1.0520451488140627,0.7257107845235238,-0.32633436429053897,radial,explicit
+regression,natural,UCI/yacht_hydrodynamics,TabPFN-3,0.0924444763855168,0.21029524051518364,0.11785076412966684,radial,explicit
+regression,natural,UCI/yacht_hydrodynamics,TabPFN-3 OOD,0.09470680334130221,0.21589204074179028,0.12118523740048806,radial,explicit
+regression,natural,boot/urine,Forest,1.367876917255239,1.409409308853642,0.04153239159840294,radial,explicit
+regression,natural,boot/urine,Kumo Tabular Small,0.793876772122089,0.8070261336060174,0.013149361483928423,radial,explicit
+regression,natural,boot/urine,Ridge,1.153854161122684,1.06886524799773,-0.08498891312495394,radial,explicit
+regression,natural,boot/urine,TabPFN-3,1.0352538712096597,1.392610865778818,0.35735699456915837,radial,explicit
+regression,natural,boot/urine,TabPFN-3 OOD,1.343079611213641,1.7082894807670268,0.36520986955338586,radial,explicit
+regression,natural,car/Prestige,Forest,0.7382023518481198,0.6880058220447424,-0.05019652980337741,radial,explicit
+regression,natural,car/Prestige,Kumo Tabular Small,0.5607301684932069,0.6115705591725843,0.0508403906793774,radial,explicit
+regression,natural,car/Prestige,Ridge,0.9241525237433453,0.9655908833496328,0.0414383596062875,radial,explicit
+regression,natural,car/Prestige,TabPFN-3,0.48415076841182253,0.534394451889595,0.05024368347777247,radial,explicit
+regression,natural,car/Prestige,TabPFN-3 OOD,0.47654042357349885,0.49073571504904806,0.01419529147554921,radial,explicit
+regression,natural,car/Salaries,Forest,1.161467284976572,1.167047213687295,0.005579928710722992,radial,explicit
+regression,natural,car/Salaries,Kumo Tabular Small,1.0038158139599895,0.992395093249337,-0.011420720710652588,radial,explicit
+regression,natural,car/Salaries,Ridge,0.987358054659975,0.9680879152404916,-0.0192701394194833,radial,explicit
+regression,natural,car/Salaries,TabPFN-3,1.0093101189941984,0.9830052650260533,-0.02630485396814508,radial,explicit
+regression,natural,car/Salaries,TabPFN-3 OOD,0.9898112758690472,0.9807891114557163,-0.009022164413330813,radial,explicit
+regression,natural,car/Soils,Forest,0.5596551455623422,0.5395554751562973,-0.02009967040604488,radial,explicit
+regression,natural,car/Soils,Kumo Tabular Small,0.3996421337208979,0.448851175284124,0.049209041563226086,radial,explicit
+regression,natural,car/Soils,Ridge,0.721898275635545,0.6548618889242727,-0.06703638671127232,radial,explicit
+regression,natural,car/Soils,TabPFN-3,0.3304426475792299,0.3601909128134016,0.029748265234171678,radial,explicit
+regression,natural,car/Soils,TabPFN-3 OOD,0.4945849184736157,0.5431327776970774,0.048547859223461665,radial,explicit
+regression,natural,datasets/airquality,Forest,0.45655371364550107,0.4582373147307046,0.0016836010852035455,radial,explicit
+regression,natural,datasets/airquality,Kumo Tabular Small,0.4080035277396445,0.43712539744279577,0.029121869703151282,radial,explicit
+regression,natural,datasets/airquality,Ridge,1.202054305846702,0.6976068541794604,-0.5044474516672415,radial,explicit
+regression,natural,datasets/airquality,TabPFN-3,0.4526732941515776,0.4042638233472715,-0.048409470804306076,radial,explicit
+regression,natural,datasets/airquality,TabPFN-3 OOD,0.48598186101133106,0.40982913629590373,-0.07615272471542733,radial,explicit
+regression,natural,datasets/attenu,Forest,0.33137579455105687,0.35015127417790065,0.018775479626843783,radial,explicit
+regression,natural,datasets/attenu,Kumo Tabular Small,0.3420613285500617,0.399184554687995,0.0571232261379333,radial,explicit
+regression,natural,datasets/attenu,Ridge,1.786904203133373,0.952872257207602,-0.834031945925771,radial,explicit
+regression,natural,datasets/attenu,TabPFN-3,0.3290320522616447,0.4384767361256366,0.10944468386399187,radial,explicit
+regression,natural,datasets/attenu,TabPFN-3 OOD,0.33137888780151054,0.4883234219744699,0.15694453417295934,radial,explicit
+regression,natural,datasets/iris,Forest,0.24373414830877194,0.2359066311639649,-0.007827517144807034,radial,explicit
+regression,natural,datasets/iris,Kumo Tabular Small,0.1909450901335522,0.20527574242247146,0.014330652288919249,radial,explicit
+regression,natural,datasets/iris,Ridge,0.2333176258891834,0.2328106434670554,-0.0005069824221279884,radial,explicit
+regression,natural,datasets/iris,TabPFN-3,0.16485493236760193,0.1584709672868804,-0.006383965080721532,radial,explicit
+regression,natural,datasets/iris,TabPFN-3 OOD,0.17912382839155283,0.15753432785419888,-0.02158950053735395,radial,explicit
+regression,natural,datasets/rock,Forest,0.6185901642826989,0.6622265355782586,0.04363637129555975,radial,explicit
+regression,natural,datasets/rock,Kumo Tabular Small,0.5005406591730717,0.6752393730072473,0.17469871383417568,radial,explicit
+regression,natural,datasets/rock,Ridge,0.5768226495378717,0.716803388561616,0.1399807390237443,radial,explicit
+regression,natural,datasets/rock,TabPFN-3,0.400235104503599,0.5225513730518067,0.12231626854820765,radial,explicit
+regression,natural,datasets/rock,TabPFN-3 OOD,0.48630667046242254,0.5174172703162577,0.031110599853835186,radial,explicit
+regression,natural,lattice/ethanol,Forest,0.5731264359336734,0.7183831673675852,0.14525673143391182,radial,explicit
+regression,natural,lattice/ethanol,Kumo Tabular Small,0.3915421287764464,0.5831904658547641,0.1916483370783177,radial,explicit
+regression,natural,lattice/ethanol,Ridge,1.6365632312646528,0.8572520065275976,-0.7793112247370552,radial,explicit
+regression,natural,lattice/ethanol,TabPFN-3,0.2565735353556003,0.22807389727888547,-0.028499638076714823,radial,explicit
+regression,natural,lattice/ethanol,TabPFN-3 OOD,0.19104843979130473,0.19541136513668858,0.00436292534538385,radial,explicit
+regression,natural,robustbase/pulpfiber,Forest,0.5683954031601227,0.5640841621346232,-0.004311241025499513,radial,explicit
+regression,natural,robustbase/pulpfiber,Kumo Tabular Small,0.5276973715437888,0.5030087544451805,-0.024688617098608368,radial,explicit
+regression,natural,robustbase/pulpfiber,Ridge,1.0891568440981136,1.2061649521154427,0.11700810801732908,radial,explicit
+regression,natural,robustbase/pulpfiber,TabPFN-3,0.5696016930369932,0.4882748927438136,-0.08132680029317957,radial,explicit
+regression,natural,robustbase/pulpfiber,TabPFN-3 OOD,0.6023699349166457,0.5044750686191168,-0.09789486629752886,radial,explicit

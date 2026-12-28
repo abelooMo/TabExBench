@@ -42,7 +42,7 @@ p{font-size:13px;line-height:1.8}
 <header><h1>TabExBench<span>表格外推榜单</span></h1><div class="tabs" role="navigation" aria-label="项目页面"><a aria-current="page" href="index.html">榜单</a><a href="guide.html">说明</a></div></header>
 <nav>
 <select id="problem" aria-label="预测目标"><option value="">回归</option><option value="classification">分类 · 全部</option><option value="binary">二分类</option><option value="multiclass">多分类</option></select>
-<select id="family" aria-label="任务类型"><option value="">单轴 · 单侧</option><option value="central">单轴 · 双侧</option><option value="projection">双变量 · 投影</option><option value="composition">组合外推</option><option value="joint">双变量同时越界</option><option value="hull">二维凸包外推</option></select>
+<select id="family" aria-label="任务类型"><option value="">单轴 · 单侧</option><option value="central">单轴 · 双侧</option><option value="projection">双变量 · 投影</option><option value="composition">组合外推</option><option value="joint">双变量同时越界</option><option value="hull">二维凸包外推</option><optgroup label="小表专项 · 五模型"><option value="progress50">渐进外推 · 50%</option><option value="progress60">渐进外推 · 60%</option><option value="progress70">渐进外推 · 70%</option><option value="progress80">渐进外推 · 80%</option><option value="progress90">渐进外推 · 90%</option><option value="conditional">条件外推 · 残差尾部</option><option value="radial">非线性投影 · 隐藏半径</option><option value="explicit">非线性投影 · 显式半径</option></optgroup></select>
 <select id="subset" aria-label="任务集"><option value="">完整任务集</option><option value="core">Core · 核心任务集</option></select>
 <select id="suite" aria-label="评测范围"><option value="small">小表 · 含基础模型</option><option value="full">全量 · 传统基线</option></select>
 <select id="roster" aria-label="参评模型"><option value="extended">扩展模型</option><option value="original">原版模型</option></select>
@@ -54,6 +54,7 @@ p{font-size:13px;line-height:1.8}
 <label id="ciLabel"><input type="checkbox" id="ci">显示 95% 置信区间</label>
 </nav>
 <div id="count" style="margin-bottom:12px"></div>
+<p id="frontNote" hidden></p>
 <p id="levelsNote" hidden></p>
 <section><table aria-label="模型核心指标"><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></section>
 <p id="statsNote" hidden></p>
@@ -62,6 +63,7 @@ p{font-size:13px;line-height:1.8}
 </main>
 <script>
 const data=/*DATA*/;
+const frontData=/*FRONT*/;
 const columns=[
  ['iid','IID'],['ood','OOD'],['degradation','退化倍数'],['near','近距'],['middle','中距'],
  ['far','远距'],['gain','外推增益'],['outside','目标越界'],['rank','平均名次']
@@ -105,8 +107,11 @@ function render(){
  const link='guide.html?'+params;
  document.querySelector('.tabs a:last-child').href=link;
  const family=el('family').value;
+ const special=!!frontData.small[family+'natural'];
+ el('subset').hidden=el('roster').hidden=el('criteria').hidden=special;
+ if(special)el('suite').hidden=el('support').hidden=true;
  const combo=['composition','joint','hull'].includes(family);
- const core=el('subset').value==='core';
+ const core=!special&&el('subset').value==='core';
  if(combo||core)el('support').hidden=true;
  el('criteria').href=link+'#core';
  el('comboGuide').hidden=!combo;
@@ -116,7 +121,13 @@ function render(){
  el('modelsLink').href=link+'#models';
  el('levelsLink').href=link+'#difficulty';
  el('levelsNote').hidden=true;
- const group=core?data[mode||el('suite').value]['core'+(el('family').value||'axis')+el('track').value]:mode?data[mode][(el('family').value||'axis')+el('track').value]:data[el('suite').value][(el('family').value||'')+el('track').value+(combo?'':el('support').value||'')];
+ el('frontNote').hidden=!special;
+ if(special){
+   const note=family.startsWith('progress')?'五档共用测试行，训练行数相同。百分数表示训练候选池的分位上限。'+(mode?'':'回归 OOD 按各档自身尺度归一化。'):
+     family==='conditional'?'测试行的两轴都在训练范围内，线性残差越界。':'两种输入共用切分，显式版本额外输入标准化半径。';
+   el('frontNote').innerHTML='小表专项 · 五模型　'+note+' <a href="'+link+'#frontiers">构造规则与配对结果</a>';
+ }
+ const group=special?frontData[mode||'small'][family+el('track').value]:core?data[mode||el('suite').value]['core'+(el('family').value||'axis')+el('track').value]:mode?data[mode][(el('family').value||'axis')+el('track').value]:data[el('suite').value][(el('family').value||'')+el('track').value+(combo?'':el('support').value||'')];
  if(!group){
    el('count').textContent='当前范围没有符合筛选条件的任务。';
    el('body').innerHTML=el('head').innerHTML='';
@@ -134,7 +145,7 @@ function render(){
    el('levelsNote').hidden=false;
    el('levelsNote').textContent='按训练四分位距分级，仅替换距离列。各级测试行次（跨任务可重复） · '+grades.map(([k,label])=>label+' '+group.counts[k]).join('　')+'　未分级 '+group.counts.undefined;
  }
- const rows=(el('roster').value==='original'?group.rows:group.extended).slice().sort((a,b)=>direction*(a[key][0]-b[key][0])||a.model.localeCompare(b.model));
+ const rows=(special||el('roster').value==='original'?group.rows:group.extended).slice().sort((a,b)=>direction*(a[key][0]-b[key][0])||a.model.localeCompare(b.model));
  el('count').textContent=(core?'Core · ':'')+group.datasets+' 张表　/　'+group.tasks+' 个任务　/　'+rows.length+' 个模型';
  if(group.datasets===1)el('count').textContent+='　仅一张表，无法估计跨表置信区间';
  else if(group.datasets<5)el('count').textContent+='　覆盖不足五张表，请谨慎解读排名';
@@ -153,7 +164,7 @@ function render(){
 }
 let selectedTable=new URLSearchParams(location.search).get('dataset')||'';
 function renderElo(group,params){
- const scores=el('roster').value==='original'?group.original_elo:group.elo;
+ const scores=group.original_elo&&el('roster').value==='original'?group.original_elo:group.elo;
  const menu=el('dataset');
  menu.hidden=false;
  const names=Object.keys(scores.tables);
@@ -181,7 +192,7 @@ function renderElo(group,params){
 el('dataset').onchange=()=>{selectedTable=el('dataset').value;render()};
 el('analysis').onchange=()=>{key='';render()};
 function renderStats(group,link){
- const list=el('roster').value==='original'?group.original_stats:group.stats;
+ const list=group.original_stats&&el('roster').value==='original'?group.original_stats:group.stats;
  const rows=list.slice().sort((a,b)=>a[key]==null&&b[key]!=null?1:b[key]==null&&a[key]!=null?-1:direction*(a[key]-b[key])||a.model.localeCompare(b.model));
  el('count').textContent=group.datasets+' 张表　/　'+group.tasks+' 个任务　/　'+list.length+' 个模型　/　参照 '+rows[0].reference;
  el('head').innerHTML='<th>模型</th>'+statColumns.map(([k,title])=>'<th><button data-key="'+k+'">'+title+(k===key?(direction===1?' ▲':' ▼'):'')+'</button>'+(k==='delta'?'<small>95% 配对区间</small>':'')+'</th>').join('')+'<th>胜 / 平 / 负</th>';

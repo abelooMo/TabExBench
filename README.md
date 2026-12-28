@@ -1,7 +1,7 @@
 # TabExBench
 
 How much does a tabular model gain from seeing a feature beyond its training range?
-Version 0.19.1 includes 583 regression and 188 classification tasks.
+Version 0.20 retains the original 583 regression and 188 classification tasks and adds a separate small-table study with 313 regression and 107 classification configurations.
 Save [the leaderboard](index.html) and [the evaluation guide](guide.html) in the same folder. Open index.html locally and use the page tabs to switch between them.
 The offline page contains one sortable table. Select a suite and track,
 then optionally display 95% percentile intervals. Each metric averages tasks
@@ -10,6 +10,47 @@ each column the same dataset indices are resampled for all models (10,000
 draws, seed 42). The degradation column averages raw OOD/IID RMSE ratios.
 The supplementary metrics CSV also reports the median of table means.
 Arrows indicate the preferred metric direction. The default order is OOD NRMSE.
+
+## Paired small-table study in v0.20
+
+Choose a task in the last group of the task menu. The study covers Ridge
+(Logistic for classification), Forest, Kumo Tabular Small, TabPFN-3 and
+TabPFN-3 OOD. The 420 configurations reuse observations. Compare models
+within a panel and resample whole datasets. The original Core filters and
+the original Elo pools remain separate.
+
+* Progressive boundaries use the first registered axis in both directions.
+  Keep the outer 10% tail fixed, enforce five distinct training boundaries
+  from the median to the 90th percentile and keep training size fixed.
+  Matched uses the intersection of eligible queries across all five levels.
+* Conditional tasks hold out one tail of a linear residual while keeping both
+  axes inside their marginal ranges. This is a proxy for conditional shift.
+* Radial tasks hold out the outer region in standardized two-axis space.
+  Hidden and explicit radius use identical splits. Only the explicit variant
+  supplies the radius as an additional input. Residual and radius parameters
+  are fitted on a disjoint reference quarter of each table.
+
+See [the protocol](guide.html#frontiers), [eligibility](front_coverage.csv),
+[zero-based splits](front_splits.csv), [scores](front_scores.csv),
+[summary](front_summary.csv) and [paired changes](front_pairs.csv) with [100 jointly Holm-adjusted comparisons](front_comparisons.csv).
+The paired file averages three seeds and then directions per table. Negative
+changes favor the alternative. Regression uses the starting configuration's
+training target standard deviation for both losses, whereas the leaderboard
+normalizes each configuration separately. Classification uses log loss.
+
+To rebuild the pages from published scores, run `python metrics.py`.
+For a full rerun use the data, Kumo Small and TabPFN-3 setup below with the
+v3 environment active, then run from the repository root
+
+```sh
+python frontiers.py manifest
+for kind in linear forest kumo v3 v3ood; do
+  python frontiers.py "$kind"
+done
+python front_publish.py
+python metrics.py
+python -m unittest
+```
 
 ## Foundation models and paired extrapolation comparison in v0.19
 

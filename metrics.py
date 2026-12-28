@@ -328,7 +328,8 @@ def main():
     pd.DataFrame(inference).to_csv('seed_summary.csv',index=False,float_format='%.12g')
     pd.DataFrame(ratings).to_csv('elo_summary.csv',index=False,float_format='%.12g')
     pd.DataFrame(matches).to_csv('elo_datasets.csv',index=False,float_format='%.15g')
-    template = Path('dashboard.html').read_text()
+    from front_publish import boards
+    template = Path('dashboard.html').read_text().replace('/*FRONT*/',json.dumps(boards(),allow_nan=False))
     guide = Path('guide_template.html').read_text()
     guide = guide.replace('<!--PROTOCOL-->', text).replace('/*CARDS*/', json.dumps(cards, ensure_ascii=False))
     Path('guide.html').write_text(guide)
